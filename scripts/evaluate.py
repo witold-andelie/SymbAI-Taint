@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+LEGACY: part of the original OPM taint pipeline (src/pipeline.py). It is not used by the
+selective-analysis study in src/selective_analysis/ or by any Route B result; see
+docs/README.md, "Legacy implementation records".
+
 OPM Evaluation Script
 
 Runs the OPM pipeline on test programs and evaluates results.

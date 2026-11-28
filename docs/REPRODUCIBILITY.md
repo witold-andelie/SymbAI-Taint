@@ -144,6 +144,16 @@ hashes or labels.
 | 15. Collect and audit | `python -B scripts/run_route_b_v5_panel.py --freeze <v5-freeze-dir> --selector <v5-selector-dir> --panel <v5-panel-dir>` | WSL `angr-env` |
 | 16. Report | `python -B scripts/report_route_b_v5.py --run <v5-run-dir> --selection <v5-panel-dir>/selection.json --screen <v5-screen-json> --v4-screen <v4-screen-json> --v4-rescore <v4-rescore-json> --v4-run <v4-run-dir> --output <v5-report-dir>` | Windows or WSL (Python only) |
 
+The report-only budget sensitivity is not part of the frozen pipeline. It reads a recorded v5 run
+and runs no backend:
+
+```
+python -B scripts/analyze_route_b_v5_budget.py --run <v5-run-dir> --output <new-dir> --figure
+```
+
+It refuses budgets above the recorded 3 s and checks that the 3 s reconstruction reproduces the
+recorded summary exactly. The retained output is `route-b-v5-budget-20261128T204239Z`.
+
 Only source preparation is network-bound: both project-fetch modes invoke
 `git clone`, and the base preparation downloads the official Juliet archive via
 `curl`. The remaining steps use retained local inputs. Fetching again pins the
@@ -166,6 +176,7 @@ re-run. The full design and dated amendments are linked in the
 | v5 freeze | `route-b-v5-freeze-20261122T221749467036Z/freeze.json` and `source_snapshot/`; the freeze pins the design, every dated amendment and artifact hashes. |
 | v5 selector and run | `route-b-v5-selector-20261122T221820142755Z`: `development-queries.json`, `runs.json`, `model.json`, `summary.json`; `route-b-v5-run-20261122T222921001778Z`: `plan.json`, `records.json`, `summary.json`. |
 | Screens and reports | Preserve the screen JSON files and v4 re-score JSON at the supplied output paths, plus `route-b-v5-report-20261122T211650Z/report.json` and `report.md`. |
+| Budget sensitivity (report-only) | `route-b-v5-budget-20261128T204239Z`: `budget.json`, `budget.md`, `budget.png`. |
 
 ## Interpretation rules
 

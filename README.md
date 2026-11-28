@@ -62,6 +62,7 @@ Route B v4 and v5):
 | Does more training coverage help, and do neural scores add to structure? (v3, pre-registered) | **Neither.** With 1,460 training variables in 15 projects, the expanded RGCN reached 247, 251 and 239 of 571 fresh development variables. The structural baseline reached 269. | [Type pilot v3](benchmarks/selective_analysis/route_b/README.md#type-pilot-v3-results) |
 | Does a learned structural backend order beat the fixed orders? (v4, pre-registered) | **Not supported.** On 62 held-out queries in 17 binary groups, the symbolic-first cascade verified 120 of 124 trials in 35.1 s, and the learned order 110 in 60.9 s. The cascade matched the oracle on verified decisions. One ill-defined kernel (an out-of-buffer read) caused wrong decisions in both symbolic-first arms. | [Structural selection](benchmarks/selective_analysis/route_b/README.md#route-b-v4-structural-selection-results) |
 | Is the cascade equivalent to the oracle, and is the learned order non-superior? (v5, pre-registered) | 169 sanitizer-screened queries in 41 binary groups, with no wrong decisions. **Q2 supported:** the learned order verified 326 of 338 trials in 113.7 s, against 332 in 97.0 s for the cascade, and was measurably slower. **Q1 not supported:** the oracle added no verified decisions. Its time headroom was 0.030 s per trial, with a 90% interval of [0.000, 0.067] s, so the upper bound exceeds the 0.05 s margin. All of it came from jsonsl and zopfli. | [Cascade headroom](benchmarks/selective_analysis/route_b/README.md#route-b-v5-cascade-headroom-results) |
+| How does the v5 comparison change with the budget? (report-only, not pre-registered) | Reconstructed offline from the recorded 3 s run for budgets of 0.25-3 s. The reconstruction reproduces the recorded 3 s summary exactly. The cascade matched the oracle on time and verified decisions up to 1.0 s. The oracle's verified advantage appears only at 1.25-2.0 s, at most 10 of 338 trials (328 against 318 at 1.5 s). The learned order's point estimate was slower than the cascade at every budget. | [Budget sensitivity](benchmarks/selective_analysis/route_b/README.md#route-b-v5-budget-sensitivity-report-only) |
 | Were earlier panels affected by undefined behavior? | The v5 sanitizer screen excluded 20 of 187 built kernels. On the v4 panel it excluded only `sds-sdsAllocSize-L300`, the query behind every v4 wrong decision. Without that kernel, v4 has no wrong decisions and its decision is unchanged. | [Cascade headroom](benchmarks/selective_analysis/route_b/README.md#route-b-v5-cascade-headroom-results) |
 | Did neural type information improve the first Route B scheduling pilot? | All six programs had usable predictions. At the primary budget, B resolved 16/24 trials, Top-1 resolved 14/24, unscored Top-K resolved 12/24, and scored Top-K resolved 13/24. The pilot's advancement criterion was unmet. | [Route B results](benchmarks/selective_analysis/route_b/README.md#wsl-results) |
 | Does the frozen checkpoint support native inputs? | Seven of twelve functions have verified genuine entry predictions. Five were refused before inference for unsupported relation IDs. utf8proc and LZ4 have identical full entry logits, and their encoded input graphs are identical up to a node renumbering that preserves features, relations and readout. | [Native information assessment](benchmarks/selective_analysis/route_b/README.md#local-information-assessment) |
@@ -129,6 +130,7 @@ keeps generated files under the parent directory's `.scratch/selective_analysis/
 | OPM contracts and rendering | `python -B scripts/validate_architecture.py --render` | Python and Graphviz |
 | Route B v4 test | Six ordered steps, from `scripts/regress_route_b_v4_backends.py` to `scripts/run_route_b_v4_panel.py` | Windows MinGW and WSL `angr-env` |
 | Route B v5 test | Sixteen ordered steps, from `scripts/prepare_route_b_v5_sources.py` to `scripts/report_route_b_v5.py` | Windows MinGW and WSL `angr-env`; source fetching needs network access |
+| Route B v5 budget sensitivity (report-only) | `python -B scripts/analyze_route_b_v5_budget.py --run <v5 run directory> --output <new directory> --figure` | Python with NumPy and Matplotlib, no angr |
 | Offline v4/v5 tests | `python -B -m pytest -q tests/test_route_b_v5_*.py tests/test_route_b_v4_*.py tests/test_structural_features.py` | Python, no angr |
 
 The [reproducibility guide](docs/REPRODUCIBILITY.md#route-b-v4-and-v5-pipelines)
@@ -153,7 +155,7 @@ its offline evaluation command.
   behavior, or disagrees between compilers, are excluded before the freeze.
 - **Artifact checks.** The guarded model path preserves source and model hashes,
   location traces and logits. The local v23 synchronization passed 1,285 tests
-  and validated 22 OPM views. The offline v4 and v5 suites pass 176 tests. See
+  and validated 22 OPM views. The offline v4 and v5 suites pass 184 tests. See
   the [verification record](docs/VERIFICATION.md).
 
 ## Limitations
@@ -164,14 +166,22 @@ The findings hold at the tested scale:
 - The backend panels have 62 queries in 17 groups (v4) and 169 queries in 41
   groups (v5).
 - v4 and v5 cover two backends, a 3 s budget per query and a finite domain of 256
-  inputs per write-bound query.
-- Their kernels are x86-64 freestanding fixtures built with MinGW.
+  inputs per write-bound query. Smaller budgets were only reconstructed from the
+  recorded 3 s run, as a report-only analysis.
+- Their kernels are single functions taken from open-source C projects and Juliet
+  test cases. They were built as x86-64 freestanding fixtures with MinGW-w64
+  GCC 8.1 at `-O1` only. Other optimization levels, compilers, architectures and
+  whole-program binaries were not tested.
 - One selector model family was tested: structural logistic and ridge regression
-  with an expected-time order rule.
+  with an expected-time order rule. The v5 selector was fitted on the 141 v4
+  queries and tested on projects disjoint from every earlier corpus. No external
+  tool and no stronger symbolic heuristic was compared.
 
 v5 did not establish that the cascade is equivalent to the oracle within the
-time margin. The type interface relies on DWARF locations, and scores are
-uncalibrated. These results do not establish a general limit for other backend
+time margin. The type interface relies on DWARF locations for variable identity,
+no fully stripped inference result is reported, and scores are uncalibrated.
+With two backends, the derived oracle bounds what any order selector could gain
+on these panels. These results do not establish a general limit for other backend
 catalogs, model families or query domains.
 
 ## Repository structure
@@ -184,10 +194,14 @@ scripts/                           Experiment, panel-building and validation ent
 docs/architecture/                 OPM DOT sources, SVGs and frozen specifications
 docs/pilot_evidence.md             Chronological evidence and receipt identities
 tests/                             Contract, analysis and reproduction checks
+src/pipeline.py and other src/ packages
+                                   Legacy OPM taint pipeline (with scripts/run_pipeline.py,
+                                   evaluate.py and run_batch_tests.py); not used by Route B
 ```
 
 The [documentation map](docs/README.md) links the current guides and earlier
-experiments on the separate legacy pipeline.
+experiments on the separate legacy pipeline. Legacy modules carry a `LEGACY`
+notice in their docstrings.
 
 ## Citation
 

@@ -1,4 +1,8 @@
 """
+LEGACY: part of the original OPM taint pipeline (src/pipeline.py). It is not used by the
+selective-analysis study in src/selective_analysis/ or by any Route B result; see
+docs/README.md, "Legacy implementation records".
+
 Type Recovery Module (GNN-Based)
 
 Implements: CFG + DFG → GNNSemanticInference → TypeRecoveryOutput

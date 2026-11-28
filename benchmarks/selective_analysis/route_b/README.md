@@ -3218,3 +3218,41 @@ Taken together with v1-v4, the result is a characterization rather than a method
 
 The obvious follow-up (an early symbolic give-up rule) is outside the frozen v5 design and needs
 its own pre-registration.
+
+### Route B v5 budget sensitivity (report-only)
+
+This analysis was added after the v5 decision and is not pre-registered. It changes no v5
+decision. `scripts/analyze_route_b_v5_budget.py` re-reads the recorded run
+`route-b-v5-run-20261122T222921001778Z` and runs no backend. The v5 runner gives each request
+one deadline that the whole cascade shares, and every solver call is limited to the time left
+before it. A trial that became decisive after t seconds therefore runs the same prefix under any
+budget of at least t. For a budget B below 3 s, each recorded trial is kept if it was decisive
+within B. Otherwise it becomes unknown and is charged B, the pre-registered rule. The
+reconstruction ignores timing noise near B, and budgets above 3 s cannot be reconstructed. At
+3 s it reproduces the recorded totals and contrasts exactly. The output is
+`route-b-v5-budget-20261128T204239Z` (`budget.json`, `budget.md`, `budget.png`).
+
+| Budget (s) | F verified / s | C verified / s | L verified / s | O verified / s | D_t(F,O) s [90%] | D_t(F,L) s [90%] |
+| ---: | --- | --- | --- | --- | --- | --- |
+| 0.25 | 292 / 40.8 | 0 / 84.5 | 290 / 41.2 | 292 / 40.8 | 0.000 [0.000, 0.000] | -0.001 [-0.003, 0.000] |
+| 0.50 | 301 / 50.9 | 8 / 168.0 | 297 / 52.2 | 301 / 50.9 | 0.000 [0.000, 0.000] | -0.004 [-0.009, -0.000] |
+| 1.00 | 311 / 67.1 | 110 / 309.6 | 305 / 71.2 | 311 / 67.1 | 0.000 [0.000, 0.000] | -0.012 [-0.025, -0.002] |
+| 1.50 | 318 / 78.1 | 178 / 409.5 | 312 / 85.3 | 328 / 75.8 | 0.007 [0.000, 0.015] | -0.021 [-0.042, -0.005] |
+| 2.00 | 320 / 87.9 | 246 / 474.1 | 312 / 98.3 | 330 / 80.6 | 0.022 [0.000, 0.048] | -0.031 [-0.060, -0.008] |
+| 3.00 | 332 / 97.0 | 298 / 533.9 | 326 / 113.7 | 332 / 86.8 | 0.030 [0.000, 0.067] | -0.049 [-0.098, -0.011] |
+
+`budget.md` also lists 0.75, 1.25 and 2.5 s and the verified-rate contrasts.
+
+![Verified trials and contrasts by budget](figures/v5_budget_sensitivity.png)
+
+- **Up to 1.0 s** the cascade equals the oracle in verified trials and charged time.
+- **From 1.25 to 2.0 s** the oracle verifies up to 10 more of 338 trials than the cascade (328
+  against 318 at 1.5 s). These are the jsonsl and zopfli kernels: concrete-first finishes them in
+  1.22-1.31 s, while the cascade needs 2.15-2.47 s after the symbolic certificate gives up. At
+  2.5 s and above the cascade verifies them too, and only the time difference remains.
+- **The learned order** is slower than the cascade at every budget. From 0.5 s upward, the whole
+  90% interval of D_t(F,L) is below zero.
+
+The headroom an order selector could use is therefore limited to a narrow budget range and to a
+few kernels. This agrees with the v5 reading that an early symbolic give-up rule, not a learned
+order, is the natural follow-up.

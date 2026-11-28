@@ -9,6 +9,8 @@ At this scale, the pre-registered series found:
 [v5 results](../benchmarks/selective_analysis/route_b/README.md#route-b-v5-cascade-headroom-results): 169 queries in 41 binary groups, no wrong decisions.
 **Q1 not supported:** oracle time headroom was 0.030 s per trial, with a 90% interval of [0.000, 0.067] s against a 0.05 s margin; it added no verified decisions.
 **Q2 supported:** learned order was non-superior to the cascade. Time headroom came entirely from jsonsl and zopfli.
+A report-only [budget sensitivity](../benchmarks/selective_analysis/route_b/README.md#route-b-v5-budget-sensitivity-report-only), reconstructed from the recorded run, finds the cascade equal to the oracle up to 1.0 s, an oracle advantage of at most 10 of 338 verified trials at 1.25-2.0 s, and a slower learned order at every budget.
+Legacy OPM modules (`src/pipeline.py` and the other `src/` packages outside `selective_analysis`) now carry a `LEGACY` docstring notice.
 See the [design](../benchmarks/selective_analysis/route_b/cascade_headroom_v5_design.md), [amendments](../benchmarks/selective_analysis/route_b/README.md#pre-registered-series) and [reproduction steps](REPRODUCIBILITY.md#route-b-v4-and-v5-pipelines).
 The earlier checkpoint and chronological development notes below are retained.
 
