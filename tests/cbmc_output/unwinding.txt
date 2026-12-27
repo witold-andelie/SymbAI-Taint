@@ -1,0 +1,152 @@
+CBMC version 6.5.0 (cbmc-6.5.0) 64-bit x86_64 linux
+Type-checking md4c-md_is_unicode_whitespace__-L610-cap2
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is SATISFIABLE
+Building error trace
+Running propositional reduction
+SAT checker inconsistent: instance is UNSATISFIABLE
+
+** Results:
+md4c-md_is_unicode_whitespace__-L610-cap2.i function cbmc_harness
+[cbmc_harness.assertion.1] line 1295 query: SUCCESS
+
+md4c-md_is_unicode_whitespace__-L610-cap2.i function md_unicode_bsearch__
+[md_unicode_bsearch__.unwind.0] line 1258 unwinding assertion loop 0: FAILURE
+
+Trace for md_unicode_bsearch__.unwind.0:
+
+State 9 file md4c-md_is_unicode_whitespace__-L610-cap2.i function __CPROVER_initialize line 1285 thread 0
+----------------------------------------------------
+  evaluation_output[0ll]=0 (00000000)
+
+State 10 file md4c-md_is_unicode_whitespace__-L610-cap2.i function __CPROVER_initialize line 1285 thread 0
+----------------------------------------------------
+  evaluation_output[1ll]=0 (00000000)
+
+State 12 file md4c-md_is_unicode_whitespace__-L610-cap2.i function __CPROVER_initialize line 1275 thread 0
+----------------------------------------------------
+  WHITESPACE_MAP[0ll]=32u (00000000 00000000 00000000 00100000)
+
+State 13 file md4c-md_is_unicode_whitespace__-L610-cap2.i function __CPROVER_initialize line 1275 thread 0
+----------------------------------------------------
+  WHITESPACE_MAP[1ll]=160u (00000000 00000000 00000000 10100000)
+
+State 14 file md4c-md_is_unicode_whitespace__-L610-cap2.i function __CPROVER_initialize line 1275 thread 0
+----------------------------------------------------
+  WHITESPACE_MAP[2ll]=5760u (00000000 00000000 00010110 10000000)
+
+State 15 file md4c-md_is_unicode_whitespace__-L610-cap2.i function __CPROVER_initialize line 1275 thread 0
+----------------------------------------------------
+  WHITESPACE_MAP[3ll]=1073750016u (01000000 00000000 00100000 00000000)
+
+State 16 file md4c-md_is_unicode_whitespace__-L610-cap2.i function __CPROVER_initialize line 1275 thread 0
+----------------------------------------------------
+  WHITESPACE_MAP[4ll]=2147491850u (10000000 00000000 00100000 00001010)
+
+State 17 file md4c-md_is_unicode_whitespace__-L610-cap2.i function __CPROVER_initialize line 1275 thread 0
+----------------------------------------------------
+  WHITESPACE_MAP[5ll]=8239u (00000000 00000000 00100000 00101111)
+
+State 18 file md4c-md_is_unicode_whitespace__-L610-cap2.i function __CPROVER_initialize line 1275 thread 0
+----------------------------------------------------
+  WHITESPACE_MAP[6ll]=8287u (00000000 00000000 00100000 01011111)
+
+State 19 file md4c-md_is_unicode_whitespace__-L610-cap2.i function __CPROVER_initialize line 1275 thread 0
+----------------------------------------------------
+  WHITESPACE_MAP[7ll]=12288u (00000000 00000000 00110000 00000000)
+
+State 23 file md4c-md_is_unicode_whitespace__-L610-cap2.i function cbmc_harness line 1292 thread 0
+----------------------------------------------------
+  x=161ull (00000000 00000000 00000000 00000000 00000000 00000000 00000000 10100001)
+
+Assumption:
+  file md4c-md_is_unicode_whitespace__-L610-cap2.i line 1293 function cbmc_harness
+  x <= 255ull
+
+State 29 file md4c-md_is_unicode_whitespace__-L610-cap2.i function cbmc_harness line 1294 thread 0
+----------------------------------------------------
+  x=161ull (00000000 00000000 00000000 00000000 00000000 00000000 00000000 10100001)
+
+State 33 file md4c-md_is_unicode_whitespace__-L610-cap2.i function probe_index line 1283 thread 0
+----------------------------------------------------
+  codepoint=161u (00000000 00000000 00000000 10100001)
+
+State 38 file md4c-md_is_unicode_whitespace__-L610-cap2.i function md_is_unicode_whitespace__ line 1280 thread 0
+----------------------------------------------------
+  codepoint=161u (00000000 00000000 00000000 10100001)
+
+State 39 file md4c-md_is_unicode_whitespace__-L610-cap2.i function md_is_unicode_whitespace__ line 1280 thread 0
+----------------------------------------------------
+  map=WHITESPACE_MAP (00000010 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 40 file md4c-md_is_unicode_whitespace__-L610-cap2.i function md_is_unicode_whitespace__ line 1280 thread 0
+----------------------------------------------------
+  map_size=8ull (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00001000)
+
+State 41 file md4c-md_is_unicode_whitespace__-L610-cap2.i function md_unicode_bsearch__ line 1254 thread 0
+----------------------------------------------------
+  beg=0 (00000000 00000000 00000000 00000000)
+
+State 42 file md4c-md_is_unicode_whitespace__-L610-cap2.i function md_unicode_bsearch__ line 1254 thread 0
+----------------------------------------------------
+  end=0 (00000000 00000000 00000000 00000000)
+
+State 43 file md4c-md_is_unicode_whitespace__-L610-cap2.i function md_unicode_bsearch__ line 1255 thread 0
+----------------------------------------------------
+  pivot_beg=0 (00000000 00000000 00000000 00000000)
+
+State 44 file md4c-md_is_unicode_whitespace__-L610-cap2.i function md_unicode_bsearch__ line 1255 thread 0
+----------------------------------------------------
+  pivot_end=0 (00000000 00000000 00000000 00000000)
+
+State 45 file md4c-md_is_unicode_whitespace__-L610-cap2.i function md_unicode_bsearch__ line 1256 thread 0
+----------------------------------------------------
+  beg=0 (00000000 00000000 00000000 00000000)
+
+State 46 file md4c-md_is_unicode_whitespace__-L610-cap2.i function md_unicode_bsearch__ line 1257 thread 0
+----------------------------------------------------
+  end=7 (00000000 00000000 00000000 00000111)
+
+State 48 file md4c-md_is_unicode_whitespace__-L610-cap2.i function md_unicode_bsearch__ line 1259 thread 0
+----------------------------------------------------
+  pivot_end=3 (00000000 00000000 00000000 00000011)
+
+State 49 file md4c-md_is_unicode_whitespace__-L610-cap2.i function md_unicode_bsearch__ line 1259 thread 0
+----------------------------------------------------
+  pivot_beg=3 (00000000 00000000 00000000 00000011)
+
+State 51 file md4c-md_is_unicode_whitespace__-L610-cap2.i function md_unicode_bsearch__ line 1261 thread 0
+----------------------------------------------------
+  pivot_end=4 (00000000 00000000 00000000 00000100)
+
+State 54 file md4c-md_is_unicode_whitespace__-L610-cap2.i function md_unicode_bsearch__ line 1265 thread 0
+----------------------------------------------------
+  end=2 (00000000 00000000 00000000 00000010)
+
+State 58 file md4c-md_is_unicode_whitespace__-L610-cap2.i function md_unicode_bsearch__ line 1259 thread 0
+----------------------------------------------------
+  pivot_end=1 (00000000 00000000 00000000 00000001)
+
+State 59 file md4c-md_is_unicode_whitespace__-L610-cap2.i function md_unicode_bsearch__ line 1259 thread 0
+----------------------------------------------------
+  pivot_beg=1 (00000000 00000000 00000000 00000001)
+
+State 64 file md4c-md_is_unicode_whitespace__-L610-cap2.i function md_unicode_bsearch__ line 1267 thread 0
+----------------------------------------------------
+  beg=2 (00000000 00000000 00000000 00000010)
+
+Violated property:
+  file md4c-md_is_unicode_whitespace__-L610-cap2.i function md_unicode_bsearch__ line 1258 thread 0
+  unwinding assertion loop 0
+
+
+
+** 1 of 2 failed (2 iterations)
+VERIFICATION FAILED

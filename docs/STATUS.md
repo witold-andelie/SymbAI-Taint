@@ -2,23 +2,33 @@
 
 ## Current checkpoint (Route B v5)
 
-At this scale, the pre-registered series found:
-- no incremental neural type information beyond a structural baseline (v2, v3);
-- no gain from a learned structural order over the fixed symbolic-then-concrete
-  cascade (v4, v5).
+Main question: how much can learned information improve on a fixed symbolic-then-concrete cascade
+under the same budget? The [README](../README.md#key-results) defines RQ1-RQ4.
+
+| Question | Status | Basis |
+| --- | --- | --- |
+| RQ1, neural types in the scheduler | No gain shown; open beyond the pilot's scale. | First Route B pilot: no stable gain on six authored programs. The v2 and v3 conditions for a larger scheduling test were not met, so it was not run. |
+| RQ2, candidate sets and scores beyond Top-1 | Not supported in the first pilot; not pursued. | First Route B pilot. |
+| RQ3, learned structural order | No gain over the cascade at the tested scale. | v4, v5 Q2. No neural arm. |
+| RQ4, room left by the cascade | Measured in v5; equivalence with the oracle not shown. | v5 Q1. |
+| Comparison with established tools | Done after v5, on the same queries. BINSEC was faster than the cascade and lost no verified trials; no clear order with CBMC. | [External baseline](../benchmarks/selective_analysis/route_b/README.md#external-baseline-on-the-v5-panel). |
+
 [v5 results](../benchmarks/selective_analysis/route_b/README.md#route-b-v5-cascade-headroom-results): 169 queries in 41 binary groups, no wrong decisions.
 **Q1 not supported:** oracle time headroom was 0.030 s per trial, with a 90% interval of [0.000, 0.067] s against a 0.05 s margin; it added no verified decisions.
 **Q2 supported:** learned order was non-superior to the cascade. Time headroom came entirely from jsonsl and zopfli.
+The open points in the literature that these questions address are listed in the [related-work note](../benchmarks/selective_analysis/route_b/related_work_type_pilots.md#what-remains-open).
 A report-only [budget sensitivity](../benchmarks/selective_analysis/route_b/README.md#route-b-v5-budget-sensitivity-report-only), reconstructed from the recorded run, finds the cascade equal to the oracle up to 1.0 s, an oracle advantage of at most 10 of 338 verified trials at 1.25-2.0 s, and a slower learned order at every budget.
+The cascade is the best fixed order of the project's own two checkers and not a strong baseline in general.
+An exploratory probe with up to 2^32 inputs did not meet its rule for a further selection study on single-function queries.
 Legacy OPM modules (`src/pipeline.py` and the other `src/` packages outside `selective_analysis`) now carry a `LEGACY` docstring notice.
 See the [design](../benchmarks/selective_analysis/route_b/cascade_headroom_v5_design.md), [amendments](../benchmarks/selective_analysis/route_b/README.md#pre-registered-series) and [reproduction steps](REPRODUCIBILITY.md#route-b-v4-and-v5-pipelines).
 The earlier checkpoint and chronological development notes below are retained.
 
-Updated 13 November 2026. The active protocol is **frozen pilot v1**, established on
-10 November; the latest completed diagnostic is **development v23**. Development
-revision numbers are separate from the legacy 13-stage pipeline's version numbers.
+## Earlier checkpoint (development v23, 13 November 2026)
 
-## Current checkpoint
+At that date the active protocol was **frozen pilot v1**, established on 10 November, and the
+latest completed diagnostic was **development v23**. Development revision numbers are separate from
+the legacy 13-stage pipeline's version numbers.
 
 The external DWARF location adapter now works with the observed pyelftools 0.27 entry
 API in the original TYGR runtime. The corrected v22.1 WSL run, reusing the same v21 ELF,
@@ -67,8 +77,9 @@ training, LLM or GPU is required for the model-free developer mechanisms.
   expanded-only within known panels; they do not establish a neural gain.
 - The existing v13 routing diagnostic produced no B/C/D order change on three known
   integration queries. It is a result about that heuristic and panel.
-- RQ1/RQ2, calibrated uncertainty, type accuracy, cross-project generalization and an
-  independent algorithm contribution remain open.
+- RQ1 and RQ2 have only the small first-pilot test described above; no gain was shown, and they
+  remain open beyond that scale. Calibrated uncertainty and an independent algorithm contribution
+  also remain open.
 - Scoped results rely on explicit program-model assumptions. Native replay and
   whole-program correctness are not established.
 - The active acquisition is DWARF-assisted, so it does not demonstrate fully stripped
@@ -87,7 +98,7 @@ The public tree contains implementation, authored fixtures, tests, specification
 rendered views. Upstream source, model weights, Conda environments, generated binaries
 and historical raw bundles are excluded. See [reproducibility](REPRODUCIBILITY.md).
 
-## Next research decision
+## Chronological record from the first Route B pilot onward
 
 Route B starts with the [paired information pilot](../benchmarks/selective_analysis/route_b/README.md).
 It fixes six new authored program groups, twelve queries and four information arms.
@@ -951,7 +962,7 @@ admitted development variables. The single pre-registered run reproduced all six
 v1 A1/A2 digests. Its decision was **No R1**: the four-layer RGCN beat the
 two-layer model by +39, +6 and -7 of 200 variables, with worse NLL in two seeds.
 The deterministic structural baseline A5 reached 121/200, ahead of every GNN arm.
-Neural type scores therefore show no incremental value here; the next step is a
+Neural type scores therefore did not exceed the structural baseline here; the next step is a
 separately pre-registered training-coverage expansion. See
 [v2 results](../benchmarks/selective_analysis/route_b/README.md#type-pilot-v2-results).
 That expansion is now fixed in the
@@ -962,7 +973,8 @@ structure (H2) and stacked scores versus structure (H3). Its projects are
 pinned. The completed v3 run (1,460 training and 571 fresh development variables)
 decided **Neither**: more coverage did not reliably improve the four-layer RGCN (+29, +40,
 +11 against a margin of 29), and neither the GNN nor the stacked model beat the
-structural baseline. Neural type information shows no incremental value at this scale;
+structural baseline. The condition for a scheduling test with neural types was not met. The
+stacked model was poorly conditioned, so it is not evidence for or against complementarity;
 Variant E is not pursued. See
 [v3 results](../benchmarks/selective_analysis/route_b/README.md#type-pilot-v3-results).
 The pre-registered v4 test of a learned structural backend order on 62 held-out finite-domain

@@ -17,7 +17,8 @@ metrics must not be confused with development revisions of the frozen pilot.
 | [Reproducibility](REPRODUCIBILITY.md) | Public files, external dependencies, v4/v5 pipelines and local receipt replay. |
 | [Runtime compatibility](VERSION_COMPAT.md) | Measured Windows/WSL and native TYGR environments. |
 | [Synchronization verification](VERIFICATION.md) | Local/public-export tests, optional skips and rendering checks. |
-| [Research write-up](PAPER_MATERIAL.md) | Supportable observations and missing evidence. |
+| [Research write-up](PAPER_MATERIAL.md) | Question, evidence and allowed claims, step by step. |
+| [Related work](../benchmarks/selective_analysis/route_b/related_work_type_pilots.md) | What the literature shows and which points remain open. |
 
 ## Route B pre-registrations and results
 
@@ -27,6 +28,7 @@ metrics must not be confused with development revisions of the frozen pilot.
 | Type pilot v3 | [Training-coverage expansion](../benchmarks/selective_analysis/route_b/type_pilot_v3_preregistration.md) | None. | [Results](../benchmarks/selective_analysis/route_b/README.md#type-pilot-v3-results) |
 | Route B v4 | [Structural selection](../benchmarks/selective_analysis/route_b/structural_selection_v4_design.md) | None. | [Results](../benchmarks/selective_analysis/route_b/README.md#route-b-v4-structural-selection-results) |
 | Route B v5 | [Cascade headroom](../benchmarks/selective_analysis/route_b/cascade_headroom_v5_design.md) | [Amendment 1](../benchmarks/selective_analysis/route_b/cascade_headroom_v5_amendment_1.md), [amendment 2](../benchmarks/selective_analysis/route_b/cascade_headroom_v5_amendment_2.md), [amendment 3](../benchmarks/selective_analysis/route_b/cascade_headroom_v5_amendment_3.md). | [Results](../benchmarks/selective_analysis/route_b/README.md#route-b-v5-cascade-headroom-results) |
+| External baseline (added after v5) | Not pre-registered as part of v5; [protocol](../benchmarks/selective_analysis/route_b/external_baseline_protocol.md) frozen before the run. | None. | [Results](../benchmarks/selective_analysis/route_b/README.md#external-baseline-on-the-v5-panel) |
 
 ## Frozen specifications and evidence
 

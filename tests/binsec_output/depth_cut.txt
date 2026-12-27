@@ -1,0 +1,31 @@
+[sse:warning] Cut path 1 (max depth) @ 0x4010f4
+[sse:info] Empty path worklist: halting ...
+[sse:info] SMT queries
+             Preprocessing simplifications
+               total          6
+               sat            6
+               unsat          0
+               time           0.00
+             
+             Satisfiability queries
+               total          4
+               sat            4
+               unsat          0
+               unknown        0
+               time           0.00
+               average        0.00
+             
+           Exploration
+             total paths                      4
+             completed/cut paths              3
+             pending paths                    0
+             discontinued paths               1
+             failed assertions                0
+             branching points                 4
+             max path depth                   33
+             visited instructions (unrolled)  66
+             visited instructions (static)    63
+             
+           
+[sse:warning] Threat to completeness :
+              - 1 paths have reached the maximal depth and have been cut (-sse-depth)

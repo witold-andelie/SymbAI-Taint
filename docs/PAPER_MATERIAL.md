@@ -1,93 +1,100 @@
-# Research write-up: claims, evidence and missing experiments
+# Research write-up: question, evidence and allowed claims
 
-Updated 13 November 2026, development v23. This replaces the earlier 13-stage talk
-outline as the current writing guide. Historical implementation/results remain in
-[GNN_INTEGRATION](GNN_INTEGRATION.md), [JULIET_PILOT](JULIET_PILOT.md) and Git history.
-It is a research plan, not a validated publication abstract.
+Updated 27 December 2026, after Route B v5 and the external baseline. This replaces the plan of 13 November 2026, which
+predates the pre-registered series; that version is in the Git history. This is a guide for
+writing, not text for a paper.
 
-## Positioning
+## The question
 
-Working title: **Neural Type Information for Property-Directed Binary Analysis Scheduling**.
+**How much can learned information improve on a fixed symbolic-then-concrete cascade under the same
+budget?**
 
-The project studies whether frozen neural type predictions can help a shared scheduler
-choose local program-analysis operations under an equal total budget. Neural information
-may influence priorities without changing symbolic semantics; that is a legitimate
-experimental question. A useful signal and an original algorithm are separate claims.
+The setting is small and must be stated with the question: two checkers, one finite-domain
+memory-write query on a binary function, 256 inputs, and a budget of at most 3 s.
 
-RQ1 asks whether genuine type information adds end-to-end value over the same scheduler
-without it. RQ2 asks whether candidate sets and model scores add beyond Top-1. A, B, C
-and D are defined in the [frozen architecture](architecture.md). The first prototype
-requires no new neural training or LLM.
+The open points in the literature are listed, with their sources, in the
+[related-work note](../benchmarks/selective_analysis/route_b/related_work_type_pilots.md#what-remains-open).
+An introduction must name them. "There is little research on this" is not enough, and it would be
+wrong: selection against an oracle and the downstream value of types have both been measured.
 
-## Defensible observations
+## Closed chain from question to conclusion
 
-| Evidence | Supported statement | Unsupported extension |
-|---|---|---|
-| Twelve authored ELF mechanisms | Restricted checker/contracts and failure handling can be exercised. | Generalization to real projects or benchmark superiority. |
-| Early real end-to-end probe | Genuine acquisition and charged timeouts work; no gain on that query. | A neural speedup. |
-| Complementary non-neural controls | Different local analyses resolve different known mechanisms; a fixed cascade is a strong control. | A novel analysis theory or neural contribution. |
-| Corrected v22.1 acquisition | Three functions in one retained ELF yield seven genuine variable outputs with guarded input/output identities. | Type accuracy, event mapping completeness or three independent programs. |
-| v23 exact collision | Two table queries share actual model inputs and all 75-class output rows despite different historical operation capabilities. | All neural methods are incapable of useful guidance. |
-| Cold acquisition 8.305 s; previous cascade total 2.162 s | Costs motivate checking deployment overhead. | A paired speed comparison, runtime bound or warm-service result. |
+| Sub-question | Method | Result | Interpretation | Conclusion |
+| --- | --- | --- | --- | --- |
+| RQ1. Do neural types improve the scheduler? | First pilot: same selector and budget, with and without types; six authored programs. | At 0.15 s the type-blind arm resolved 16/24 trials, the neural arms 14, 12 and 13. At 0.50 s all resolved 18. | No stable gain on a small authored panel. | Not shown. |
+| RQ1, condition for a larger test | v2 and v3: do neural type scores beat, or add to, a structural baseline? | v2: 121/200 for structure, 59-88 for the four-layer GNN. v3: 269/571 against 239-251. | The pre-registered condition was not met, so the larger scheduling test was not run. | Open beyond the pilot's scale. |
+| RQ2. Do candidate sets and scores add to Top-1? | First pilot. | 12 and 13 of 24, against 14. | Not supported. The two Top-K arms chose the same first operations. | Not pursued. |
+| RQ3. Does a learned structural order beat the cascade? | v4 and v5 Q2, on projects not used before. | v4: 110 of 124 trials in 60.9 s, against 120 in 35.1 s. v5: 326 of 338 in 113.7 s, against 332 in 97.0 s. | No gain in either test. In v5 the 90% interval of the time difference excludes zero. | No, for this selector family. |
+| RQ4. How much could any order gain? | v5 Q1: an oracle over both orders, with margins set in advance. | No extra verified trial. 0.030 s per trial, 90% interval [0.000, 0.067]. | There was no verified headroom at 3 s. The time headroom comes from five kernels in two projects. | Measured. Equivalence within 0.05 s **not** shown. |
+| Added after v5: is the cascade competitive with established tools? | External baseline: CBMC and BINSEC on the v5 queries, protocol frozen before the run. | BINSEC 334 of 338 trials in 25.3 s, CBMC 330 in 60.8 s, cascade 332 in 89.6 s. | BINSEC saved 0.190 s per trial [0.085, 0.308]. No clear order with CBMC. | The cascade is not a strong baseline in general. |
 
-The [evidence index](pilot_evidence.md) preserves failures and corrections. Raw local
-bundles and weights are excluded; the [reproducibility guide](REPRODUCIBILITY.md)
-states what a public checkout can run. Software tests and diagram validation establish
-implementation properties, not scientific novelty.
+RQ4 supports the reading of RQ3: at 3 s, a perfect choice of order would have verified nothing more
+on this panel. RQ1 stands apart from RQ3 and RQ4, because v4 and v5 have no neural arm.
 
-## Candidate contribution, still to be demonstrated
+The external baseline limits RQ3 and RQ4 to the project's own two checkers. A perfect choice between
+the cascade and BINSEC would save only 0.002 s per trial over BINSEC alone. The study was added after
+v5 and must be reported as such.
 
-A future contribution would be a specific, reproducible selection mechanism whose
-incremental information and complete cost can be measured against strong alternatives.
-Combining a GNN, dependency graph and cost score is not itself evidence of novelty.
-Neither selection by uncertainty nor expected value divided by cost is an original
-principle on its own.
+v4 is not a continuation prescribed by v3. The v3 rule for its outcome was to report a negative
+result and stop. v4 asked a new question and has its own pre-registration.
 
-Related-work assessment must examine Manta's demand-driven/context- and flow-sensitive
-type refinement, OSPREY's probabilistic type recovery, TYGR's neural representation,
-traditional binary type inference, CEGAR refinement selection and learned analysis
-scheduling. The detailed algorithmic overlap must be checked against primary papers
-before claiming a new method. This document does not make a first-of-its-kind claim.
+## What each claim rests on
 
-## Minimum evaluation for a formal paper
+**Supported by our own data**
+- The learned structural order did not beat the cascade in v4 or v5, and was slower in v5.
+- On the v5 panel at 3 s, the oracle verified no further trial and saved 10.2 s of 97.0 s.
+- In v2 and v3, the structural baseline predicted more types correctly than the GNN with messages.
+- The sanitizer screen excluded 20 of 187 kernels: 17 for undefined behavior, 3 because the native
+  index disagreed between compilers. The only v4 kernel it excluded explains every v4 wrong
+  decision.
 
-1. Freeze fixed property queries and modeling assumptions. Count all queries, including
-   failures, missing mappings, timeouts and unresolved cases.
-2. Split by program/project before tuning. The known authored panels remain development
-   controls; repeated runs and multiple variable rows do not increase sample independence.
-3. Hold B/C/D's selector, parameters, non-type features, operation set and checker fixed.
-   Compare hidden types, Top-1, Top-K without scores and Top-K with actual scores.
-4. Include traditional recovered types with the same selector, fixed cascades, structural
-   scheduling and confidence-only selection as appropriate reproducible controls.
-5. Separate information-only ablation from full acquisition cost. Report model/graph/mapping,
-   selection, checking, validation, memory and total wall time with explicit cache treatment.
-6. Report resolved queries, scoped exclusions, violations, unknowns, wrong decisions and
-   budget curves. Repetition measures runtime variability; it is not independent data.
-7. Treat neural scores as uncalibrated unless calibration is independently evaluated.
-   Do not tune on test labels or use neural labels to exclude feasible paths.
+- On the v5 queries, BINSEC was faster than the cascade and lost no verified trials.
+- With inputs widened to 2^32 values, the best choice per query among four methods was better than
+  BINSEC alone on two queries in two projects (exploratory, known kernels).
 
-The initial information-value experiment should remain small and interpretable. A new
-benefit predictor or dependence-group optimizer is premature unless simpler controls
-show useful incremental information and cost headroom.
+**Supported by the literature, consistent with our data**
+- A selector can gain little when the gap to the oracle is small (Kerschke et al.).
+- A learned strategy may hardly help where simple heuristics already do well (Learch on small
+  programs).
+
+**Hypotheses without direct evidence here**
+- Stopping the symbolic checker early would recover part of the time headroom.
+- Queries that are hard for established tools, such as larger programs or other optimization levels would leave more room for selection.
+- Neural types could still help a scheduler in other settings.
+
+## Statements to avoid
+
+| Avoid | Why | Use instead |
+| --- | --- | --- |
+| "The cascade is near-optimal", "close to the oracle", "the headroom is small" | v5 Q1 failed its equivalence test. | Give the estimate, the interval and the margin, and say that equivalence was not shown. |
+| "Strong cascade", "strong baseline" | BINSEC was faster on the same queries. | "The best fixed order of our two checkers". |
+| "BINSEC's method is better" | The tools also differ in implementation language and solver bindings. | "BINSEC decided these queries faster", with the versions and settings. |
+| "Neural types add no information" | v2 and v3 measure Top-1 accuracy. The v3 stacked model was poorly conditioned. | "The neural scores did not exceed the structural baseline." |
+| "Neural types do not improve on the cascade" | They were never compared with the cascade in v4 or v5. | "The condition for that test was not met." |
+| "The neural model never beat the baseline" | In v3 a control without graph messages reached 278/571 by predicting every 64-bit value as `struct*`. | "The GNN did not beat the structural baseline", and report the control. |
+| "Few studies compare with an oracle" | It is standard in algorithm selection; Graves reports it. | Name the setting that has not been measured. |
+| "All 20 kernels had undefined behavior" | Three were excluded because compilers disagreed. | "17 and 3". |
+| A title with "GNN" as the tested cause, or with "taint analysis" | The neural evidence is indirect, and there is no taint result. | A title on learned scheduling, the two checkers and the evaluation. |
 
 ## Scope wording
 
-Use “modeled witness” and “excluded within the declared query scope.” Native input
-replay is not implemented. A single path exclusion does not prove the entire query
-excluded; a scoped query exclusion does not prove the program correct.
+- Kernels are single functions, built for x86-64 as freestanding fixtures with MinGW-w64 GCC 8.1 at
+  `-O1`. Results do not cover whole programs, other architectures or other optimization levels.
+- Use "modeled witness" and "excluded within the declared query scope". A scoped exclusion does not
+  prove a program correct.
+- Use "DWARF-assisted acquisition". No fully stripped type recovery is claimed.
+- Neural scores are uncalibrated.
+- The budget analysis below 3 s is report-only and was added after the v5 decision.
+- Scores from the legacy Juliet pipeline are historical and are not evidence for any question here.
 
-Use “DWARF-assisted acquisition,” rather than claiming end-to-end fully stripped type
-recovery. Ground-truth type labels are not supplied to the model, but variable-location
-metadata is still an input to extraction.
+## Check before submission
 
-The legacy Juliet scores came from another pipeline and include asymmetric positive-only
-rechecking. Preserve them as historical observations, rather than citing them as RQ1/RQ2
-evidence or an unbiased neural gain. No journal quartile or acceptance outcome follows
-from the current pilot.
+1. Each open point named in the introduction has a method, a result and a conclusion.
+2. Each sentence in the discussion belongs to one of the three groups above, and hypotheses are
+   marked as such.
+3. Each number traces to the [Route B results](../benchmarks/selective_analysis/route_b/README.md)
+   or to a retained evidence file.
+4. Each cited work was read. The related-work note marks those seen as abstract or excerpt only.
+5. The title and abstract promise nothing that the results do not show.
 
-## Next decision
-
-The repair is complete. Retain the three typed cases as regression/cost controls and
-design a small independent panel with an explicit information-value hypothesis. If the
-same scheduler gains no stable end-to-end advantage, report that result and investigate
-its cause before increasing system complexity. See [STATUS](STATUS.md).
+See [STATUS](STATUS.md) for the current state.

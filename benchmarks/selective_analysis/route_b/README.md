@@ -9,6 +9,19 @@
 | Route B v4 | [Structural selection](structural_selection_v4_design.md) | None. | [Results](#route-b-v4-structural-selection-results) |
 | Route B v5 | [Cascade headroom](cascade_headroom_v5_design.md) | [Amendment 1](cascade_headroom_v5_amendment_1.md), [amendment 2](cascade_headroom_v5_amendment_2.md), [amendment 3](cascade_headroom_v5_amendment_3.md). | [Results](#route-b-v5-cascade-headroom-results) |
 
+**How the studies connect.** The first pilot below compares the scheduler with and without neural
+types on six authored programs and finds no stable gain. v2 and v3 then set conditions for a
+larger scheduling comparison with neural types. v2 required a better representation and a gain over
+a structural baseline (R1 and R2). v3 required the neural scores to beat that baseline or to add to
+it (H2 or H3). Neither condition was met, so that comparison was not run. The v3 rule for this
+outcome was to report a negative result for neural types at this scale and stop. v4 is a separate, later pre-registration with a new question: does a
+learned order based on *structural* features beat a fixed order? v5 repeats that test on a larger
+panel and measures how much any choice between the two orders could gain. v4 and v5 have no neural
+arm, so they do not test neural types. [Related work](related_work_type_pilots.md#what-remains-open)
+states which open points these studies address.
+
+## First pilot
+
 This experiment measures whether genuine neural type information helps the existing
 selector within an analysis budget. It runs before any development of Variant E.
 The test panel is new relative to the v1–v23 development records. Six separately
@@ -3140,9 +3153,11 @@ query is therefore ill-defined rather than a checker failure on defined code. It
 wrong decision under the protocol. Future panel builders need an out-of-buffer read screen (for
 example, a sanitizer-instrumented native reference) before admitting pointer-parameter kernels.
 
-Across v1-v4, neither neural type scores nor a learned structural order improved on the fixed
-symbolic-to-concrete cascade for finite-domain write-bound queries at this scale. Per the
-pre-registration, Route B now reports the characterization and these negative results.
+In summary, the learned structural order did not improve on the fixed symbolic-to-concrete cascade
+for finite-domain write-bound queries on this panel. v4 has no neural arm: the v2 and v3 conditions
+for a scheduling test with neural types were not met, so neural types were not compared with this
+cascade. Per the pre-registration, Route B now reports the characterization and the negative
+results.
 
 ### Route B v5 cascade headroom results
 
@@ -3193,7 +3208,7 @@ byte-identical to the v4 freeze, and the re-run v4 regression gate passed
 **Pre-registered decisions.**
 - **Q1 not supported.** F's equivalence to the oracle is not shown. On verification there is no
   headroom: O verifies exactly what F verifies. In time, the point estimate (0.030 s per trial)
-  is inside the margin, but the interval's upper end (0.067 s) is not. All of the 10.3 s total
+  is inside the margin, but the interval's upper end (0.067 s) is not. All of the 10.2 s total
   headroom comes from two binary groups: jsonsl (56%) and zopfli (44%). Five of their kernels
   are not decided by the symbolic certificate within about 1 s; F then falls back to concrete
   enumeration and finishes in 2.2-2.5 s, while concrete-first finishes in about 1.25 s.
@@ -3210,14 +3225,21 @@ Report-only blocks (`route-b-v5-report-20261122T211650Z`):
 - v4 re-scored without the screen-excluded kernel: F 118, C 100, L 108 verified of 120, with no
   wrong decisions. The v4 decision is unchanged (not supported).
 
-Taken together with v1-v4, the result is a characterization rather than a method gain:
-- neither neural type scores nor learned structural selection improves on the fixed
-  symbolic-first cascade at this scale;
-- the cascade's remaining headroom is small;
-- that headroom is concentrated in a few kernels where the symbolic certificate gives up late.
+Taken together, v4 and v5 characterize the cascade; they do not show a method gain:
+- learned *structural* selection did not improve on the fixed symbolic-first cascade in either
+  test;
+- on the v5 panel, a perfect choice between the two orders would have verified no further trial at
+  3 s and saved 10.2 s of the cascade's 97.0 s;
+- equivalence with the oracle is **not** established, because the interval exceeds the margin;
+- the observed time headroom comes from five kernels in two projects, where the symbolic
+  certificate gives up after about 1 s.
 
-The obvious follow-up (an early symbolic give-up rule) is outside the frozen v5 design and needs
-its own pre-registration.
+Neural type scores are not part of this comparison. They were tested in the scheduler only in the
+[first pilot](#wsl-results), and v2 and v3 did not meet the condition for a larger test.
+
+One hypothesis for a follow-up is a rule that stops the symbolic checker early. It is untested here,
+could also lose queries that the symbolic checker decides late, and needs its own pre-registration
+and a comparison with [earlier work on solving-time prediction](related_work_type_pilots.md#learned-selection-and-scheduling).
 
 ### Route B v5 budget sensitivity (report-only)
 
@@ -3253,6 +3275,58 @@ reconstruction ignores timing noise near B, and budgets above 3 s cannot be reco
 - **The learned order** is slower than the cascade at every budget. From 0.5 s upward, the whole
   90% interval of D_t(F,L) is below zero.
 
-The headroom an order selector could use is therefore limited to a narrow budget range and to a
-few kernels. This agrees with the v5 reading that an early symbolic give-up rule, not a learned
-order, is the natural follow-up.
+On this panel, extra *verified* trials were available to an order selector only at the evaluated
+budgets from 1.25 to 2.0 s. The *time* headroom starts at 1.5 s, is largest at 2.5-3 s and was not
+measured above 3 s. Both come from the same few kernels in two projects, so another panel could
+look different.
+
+### External baseline on the v5 panel
+
+This study was added after the v5 decision. It is not part of the v5 pre-registration and changes no
+v5 decision. Its [protocol](external_baseline_protocol.md) and code were developed on the v4 queries
+and frozen by SHA-256 before either tool gave an answer on a v5 query. Freeze
+`external-freeze-20261227T202537Z`, run `external-run-20261227T202539Z`. The panel was run once.
+
+All arms ran in one session on the 169 v5 queries, with two repetitions and 3 s per query.
+
+| Arm | Verified (of 338) | Charged time (s) | Median (s) | Unknown |
+| --- | ---: | ---: | ---: | --- |
+| F, symbolic then concrete cascade | 332 | 89.6 | 0.070 | 6 late |
+| C, concrete first | 298 | 532.4 | 1.446 | 40 late |
+| CBMC 6.5.0, reads the C source | 330 | 60.8 | 0.067 | 8 timeouts |
+| BINSEC 0.11.2, reads the same binary | 334 | 25.3 | 0.036 | 4 timeouts |
+
+There were no wrong decisions and no unconfirmed violations. F and C were within 8% and 1% of their
+recorded v5 times, inside the 20% limit of the session check.
+
+| Tool T | D_t(F,T) s [90%] | D_v(T,F) [90%] | Rule | Room for a choice between F and T |
+| --- | --- | --- | --- | --- |
+| BINSEC | 0.190 [0.085, 0.308] | 0.006 [0.000, 0.017] | A: faster, no more loss than the margin | Not shown: 0.002 s [0.001, 0.005] over BINSEC |
+| CBMC | 0.085 [-0.050, 0.227] | -0.006 [-0.033, 0.018] | C: no clear order | Shown: 0.174 s [0.072, 0.289] over F |
+
+- **The cascade is not a strong baseline in general.** It is the best fixed order of our own two
+  checkers. v5 Q1 and Q2 hold for that pair only.
+- **F and CBMC complement each other, but this has no practical value here.** The best choice per
+  trial between them needs 30.9 s, more than BINSEC alone.
+- **Implementation matters.** BINSEC is OCaml with native solver bindings, CBMC is C++ and F is Python
+  on angr. The study does not separate method from implementation.
+
+**Exploratory probe on wider inputs.** The v4 and v5 kernels with a parameter of at least 32 bits were
+queried again with 2^16 and 2^32 inputs, 10 s per query and one repetition. The rule for a further
+selection study was written down before the run: at least 5 percentage points more decided queries or
+20% less time for the best choice per query, with the gains spread over at least 5 projects.
+
+| 2^32 inputs, 127 queries, 30 projects | Decided | Charged time (s) |
+| --- | ---: | ---: |
+| BINSEC | 125 | 28.8 |
+| CBMC | 125 | 44.9 |
+| Symbolic certificate (first stage of F) | 120 | 102.3 |
+| Native scan of all inputs | 114 | 442.5 |
+| Best choice per query | 127 | 5.3 |
+
+The best choice saves 81% of the time, but the gain comes from two queries in two projects, so the rule
+was not met. Two groups of queries were excluded after the run had started: those whose object would
+wrap the address space, and one kernel (`berry-binary_search`) that reads past its table for wider
+inputs. The rule fails with and without the exclusions. A wider input range alone does not make these
+single functions hard. The probe reuses known kernels and is not a confirmatory result. Its record is
+`probe-hard-20261227`.
