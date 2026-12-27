@@ -1,0 +1,55 @@
+{
+  "schema": "symbai.route_b_v4_run_summary.v1",
+  "queries": 62,
+  "groups": 17,
+  "records": 372,
+  "M1_verified": {
+    "F": 120,
+    "C": 100,
+    "L": 110
+  },
+  "M2_charged_seconds": {
+    "F": 35.13640119200039,
+    "C": 222.61194466400002,
+    "L": 60.88175085199953
+  },
+  "best_fixed": "F",
+  "M2_best_fixed_minus_L_bootstrap95": [
+    -67.28062661799783,
+    1.1677224210005193
+  ],
+  "oracle": {
+    "M1": 120.0,
+    "M2": 38.78970964800004
+  },
+  "wrong_decisions": [
+    {
+      "case": "sds-sdsAllocSize-L300-cap3",
+      "arm": "F",
+      "repetition": 0,
+      "status": "violation"
+    },
+    {
+      "case": "sds-sdsAllocSize-L300-cap3",
+      "arm": "L",
+      "repetition": 0,
+      "status": "violation"
+    },
+    {
+      "case": "sds-sdsAllocSize-L300-cap3",
+      "arm": "L",
+      "repetition": 1,
+      "status": "violation"
+    },
+    {
+      "case": "sds-sdsAllocSize-L300-cap3",
+      "arm": "F",
+      "repetition": 1,
+      "status": "violation"
+    }
+  ],
+  "L_concrete_first_queries": 6,
+  "worker_replacements": 0,
+  "decision": "not_supported",
+  "positive_claim_blocked_by_wrong_decisions": true
+}

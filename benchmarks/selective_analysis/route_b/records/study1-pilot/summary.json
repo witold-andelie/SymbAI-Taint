@@ -1,0 +1,366 @@
+{
+  "schema": "symbai.route_b_information_summary.v1",
+  "program_groups": 6,
+  "queries": 12,
+  "repetitions": 2,
+  "primary_budget_seconds": 0.15,
+  "overview": [
+    {
+      "budget_seconds": 0.15,
+      "arm": "B",
+      "trials": 24,
+      "correct": 16,
+      "unknown": 8,
+      "wrong": 0,
+      "unavailable": 0
+    },
+    {
+      "budget_seconds": 0.15,
+      "arm": "C",
+      "trials": 24,
+      "correct": 14,
+      "unknown": 10,
+      "wrong": 0,
+      "unavailable": 0
+    },
+    {
+      "budget_seconds": 0.15,
+      "arm": "K",
+      "trials": 24,
+      "correct": 12,
+      "unknown": 12,
+      "wrong": 0,
+      "unavailable": 0
+    },
+    {
+      "budget_seconds": 0.15,
+      "arm": "D",
+      "trials": 24,
+      "correct": 13,
+      "unknown": 11,
+      "wrong": 0,
+      "unavailable": 0
+    },
+    {
+      "budget_seconds": 0.5,
+      "arm": "B",
+      "trials": 24,
+      "correct": 18,
+      "unknown": 6,
+      "wrong": 0,
+      "unavailable": 0
+    },
+    {
+      "budget_seconds": 0.5,
+      "arm": "C",
+      "trials": 24,
+      "correct": 18,
+      "unknown": 6,
+      "wrong": 0,
+      "unavailable": 0
+    },
+    {
+      "budget_seconds": 0.5,
+      "arm": "K",
+      "trials": 24,
+      "correct": 18,
+      "unknown": 6,
+      "wrong": 0,
+      "unavailable": 0
+    },
+    {
+      "budget_seconds": 0.5,
+      "arm": "D",
+      "trials": 24,
+      "correct": 18,
+      "unknown": 6,
+      "wrong": 0,
+      "unavailable": 0
+    }
+  ],
+  "primary_paired_comparisons": {
+    "C_vs_B": {
+      "available_group_deltas_by_repetition": {
+        "clip": [
+          0,
+          0
+        ],
+        "lanes": [
+          0,
+          0
+        ],
+        "palette": [
+          0,
+          0
+        ],
+        "mirror": [
+          0,
+          0
+        ],
+        "grid": [
+          0,
+          0
+        ],
+        "cadence": [
+          -1,
+          -1
+        ]
+      },
+      "unavailable_groups": [],
+      "consistent_gain_groups_with_order_change": [],
+      "groups_with_any_loss": [
+        "cadence"
+      ],
+      "first_action_changes": 24
+    },
+    "K_vs_B": {
+      "available_group_deltas_by_repetition": {
+        "clip": [
+          0,
+          -1
+        ],
+        "lanes": [
+          -1,
+          -1
+        ],
+        "palette": [
+          0,
+          0
+        ],
+        "mirror": [
+          -1,
+          0
+        ],
+        "grid": [
+          0,
+          0
+        ],
+        "cadence": [
+          0,
+          0
+        ]
+      },
+      "unavailable_groups": [],
+      "consistent_gain_groups_with_order_change": [],
+      "groups_with_any_loss": [
+        "clip",
+        "lanes",
+        "mirror"
+      ],
+      "first_action_changes": 24
+    },
+    "D_vs_B": {
+      "available_group_deltas_by_repetition": {
+        "clip": [
+          0,
+          0
+        ],
+        "lanes": [
+          -1,
+          -1
+        ],
+        "palette": [
+          0,
+          0
+        ],
+        "mirror": [
+          -1,
+          0
+        ],
+        "grid": [
+          0,
+          0
+        ],
+        "cadence": [
+          0,
+          0
+        ]
+      },
+      "unavailable_groups": [],
+      "consistent_gain_groups_with_order_change": [],
+      "groups_with_any_loss": [
+        "lanes",
+        "mirror"
+      ],
+      "first_action_changes": 24
+    },
+    "K_vs_C": {
+      "available_group_deltas_by_repetition": {
+        "clip": [
+          0,
+          -1
+        ],
+        "lanes": [
+          -1,
+          -1
+        ],
+        "palette": [
+          0,
+          0
+        ],
+        "mirror": [
+          -1,
+          0
+        ],
+        "grid": [
+          0,
+          0
+        ],
+        "cadence": [
+          1,
+          1
+        ]
+      },
+      "unavailable_groups": [],
+      "consistent_gain_groups_with_order_change": [
+        "cadence"
+      ],
+      "groups_with_any_loss": [
+        "clip",
+        "lanes",
+        "mirror"
+      ],
+      "first_action_changes": 12
+    },
+    "D_vs_K": {
+      "available_group_deltas_by_repetition": {
+        "clip": [
+          0,
+          1
+        ],
+        "lanes": [
+          0,
+          0
+        ],
+        "palette": [
+          0,
+          0
+        ],
+        "mirror": [
+          0,
+          0
+        ],
+        "grid": [
+          0,
+          0
+        ],
+        "cadence": [
+          0,
+          0
+        ]
+      },
+      "unavailable_groups": [],
+      "consistent_gain_groups_with_order_change": [],
+      "groups_with_any_loss": [],
+      "first_action_changes": 0
+    }
+  },
+  "arms_passing_information_gate": [],
+  "decision": "no_stable_increment_on_this_panel",
+  "acquisition_and_common_preparation_charged": false,
+  "variant_e_evaluated": false,
+  "group_preparation": {
+    "clip": {
+      "checked_input_values": 256,
+      "status": "confirmed",
+      "compiler_command": [
+        "gcc",
+        "-std=gnu11",
+        "-O1",
+        "-Werror",
+        "-DROUTE_B_SELF_CHECK",
+        "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-information-20261118T163008557109Z/source_snapshot/benchmarks/selective_analysis/route_b/clip.c",
+        "-o",
+        "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-information-20261118T163008557109Z/clip/reference"
+      ],
+      "reference_wall_seconds": 0.0044867000000294865,
+      "acquisition_wall_seconds": 7.347831941999971,
+      "neural_unavailable_reason": null
+    },
+    "lanes": {
+      "checked_input_values": 256,
+      "status": "confirmed",
+      "compiler_command": [
+        "gcc",
+        "-std=gnu11",
+        "-O1",
+        "-Werror",
+        "-DROUTE_B_SELF_CHECK",
+        "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-information-20261118T163008557109Z/source_snapshot/benchmarks/selective_analysis/route_b/lanes.c",
+        "-o",
+        "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-information-20261118T163008557109Z/lanes/reference"
+      ],
+      "reference_wall_seconds": 0.0045072000000345724,
+      "acquisition_wall_seconds": 5.443734080000013,
+      "neural_unavailable_reason": null
+    },
+    "palette": {
+      "checked_input_values": 256,
+      "status": "confirmed",
+      "compiler_command": [
+        "gcc",
+        "-std=gnu11",
+        "-O1",
+        "-Werror",
+        "-DROUTE_B_SELF_CHECK",
+        "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-information-20261118T163008557109Z/source_snapshot/benchmarks/selective_analysis/route_b/palette.c",
+        "-o",
+        "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-information-20261118T163008557109Z/palette/reference"
+      ],
+      "reference_wall_seconds": 0.004529100000013386,
+      "acquisition_wall_seconds": 5.594827091999946,
+      "neural_unavailable_reason": null
+    },
+    "mirror": {
+      "checked_input_values": 256,
+      "status": "confirmed",
+      "compiler_command": [
+        "gcc",
+        "-std=gnu11",
+        "-O1",
+        "-Werror",
+        "-DROUTE_B_SELF_CHECK",
+        "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-information-20261118T163008557109Z/source_snapshot/benchmarks/selective_analysis/route_b/mirror.c",
+        "-o",
+        "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-information-20261118T163008557109Z/mirror/reference"
+      ],
+      "reference_wall_seconds": 0.004480000999933509,
+      "acquisition_wall_seconds": 5.694784583000001,
+      "neural_unavailable_reason": null
+    },
+    "grid": {
+      "checked_input_values": 256,
+      "status": "confirmed",
+      "compiler_command": [
+        "gcc",
+        "-std=gnu11",
+        "-O1",
+        "-Werror",
+        "-DROUTE_B_SELF_CHECK",
+        "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-information-20261118T163008557109Z/source_snapshot/benchmarks/selective_analysis/route_b/grid.c",
+        "-o",
+        "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-information-20261118T163008557109Z/grid/reference"
+      ],
+      "reference_wall_seconds": 0.004573299000071529,
+      "acquisition_wall_seconds": 5.950723199000095,
+      "neural_unavailable_reason": null
+    },
+    "cadence": {
+      "checked_input_values": 256,
+      "status": "confirmed",
+      "compiler_command": [
+        "gcc",
+        "-std=gnu11",
+        "-O1",
+        "-Werror",
+        "-DROUTE_B_SELF_CHECK",
+        "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-information-20261118T163008557109Z/source_snapshot/benchmarks/selective_analysis/route_b/cadence.c",
+        "-o",
+        "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-information-20261118T163008557109Z/cadence/reference"
+      ],
+      "reference_wall_seconds": 0.004578600000058941,
+      "acquisition_wall_seconds": 5.643606465999937,
+      "neural_unavailable_reason": null
+    }
+  }
+}

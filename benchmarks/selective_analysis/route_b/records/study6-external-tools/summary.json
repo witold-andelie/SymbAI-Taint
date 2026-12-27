@@ -1,0 +1,265 @@
+{
+  "schema": "symbai.external_summary.v1",
+  "trials_per_arm": 338,
+  "groups": 41,
+  "budget_seconds": 3.0,
+  "totals": {
+    "F": {
+      "verified": 332.0,
+      "charged_seconds": 89.60500534099916
+    },
+    "C": {
+      "verified": 298.0,
+      "charged_seconds": 532.3977033900005
+    },
+    "CBMC": {
+      "verified": 330.0,
+      "charged_seconds": 60.76994354200063
+    },
+    "BINSEC": {
+      "verified": 334.0,
+      "charged_seconds": 25.29313733500011
+    },
+    "P_CBMC": {
+      "verified": 336.0,
+      "charged_seconds": 30.846080348999593
+    },
+    "P_BINSEC": {
+      "verified": 334.0,
+      "charged_seconds": 24.47963803799982
+    }
+  },
+  "comparisons": {
+    "CBMC": {
+      "better_single_arm": "F",
+      "contrasts": {
+        "D_t(F,CBMC)": {
+          "estimate": 0.08531083372484768,
+          "lower90": -0.04990065508747277,
+          "upper90": 0.22698790029451626
+        },
+        "D_v(CBMC,F)": {
+          "estimate": -0.005917159763313609,
+          "lower90": -0.033342644320297946,
+          "upper90": 0.017964071856287425
+        },
+        "D_t(F,P_CBMC)": {
+          "estimate": 0.1738429733491111,
+          "lower90": 0.07178126515107046,
+          "upper90": 0.2889007254720357
+        },
+        "D_v(P_CBMC,F)": {
+          "estimate": 0.011834319526627219,
+          "lower90": 0.0,
+          "upper90": 0.026845637583892617
+        }
+      },
+      "rules": {
+        "A_T_faster_without_losing_verified": false,
+        "B_T_not_better_beyond_margins": false,
+        "C_no_clear_order": true,
+        "selector_room_shown": true
+      },
+      "exactly_one_verified": [
+        {
+          "case": "hdrhistogram_c-width_max-L102-cap65536",
+          "repetition": 0,
+          "verified": "F"
+        },
+        {
+          "case": "hdrhistogram_c-width_max-L102-cap65536",
+          "repetition": 1,
+          "verified": "F"
+        },
+        {
+          "case": "kissfft-kiss_fft_next_fast_size-L412-cap256",
+          "repetition": 0,
+          "verified": "CBMC"
+        },
+        {
+          "case": "kissfft-kiss_fft_next_fast_size-L412-cap256",
+          "repetition": 1,
+          "verified": "CBMC"
+        },
+        {
+          "case": "lzfse-d_base_from_value-L188-cap25",
+          "repetition": 0,
+          "verified": "CBMC"
+        },
+        {
+          "case": "lzfse-d_base_from_value-L188-cap25",
+          "repetition": 1,
+          "verified": "CBMC"
+        },
+        {
+          "case": "streamvbyte-svb_unpadded_simd_count-L131-cap239",
+          "repetition": 0,
+          "verified": "F"
+        },
+        {
+          "case": "streamvbyte-svb_unpadded_simd_count-L131-cap239",
+          "repetition": 1,
+          "verified": "F"
+        },
+        {
+          "case": "streamvbyte-svb_unpadded_simd_count-L131-cap240",
+          "repetition": 0,
+          "verified": "F"
+        },
+        {
+          "case": "streamvbyte-svb_unpadded_simd_count-L131-cap240",
+          "repetition": 1,
+          "verified": "F"
+        }
+      ]
+    },
+    "BINSEC": {
+      "better_single_arm": "BINSEC",
+      "contrasts": {
+        "D_t(F,BINSEC)": {
+          "estimate": 0.19027179883431666,
+          "lower90": 0.08460478384302353,
+          "upper90": 0.3084319156526264
+        },
+        "D_v(BINSEC,F)": {
+          "estimate": 0.005917159763313609,
+          "lower90": 0.0,
+          "upper90": 0.017045454545454544
+        },
+        "D_t(BINSEC,P_BINSEC)": {
+          "estimate": 0.0024068026538470156,
+          "lower90": 0.00048064499733951893,
+          "upper90": 0.005292324797425746
+        },
+        "D_v(P_BINSEC,BINSEC)": {
+          "estimate": 0.0,
+          "lower90": 0.0,
+          "upper90": 0.0
+        }
+      },
+      "rules": {
+        "A_T_faster_without_losing_verified": true,
+        "B_T_not_better_beyond_margins": false,
+        "C_no_clear_order": false,
+        "selector_room_shown": false
+      },
+      "exactly_one_verified": [
+        {
+          "case": "lzfse-d_base_from_value-L188-cap25",
+          "repetition": 0,
+          "verified": "BINSEC"
+        },
+        {
+          "case": "lzfse-d_base_from_value-L188-cap25",
+          "repetition": 1,
+          "verified": "BINSEC"
+        }
+      ]
+    }
+  },
+  "by_stratum": {
+    "S1": {
+      "F": {
+        "verified": 18.0,
+        "charged_seconds": 1.6501673839999924
+      },
+      "C": {
+        "verified": 18.0,
+        "charged_seconds": 27.656409418999942
+      },
+      "CBMC": {
+        "verified": 18.0,
+        "charged_seconds": 0.975683690999972
+      },
+      "BINSEC": {
+        "verified": 18.0,
+        "charged_seconds": 0.6346850939998774
+      },
+      "P_CBMC": {
+        "verified": 18.0,
+        "charged_seconds": 0.955606290999981
+      },
+      "P_BINSEC": {
+        "verified": 18.0,
+        "charged_seconds": 0.6322467929998936
+      },
+      "trials_per_arm": 18
+    },
+    "S2": {
+      "F": {
+        "verified": 314.0,
+        "charged_seconds": 87.95483795699916
+      },
+      "C": {
+        "verified": 280.0,
+        "charged_seconds": 504.74129397100074
+      },
+      "CBMC": {
+        "verified": 312.0,
+        "charged_seconds": 59.79425985100066
+      },
+      "BINSEC": {
+        "verified": 316.0,
+        "charged_seconds": 24.658452241000234
+      },
+      "P_CBMC": {
+        "verified": 318.0,
+        "charged_seconds": 29.89047405799961
+      },
+      "P_BINSEC": {
+        "verified": 316.0,
+        "charged_seconds": 23.847391244999926
+      },
+      "trials_per_arm": 320
+    }
+  },
+  "wrong_decisions": [],
+  "unconfirmed_witnesses": [],
+  "unknown_reasons": {
+    "F": {
+      "late_reply": 6
+    },
+    "C": {
+      "late_reply": 40
+    },
+    "CBMC": {
+      "timeout": 8
+    },
+    "BINSEC": {
+      "timeout": 4
+    }
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 0,
+    "unit": "binary group",
+    "interval": "percentile 90%"
+  },
+  "recorded_v5_totals": {
+    "F": {
+      "M1_verified": 332.0,
+      "M2_charged_seconds": 97.0349686879972
+    },
+    "C": {
+      "M1_verified": 298.0,
+      "M2_charged_seconds": 533.9060381289984
+    },
+    "L": {
+      "M1_verified": 326.0,
+      "M2_charged_seconds": 113.68197124999938
+    },
+    "O": {
+      "M1_verified": 332.0,
+      "M2_charged_seconds": 86.78586595499769
+    }
+  },
+  "session_check": {
+    "relative_change": {
+      "F": -0.07656995666055288,
+      "C": -0.0028250939889790105
+    },
+    "comparable": true
+  },
+  "worker_replacements": 0,
+  "session_seconds": 868.685448192
+}

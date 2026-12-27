@@ -1,0 +1,16 @@
+{
+  "schema": "symbai.compile_level_plan.v1",
+  "freeze": "compile-level-freeze-20261227T225626Z",
+  "freeze_sha256": "586db5ed2737102d42a0df08ef7d7ca828358ad020bf4f2af056348fdff1c6df",
+  "levels": [
+    "O0",
+    "O1",
+    "O2"
+  ],
+  "arms": [
+    "FE",
+    "CE",
+    "BINSEC"
+  ],
+  "budget_seconds": 3.0
+}

@@ -1,0 +1,1415 @@
+{
+  "schema": "symbai.route_b_v5_run_plan.v1",
+  "pins": {
+    "/mnt/d/AI_Models/symbolic/SymbAI-Taint/scripts/run_route_b_v5_panel.py": "e676f05ab968240750a1117b64b3f6c42cde16769eb97c990bd103f4e6a6307d",
+    "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-v5-selector-20261122T221820142755Z/model.json": "8bd5f246781faec97726a63eb8c7d0dc26c028f4ce424891c90c3ce2ad16cdcb",
+    "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-v5-panel-20261122T221742Z/panel.json": "d24faa6b59542c045a9fa1da18665e0b814eb4b1cf906f1d7ee5b23518fa9a50"
+  },
+  "freeze": "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-v5-freeze-20261122T221749467036Z",
+  "selector": "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-v5-selector-20261122T221820142755Z",
+  "panel": "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-v5-panel-20261122T221742Z",
+  "budget_seconds": 3.0,
+  "arms": [
+    "F",
+    "C",
+    "L"
+  ],
+  "groups": [
+    "CWE124_Buffer_Underwrite__CWE839_fgets_01.c",
+    "CWE124_Buffer_Underwrite__CWE839_negative_01.c",
+    "CWE124_Buffer_Underwrite__CWE839_rand_01.c",
+    "argon2",
+    "berry",
+    "bstrlib",
+    "cifra",
+    "clox",
+    "cmp",
+    "collections_c",
+    "coremark",
+    "croaring",
+    "crypto_algorithms",
+    "curve25519_donna",
+    "ed25519_orlp",
+    "fastlz",
+    "hashmap_dl",
+    "hdrhistogram_c",
+    "hoedown",
+    "jsonsl",
+    "kissfft",
+    "libfixmath",
+    "libsais",
+    "libyuarel",
+    "lzfse",
+    "mpack",
+    "pbc",
+    "pdfgen",
+    "picohttpparser",
+    "protobuf_c",
+    "ryu",
+    "sc",
+    "secp256k1",
+    "shoco",
+    "snappy_c",
+    "streamvbyte",
+    "sxml",
+    "tinycrypt",
+    "wren",
+    "zopfli",
+    "zstd"
+  ],
+  "L_choices": {
+    "CWE124_Buffer_Underwrite__CWE839_fgets_01-bad": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.09635168626908655,
+      "expected_C": 1.9981102134492927
+    },
+    "CWE124_Buffer_Underwrite__CWE839_fgets_01-goodG2B": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.08658635425202695,
+      "expected_C": 1.7953985900728333
+    },
+    "CWE124_Buffer_Underwrite__CWE839_fgets_01-goodB2G": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.11093567148070697,
+      "expected_C": 2.138840836717535
+    },
+    "CWE124_Buffer_Underwrite__CWE839_negative_01-bad": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.08658635425202695,
+      "expected_C": 1.7953985900728333
+    },
+    "CWE124_Buffer_Underwrite__CWE839_negative_01-goodG2B": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.08658635425202695,
+      "expected_C": 1.7953985900728333
+    },
+    "CWE124_Buffer_Underwrite__CWE839_negative_01-goodB2G": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.09968134723661194,
+      "expected_C": 1.9199735965571727
+    },
+    "CWE124_Buffer_Underwrite__CWE839_rand_01-bad": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.09635168626908655,
+      "expected_C": 1.9981102134492927
+    },
+    "CWE124_Buffer_Underwrite__CWE839_rand_01-goodG2B": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.08658635425202695,
+      "expected_C": 1.7953985900728333
+    },
+    "CWE124_Buffer_Underwrite__CWE839_rand_01-goodB2G": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.11093567148070697,
+      "expected_C": 2.138840836717535
+    },
+    "picohttpparser-decode_hex-L540-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.4531878756538577,
+      "expected_C": 1.6115443037159036
+    },
+    "crypto_algorithms-SubWord-L541-cap65536": {
+      "L_order": [
+        "concrete_enumeration",
+        "symbolic_certificate"
+      ],
+      "expected_F": 3.8909731988420972,
+      "expected_C": 3.6715420996813304
+    },
+    "sc-sc_buf_8_len-L393-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.09204866941577357,
+      "expected_C": 0.36498725905863033
+    },
+    "sc-sc_buf_8_len-L393-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.08094687106014242,
+      "expected_C": 0.36411598430322567
+    },
+    "sc-sc_buf_64_len-L396-cap9": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.12178753561081283,
+      "expected_C": 0.3669685221857857
+    },
+    "sc-sc_buf_64_len-L396-cap8": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.11913891558460779,
+      "expected_C": 0.36680804938773137
+    },
+    "sc-sc_map_hash_32-L344-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.29944552818605946,
+      "expected_C": 1.4760394426854673
+    },
+    "sc-sc_map_hash_32-L344-cap255": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.2991650698586947,
+      "expected_C": 1.4759898420336868
+    },
+    "sc-sc_map_hash_64-L349-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.28960379276707343,
+      "expected_C": 1.5694030880637295
+    },
+    "sc-sc_map_hash_64-L349-cap255": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.2893354989835875,
+      "expected_C": 1.5693469028883815
+    },
+    "zstd-HUF_getIndex-L532-cap166": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.4049654710337877,
+      "expected_C": 1.6818771754702444
+    },
+    "zstd-HUF_getIndex-L532-cap165": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.40436432460133576,
+      "expected_C": 1.6817870991038075
+    },
+    "zstd-HUF_compressBound-L823-cap393": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.3208230648983744,
+      "expected_C": 1.5756544326551436
+    },
+    "zstd-HUF_compressBound-L823-cap392": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.3206263830708033,
+      "expected_C": 1.5756168639698487
+    },
+    "zstd-ZSTD_isUpdateAuthorized-L679-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.09718955667131347,
+      "expected_C": 1.2035022904931405
+    },
+    "zstd-ZSTD_isUpdateAuthorized-L679-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.08537609292720735,
+      "expected_C": 1.2001942838072452
+    },
+    "zstd-ZSTD_rollingHash_primePower-L1036-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.23972869225032997,
+      "expected_C": 1.2159320015536421
+    },
+    "protobuf_c-get_tag_size-L240-cap3": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.14022344186400051,
+      "expected_C": 1.6056060386406004
+    },
+    "protobuf_c-get_tag_size-L240-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.12979352227509255,
+      "expected_C": 1.5973378536387453
+    },
+    "protobuf_c-uint32_size-L265-cap3": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.14022344186400051,
+      "expected_C": 1.6056060386406004
+    },
+    "protobuf_c-uint32_size-L265-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.12979352227509255,
+      "expected_C": 1.5973378536387453
+    },
+    "protobuf_c-unzigzag32-L2424-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.3064246624759076,
+      "expected_C": 1.3459839482844709
+    },
+    "protobuf_c-unzigzag64-L2466-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.3064246624759076,
+      "expected_C": 1.3459839482844709
+    },
+    "wren-wrenUtf8EncodeNumBytes-L67-cap3": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.13820747694340607,
+      "expected_C": 1.6586887840689724
+    },
+    "wren-wrenUtf8EncodeNumBytes-L67-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.12797484051059999,
+      "expected_C": 1.649995682724465
+    },
+    "wren-wrenUtf8DecodeNumBytes-L170-cap5": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.14918466677762546,
+      "expected_C": 2.121262287017932
+    },
+    "wren-wrenUtf8DecodeNumBytes-L170-cap4": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.1428542356910823,
+      "expected_C": 2.11491035674228
+    },
+    "wren-wrenPowerOf2Ceil-L185-cap257": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.23202576784933976,
+      "expected_C": 2.410198278641399
+    },
+    "wren-wrenPowerOf2Ceil-L185-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.23183336932872878,
+      "expected_C": 2.410062317161899
+    },
+    "wren-hashBits-L373-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.16426624929388672,
+      "expected_C": 1.3075230219342882
+    },
+    "berry-binary_search-L118-cap257": {
+      "L_order": [
+        "concrete_enumeration",
+        "symbolic_certificate"
+      ],
+      "expected_F": 2.4749510101441574,
+      "expected_C": 2.1023991246840636
+    },
+    "berry-binary_search-L118-cap256": {
+      "L_order": [
+        "concrete_enumeration",
+        "symbolic_certificate"
+      ],
+      "expected_F": 2.4737398491049456,
+      "expected_C": 2.102117846548948
+    },
+    "berry-nextpow-L141-cap257": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.25551343616812383,
+      "expected_C": 2.1832484367469958
+    },
+    "berry-nextpow-L141-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.2552775631475206,
+      "expected_C": 2.1831574328637413
+    },
+    "berry-be_nextsize-L151-cap257": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 3.798701874269526,
+      "expected_C": 4.413464497693134
+    },
+    "berry-be_nextsize-L151-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 3.7966468179325124,
+      "expected_C": 4.412462676622576
+    },
+    "lzfse-d_base_from_value-L188-cap25": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.2697609186380362,
+      "expected_C": 1.6620722761629245
+    },
+    "lzfse-d_base_from_value-L188-cap24": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.2669708309798191,
+      "expected_C": 1.6616849935588933
+    },
+    "lzfse-offset_from_s32-L189-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.29944552818605946,
+      "expected_C": 1.4760394426854673
+    },
+    "lzfse-offset_from_s32-L189-cap255": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.2991650698586947,
+      "expected_C": 1.4759898420336868
+    },
+    "lzfse-hash3i-L195-cap260": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.10107045368898179,
+      "expected_C": 0.9532552755231088
+    },
+    "lzfse-hash3i-L195-cap259": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.10099428896108531,
+      "expected_C": 0.9532449699322677
+    },
+    "lzfse-trailing_zero_bytes-L203-cap5": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.20811339214152358,
+      "expected_C": 1.8652363033025514
+    },
+    "lzfse-trailing_zero_bytes-L203-cap4": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.19820751065230854,
+      "expected_C": 1.8625209079576468
+    },
+    "libfixmath-rbit_32-L89-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.15359577302738753,
+      "expected_C": 1.5153120614692939
+    },
+    "libfixmath-fract32_invert-L27-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.39937009498678083,
+      "expected_C": 1.1235399298094915
+    },
+    "libfixmath-int64_hi-L18-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.09052193894299056,
+      "expected_C": 1.4719191411503931
+    },
+    "libfixmath-uint32_log2-L5-cap8": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.2578944630092506,
+      "expected_C": 2.7947566641438013
+    },
+    "libfixmath-uint32_log2-L5-cap7": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.2513315786972823,
+      "expected_C": 2.787750509997319
+    },
+    "ryu-pow10BitsForIndex-L322-cap4201": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.5595086995065107,
+      "expected_C": 1.59519357616056
+    },
+    "ryu-pow10BitsForIndex-L322-cap4200": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.5594820983723098,
+      "expected_C": 1.595196531436005
+    },
+    "ryu-div5-L165-cap52": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.11278526704379081,
+      "expected_C": 1.2307638853144083
+    },
+    "ryu-div5-L165-cap51": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.1123208305759029,
+      "expected_C": 1.230618144504394
+    },
+    "ryu-div10-L169-cap26": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.09752272796100478,
+      "expected_C": 1.2257845246774033
+    },
+    "ryu-div10-L169-cap25": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.09673437364870514,
+      "expected_C": 1.225516076522126
+    },
+    "ryu-div1e8-L177-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.05114436728508376,
+      "expected_C": 1.2071759895630836
+    },
+    "tinycrypt-rotword-L62-cap65281": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.4008730923004371,
+      "expected_C": 1.124837282876266
+    },
+    "tinycrypt-rotword-L62-cap65280": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.40087899331478927,
+      "expected_C": 1.124842375007385
+    },
+    "tinycrypt-_double_byte-L59-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.16776649391587548,
+      "expected_C": 1.3751168604879633
+    },
+    "tinycrypt-_double_byte-L59-cap255": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.16764026619083525,
+      "expected_C": 1.3750895037389184
+    },
+    "ed25519_orlp-negative-L343-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.10314535280831146,
+      "expected_C": 1.4977719176557045
+    },
+    "ed25519_orlp-negative-L343-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.09012648045667836,
+      "expected_C": 1.4930499822307355
+    },
+    "streamvbyte-svb_unpadded_simd_count-L131-cap240": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.32136470678896756,
+      "expected_C": 1.468392816201465
+    },
+    "streamvbyte-svb_unpadded_simd_count-L131-cap239": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.32104493483173885,
+      "expected_C": 1.4683306761713697
+    },
+    "streamvbyte-svb_zigzag_encode_32-L4-cap511": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.341838463384999,
+      "expected_C": 1.5795304441770985
+    },
+    "streamvbyte-svb_zigzag_encode_32-L4-cap510": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.34167612042205825,
+      "expected_C": 1.5795015723040275
+    },
+    "streamvbyte-svb_zigzag_decode_32-L23-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.3064246624759076,
+      "expected_C": 1.3459839482844709
+    },
+    "croaring-array_container_serialized_size_in_bytes-L173-cap511": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.35515272741599374,
+      "expected_C": 1.5061824316312005
+    },
+    "croaring-array_container_serialized_size_in_bytes-L173-cap510": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.3549808641752434,
+      "expected_C": 1.5061568418498033
+    },
+    "fastlz-flz_hash-L142-cap8167": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.18219778273010653,
+      "expected_C": 0.9480127421909029
+    },
+    "fastlz-flz_hash-L142-cap8166": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.1821960284682741,
+      "expected_C": 0.9480164211681809
+    },
+    "shoco-decode_header-L39-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.6302072804379217,
+      "expected_C": 1.3994032596474284
+    },
+    "curve25519_donna-div_by_2_26-L248-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.08365692102865739,
+      "expected_C": 1.8288118775712725
+    },
+    "curve25519_donna-div_by_2_25-L264-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.08365692102865739,
+      "expected_C": 1.8288118775712725
+    },
+    "argon2-b64_byte_to_char-L83-cap123": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.22307094377896042,
+      "expected_C": 2.832954761330191
+    },
+    "argon2-b64_byte_to_char-L83-cap122": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.2225850164580389,
+      "expected_C": 2.8327520730407683
+    },
+    "argon2-b64_char_to_byte-L94-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.14121648166629763,
+      "expected_C": 2.817911536208632
+    },
+    "argon2-b64_char_to_byte-L94-cap255": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.14108962111373086,
+      "expected_C": 2.81786730119885
+    },
+    "argon2-b64len-L440-cap341": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.1873456807837762,
+      "expected_C": 1.6709706966956228
+    },
+    "argon2-b64len-L440-cap340": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.18723412814515722,
+      "expected_C": 1.6708875743546738
+    },
+    "argon2-numlen-L455-cap4": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.07295684414628038,
+      "expected_C": 1.6790932183334604
+    },
+    "argon2-numlen-L455-cap3": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.06908141634536638,
+      "expected_C": 1.6747932864971111
+    },
+    "secp256k1-secp256k1_strauss_scratch_size-L368-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.20945041414747773,
+      "expected_C": 0.8816942083355531
+    },
+    "secp256k1-secp256k1_pippenger_bucket_window-L588-cap8": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.13500882906938436,
+      "expected_C": 1.0542924279808703
+    },
+    "secp256k1-secp256k1_pippenger_bucket_window-L588-cap7": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.13164484691274753,
+      "expected_C": 1.0527488238733442
+    },
+    "secp256k1-secp256k1_pippenger_bucket_window_inv-L617-cap65536": {
+      "L_order": [
+        "concrete_enumeration",
+        "symbolic_certificate"
+      ],
+      "expected_F": 2.4729897305041186,
+      "expected_C": 1.6727702710305996
+    },
+    "cifra-gf_poly_mul2-L220-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.17544585643570373,
+      "expected_C": 1.2840642878015829
+    },
+    "cifra-gf_poly_mul2-L220-cap255": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.17530582126975036,
+      "expected_C": 1.2840484571510224
+    },
+    "cifra-inv_mix_column-L342-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.547050193786755,
+      "expected_C": 2.0347903334713258
+    },
+    "cifra-shuffle_out-L60-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.37338086865140013,
+      "expected_C": 2.0274720427961515
+    },
+    "cifra-shuffle_in-L71-cap21846": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.6388944882582265,
+      "expected_C": 2.5938334753609675
+    },
+    "cifra-shuffle_in-L71-cap21845": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.6388974650823273,
+      "expected_C": 2.5938465527513177
+    },
+    "hoedown-_isspace-L327-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.08523212000933221,
+      "expected_C": 1.0710294446347695
+    },
+    "hoedown-_isspace-L327-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.0748493899007661,
+      "expected_C": 1.0685105396315249
+    },
+    "cmp-be16-L134-cap65281": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.1933975222417657,
+      "expected_C": 0.8802368470073487
+    },
+    "cmp-be16-L134-cap65280": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.19340046859713045,
+      "expected_C": 0.8802405840115167
+    },
+    "cmp-sbe32-L154-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.37911998091479715,
+      "expected_C": 1.3228636520156374
+    },
+    "cmp-be64-L158-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.16240736409614048,
+      "expected_C": 2.017666999639624
+    },
+    "cmp-sbe64-L166-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.16240736409614048,
+      "expected_C": 2.017666999639624
+    },
+    "mpack-mpack_load_u8-L847-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.1827795996467078,
+      "expected_C": 1.1265363613870931
+    },
+    "mpack-mpack_load_u8-L847-cap255": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.1826357629787586,
+      "expected_C": 1.1265230217004465
+    },
+    "mpack-mpack_load_u16-L851-cap65281": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.1852792914158652,
+      "expected_C": 0.9078053897737882
+    },
+    "mpack-mpack_load_u16-L851-cap65280": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.18528211537619996,
+      "expected_C": 0.9078092491138509
+    },
+    "mpack-mpack_builder_align_build-L1463-cap257": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.1823905044967597,
+      "expected_C": 1.1427264505475123
+    },
+    "mpack-mpack_builder_align_build-L1463-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.18224694461365837,
+      "expected_C": 1.142712986358544
+    },
+    "hashmap_dl-hashmap_hash_string-L698-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 1.6114363222694519,
+      "expected_C": 2.675327824124485
+    },
+    "collections_c-upper_pow_two-L977-cap257": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.35838193573158506,
+      "expected_C": 2.6231885299108555
+    },
+    "collections_c-upper_pow_two-L977-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.35800966857965694,
+      "expected_C": 2.623018157098225
+    },
+    "collections_c-round_pow_two-L445-cap257": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.35838193573158506,
+      "expected_C": 2.6231885299108555
+    },
+    "collections_c-round_pow_two-L445-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.35800966857965694,
+      "expected_C": 2.623018157098225
+    },
+    "libyuarel-is_relative-L62-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.0782038091883098,
+      "expected_C": 1.0816680523474838
+    },
+    "libyuarel-is_relative-L62-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.06867790001227908,
+      "expected_C": 1.0791748783117896
+    },
+    "coremark-ee_isdigit-L198-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.07781645734897168,
+      "expected_C": 1.0972004379571494
+    },
+    "coremark-ee_isdigit-L198-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.068331006642092,
+      "expected_C": 1.0946714363473475
+    },
+    "coremark-parseval-L71-cap10": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 5.723467046732079,
+      "expected_C": 5.726015976700012
+    },
+    "coremark-parseval-L71-cap9": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 5.72185621657026,
+      "expected_C": 5.7249625469642105
+    },
+    "clox-isAlpha-L23-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.08397696085037869,
+      "expected_C": 1.1178340438471204
+    },
+    "clox-isAlpha-L23-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.07372440281795446,
+      "expected_C": 1.11520499908167
+    },
+    "clox-isDigit-L30-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.07781645734897168,
+      "expected_C": 1.0972004379571494
+    },
+    "clox-isDigit-L30-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.068331006642092,
+      "expected_C": 1.0946714363473475
+    },
+    "clox-isFalsey-L365-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.0815336670042409,
+      "expected_C": 1.20262374504223
+    },
+    "libsais-libsais_per_thread_cache_size-L321-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.4325150089547033,
+      "expected_C": 1.1149143357761087
+    },
+    "libsais-libsais_unbwt_chunk_size-L10689-cap4081": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.6280570452291706,
+      "expected_C": 1.4991646526665665
+    },
+    "libsais-libsais_unbwt_chunk_size-L10689-cap4080": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.6280263113042612,
+      "expected_C": 1.4991668751727147
+    },
+    "libsais-libsais_unbwt_chain_marks-L10699-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.09823218325496297,
+      "expected_C": 1.4796465310408742
+    },
+    "libsais-libsais64_unbwt_chain_marks-L10743-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.09866282545504862,
+      "expected_C": 1.4587083458945571
+    },
+    "zopfli-ZopfliGetDistExtraBitsValue-L61-cap64": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.3025247764102791,
+      "expected_C": 1.9668864937085626
+    },
+    "zopfli-ZopfliGetDistExtraBitsValue-L61-cap63": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.3014121278097003,
+      "expected_C": 1.966619978577306
+    },
+    "zopfli-ZopfliGetDistSymbol-L88-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.5983379291220037,
+      "expected_C": 1.487794964326356
+    },
+    "zopfli-ZopfliGetLengthExtraBits-L138-cap6": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.25943768311269744,
+      "expected_C": 1.4586351004773983
+    },
+    "zopfli-ZopfliGetLengthExtraBits-L138-cap5": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.24722479715355805,
+      "expected_C": 1.4569995039424628
+    },
+    "zopfli-ZopfliGetLengthSymbol-L183-cap285": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.790125494749385,
+      "expected_C": 1.5096784311367575
+    },
+    "zopfli-ZopfliGetLengthSymbol-L183-cap284": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.7893332153360431,
+      "expected_C": 1.5096144966643803
+    },
+    "snappy_c-log2_floor-L119-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.8632605750003478,
+      "expected_C": 1.5235471491246322
+    },
+    "snappy_c-snappy_max_compressed_length-L533-cap330": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.1697669237892581,
+      "expected_C": 1.2639990421147638
+    },
+    "snappy_c-snappy_max_compressed_length-L533-cap329": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.16964786987091196,
+      "expected_C": 1.2639717802022359
+    },
+    "pbc-_ctype-L883-cap65536": {
+      "L_order": [
+        "concrete_enumeration",
+        "symbolic_certificate"
+      ],
+      "expected_F": 2.890764142744473,
+      "expected_C": 1.950638776103206
+    },
+    "pbc-_ctype_size-L911-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.578681545963288,
+      "expected_C": 2.310530551351996
+    },
+    "pdfgen-bswap32-L156-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.16768682924377054,
+      "expected_C": 1.1472916514431704
+    },
+    "jsonsl-jsonsl__digit2int-L1280-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.3834663531641437,
+      "expected_C": 1.4857237045924214
+    },
+    "jsonsl-get_escape_equiv-L1627-cap14": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.3270954285051499,
+      "expected_C": 1.466938518940692
+    },
+    "jsonsl-get_escape_equiv-L1627-cap13": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.3203762186573966,
+      "expected_C": 1.4661617270409342
+    },
+    "jsonsl-is_special_end-L1633-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.1957453518193588,
+      "expected_C": 1.449447597617939
+    },
+    "jsonsl-is_special_end-L1633-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.16558442386546388,
+      "expected_C": 1.4443523538423357
+    },
+    "jsonsl-is_allowed_escape-L1639-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.1957453518193588,
+      "expected_C": 1.449447597617939
+    },
+    "jsonsl-is_allowed_escape-L1639-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.16558442386546388,
+      "expected_C": 1.4443523538423357
+    },
+    "sxml-WhiteSpace-L68-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.08762930462635334,
+      "expected_C": 1.3807808576757532
+    },
+    "sxml-WhiteSpace-L68-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.07696190620322316,
+      "expected_C": 1.376992716986572
+    },
+    "sxml-NameStartChar-L82-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.10171761911927892,
+      "expected_C": 1.1771397116980291
+    },
+    "sxml-NameStartChar-L82-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.08930924846178595,
+      "expected_C": 1.1741068852784133
+    },
+    "sxml-NameChar-L97-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.22901640041368818,
+      "expected_C": 2.0428521828638293
+    },
+    "sxml-NameChar-L97-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.2005788854375379,
+      "expected_C": 2.013989881207216
+    },
+    "hdrhistogram_c-hdr_base64_decoded_len-L216-cap190": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.2698323049747349,
+      "expected_C": 1.5431091008978046
+    },
+    "hdrhistogram_c-hdr_base64_decoded_len-L216-cap189": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.26950215860860527,
+      "expected_C": 1.5430365553459506
+    },
+    "hdrhistogram_c-width_max-L102-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.47114744261523067,
+      "expected_C": 1.1638987981869267
+    },
+    "kissfft-kiss_fft_next_fast_size-L412-cap257": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.024941047954404574,
+      "expected_C": 2.1000302819779244
+    },
+    "kissfft-kiss_fft_next_fast_size-L412-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.024921902189897115,
+      "expected_C": 2.0999974369090584
+    },
+    "bstrlib-base64DecodeSymbol-L381-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.21065691277383483,
+      "expected_C": 1.2316519546295135
+    },
+    "bstrlib-snapUpSize-L79-cap257": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.3070267349441074,
+      "expected_C": 2.280058624440139
+    },
+    "bstrlib-snapUpSize-L79-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.3067501954708596,
+      "expected_C": 2.2799215042480196
+    }
+  },
+  "offline_references_read_before_collection": false
+}

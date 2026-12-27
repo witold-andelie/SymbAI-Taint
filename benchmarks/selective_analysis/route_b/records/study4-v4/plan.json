@@ -1,0 +1,536 @@
+{
+  "schema": "symbai.route_b_v4_run_plan.v1",
+  "pins": {
+    "/mnt/d/AI_Models/symbolic/SymbAI-Taint/scripts/run_route_b_v4_panel.py": "fadae64ead8dd504d9d780f909b9cc4c625812a2f9fbcab9cff5620aeee8b83c",
+    "/mnt/d/AI_Models/symbolic/SymbAI-Taint/src/selective_analysis/v4_selector.py": "47caabdf04fe640a633476d1fcd0532e422460989ec9c2e12f374aa6c3012fa6",
+    "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-v4-selector-20261121T074211473909Z/model.json": "1572b52e5d9b820a3fea81c63838c3681fa4dca485acbc339e2ad5368c1ec99d",
+    "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-v4-panel-20261121T073950924Z/panel.json": "f53ad33f8e38954c1908f243040671c8e5e990084e209af7eb168fb6c9cbfd99"
+  },
+  "freeze": "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-v4-freeze-20261121T073634943739Z",
+  "selector": "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-v4-selector-20261121T074211473909Z",
+  "panel": "/mnt/d/AI_Models/symbolic/.scratch/selective_analysis/route-b-v4-panel-20261121T073950924Z",
+  "budget_seconds": 3.0,
+  "arms": [
+    "F",
+    "C",
+    "L"
+  ],
+  "groups": [
+    "CWE121_Stack_Based_Buffer_Overflow__CWE129_fgets_01.c",
+    "CWE121_Stack_Based_Buffer_Overflow__CWE129_large_01.c",
+    "CWE121_Stack_Based_Buffer_Overflow__CWE129_rand_01.c",
+    "CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_01.c",
+    "CWE122_Heap_Based_Buffer_Overflow__c_CWE129_large_01.c",
+    "CWE122_Heap_Based_Buffer_Overflow__c_CWE129_rand_01.c",
+    "btree",
+    "hashmap",
+    "linenoise",
+    "md4c",
+    "parson",
+    "rxi_map",
+    "sds",
+    "slre",
+    "tiny_aes",
+    "tiny_regex_c",
+    "tpl"
+  ],
+  "L_choices": {
+    "CWE121_Stack_Based_Buffer_Overflow__CWE129_fgets_01-bad": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.0308471922725178,
+      "expected_C": 0.2806521303464945
+    },
+    "CWE121_Stack_Based_Buffer_Overflow__CWE129_fgets_01-goodG2B": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.04453479091959684,
+      "expected_C": 0.4152689968715434
+    },
+    "CWE121_Stack_Based_Buffer_Overflow__CWE129_fgets_01-goodB2G": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.020361457691083832,
+      "expected_C": 0.179415500636284
+    },
+    "CWE121_Stack_Based_Buffer_Overflow__CWE129_large_01-bad": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.04453479091959684,
+      "expected_C": 0.4152689968715434
+    },
+    "CWE121_Stack_Based_Buffer_Overflow__CWE129_large_01-goodG2B": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.04453479091959684,
+      "expected_C": 0.4152689968715434
+    },
+    "CWE121_Stack_Based_Buffer_Overflow__CWE129_large_01-goodB2G": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.029306031635367057,
+      "expected_C": 0.26556279039426
+    },
+    "CWE121_Stack_Based_Buffer_Overflow__CWE129_rand_01-bad": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.0308471922725178,
+      "expected_C": 0.2806521303464945
+    },
+    "CWE121_Stack_Based_Buffer_Overflow__CWE129_rand_01-goodG2B": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.04453479091959684,
+      "expected_C": 0.4152689968715434
+    },
+    "CWE121_Stack_Based_Buffer_Overflow__CWE129_rand_01-goodB2G": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.020361457691083832,
+      "expected_C": 0.179415500636284
+    },
+    "CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_01-bad": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.0308471922725178,
+      "expected_C": 0.2806521303464945
+    },
+    "CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_01-goodG2B": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.04453479091959684,
+      "expected_C": 0.4152689968715434
+    },
+    "CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_01-goodB2G": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.020361457691083832,
+      "expected_C": 0.179415500636284
+    },
+    "CWE122_Heap_Based_Buffer_Overflow__c_CWE129_large_01-bad": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.04453479091959684,
+      "expected_C": 0.4152689968715434
+    },
+    "CWE122_Heap_Based_Buffer_Overflow__c_CWE129_large_01-goodG2B": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.04453479091959684,
+      "expected_C": 0.4152689968715434
+    },
+    "CWE122_Heap_Based_Buffer_Overflow__c_CWE129_large_01-goodB2G": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.029306031635367057,
+      "expected_C": 0.26556279039426
+    },
+    "CWE122_Heap_Based_Buffer_Overflow__c_CWE129_rand_01-bad": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.0308471922725178,
+      "expected_C": 0.2806521303464945
+    },
+    "CWE122_Heap_Based_Buffer_Overflow__c_CWE129_rand_01-goodG2B": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.04453479091959684,
+      "expected_C": 0.4152689968715434
+    },
+    "CWE122_Heap_Based_Buffer_Overflow__c_CWE129_rand_01-goodB2G": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.020361457691083832,
+      "expected_C": 0.179415500636284
+    },
+    "btree-btree_align_size-L33-cap257": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.7548871149407504,
+      "expected_C": 1.9720935352385889
+    },
+    "btree-btree_align_size-L33-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.7540008455493933,
+      "expected_C": 1.9710946873749142
+    },
+    "hashmap-clip_hash-L93-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.4471304052061238,
+      "expected_C": 1.426410455006947
+    },
+    "hashmap-clip_hash-L93-cap255": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.44662452673548214,
+      "expected_C": 1.4257303796232121
+    },
+    "linenoise-utf8ByteLen-L156-cap5": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.09741868948531254,
+      "expected_C": 1.131922193902309
+    },
+    "linenoise-utf8ByteLen-L156-cap4": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.09143083292105003,
+      "expected_C": 1.1082965767978321
+    },
+    "linenoise-isVariationSelector-L198-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.04367239169834648,
+      "expected_C": 0.5786762653343702
+    },
+    "linenoise-isSkinToneModifier-L203-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.04367239169834648,
+      "expected_C": 0.5786762653343702
+    },
+    "linenoise-isZWJ-L208-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.0426216728949787,
+      "expected_C": 0.5624241136682218
+    },
+    "linenoise-isRegionalIndicator-L213-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.04367239169834648,
+      "expected_C": 0.5786762653343702
+    },
+    "linenoise-isCombiningMark-L218-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.03667947549309077,
+      "expected_C": 0.6410396339325978
+    },
+    "linenoise-isGraphemeExtend-L227-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.2259406689523347,
+      "expected_C": 1.2921464666555678
+    },
+    "linenoise-utf8CharWidth-L368-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 1.230846028407965,
+      "expected_C": 3.1120625122966
+    },
+    "linenoise-utf8CharWidth-L368-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 1.0249312865674498,
+      "expected_C": 3.0823162410291878
+    },
+    "md4c-md_is_unicode_whitespace__-L610-cap2": {
+      "L_order": [
+        "concrete_enumeration",
+        "symbolic_certificate"
+      ],
+      "expected_F": 1.9194024447046063,
+      "expected_C": 1.6276298994041358
+    },
+    "md4c-md_is_unicode_whitespace__-L610-cap1": {
+      "L_order": [
+        "concrete_enumeration",
+        "symbolic_certificate"
+      ],
+      "expected_F": 1.7411060754028411,
+      "expected_C": 1.4936783435120666
+    },
+    "md4c-md_is_unicode_punct__-L631-cap2": {
+      "L_order": [
+        "concrete_enumeration",
+        "symbolic_certificate"
+      ],
+      "expected_F": 2.250437112946188,
+      "expected_C": 1.8517748591042489
+    },
+    "md4c-md_is_unicode_punct__-L631-cap1": {
+      "L_order": [
+        "concrete_enumeration",
+        "symbolic_certificate"
+      ],
+      "expected_F": 2.056224209165928,
+      "expected_C": 1.7158361941118934
+    },
+    "parson-hex_char_to_int-L308-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.8351927045917202,
+      "expected_C": 1.7459526142749309
+    },
+    "parson-num_bytes_in_utf8_sequence-L335-cap5": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.0733846136534729,
+      "expected_C": 1.2669529910986728
+    },
+    "parson-num_bytes_in_utf8_sequence-L335-cap4": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.0687076746274946,
+      "expected_C": 1.2408685287395396
+    },
+    "rxi_map-map_hash-L21-cap65536": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 2.0600058470462006,
+      "expected_C": 2.8971943055606784
+    },
+    "sds-sdsHdrSize-L44-cap18": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.6524049996421935,
+      "expected_C": 1.2579764420856094
+    },
+    "sds-sdsHdrSize-L44-cap17": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.6413894008140532,
+      "expected_C": 1.250170818643772
+    },
+    "sds-sdsReqType-L60-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.13084595688978062,
+      "expected_C": 0.7825993703666666
+    },
+    "sds-sdsReqType-L60-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.10827098073353099,
+      "expected_C": 0.7307627946024833
+    },
+    "sds-sdsAllocSize-L300-cap3": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 1.8402596992976665,
+      "expected_C": 1.8546584505852532
+    },
+    "sds-sdsAllocSize-L300-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 1.7431098733518584,
+      "expected_C": 1.7673841083082267
+    },
+    "sds-is_hex_digit-L925-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.1603032120491699,
+      "expected_C": 0.8809859119372043
+    },
+    "sds-is_hex_digit-L925-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.13254364323568554,
+      "expected_C": 0.8210572592583246
+    },
+    "sds-hex_digit_to_int-L932-cap16": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.7977215575023227,
+      "expected_C": 1.4179285686371215
+    },
+    "sds-hex_digit_to_int-L932-cap15": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.7828596804722547,
+      "expected_C": 1.4072284639618238
+    },
+    "slre-op_len-L81-cap3": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.059822664841772955,
+      "expected_C": 0.6591621041195334
+    },
+    "slre-op_len-L81-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.0537333164904728,
+      "expected_C": 0.6348452048118798
+    },
+    "slre-is_quantifier-L99-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.06363886206174774,
+      "expected_C": 0.6289052696566119
+    },
+    "slre-is_quantifier-L99-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.053015039540604415,
+      "expected_C": 0.5897642448271855
+    },
+    "tiny_aes-xtime-L294-cap256": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.16497573718557823,
+      "expected_C": 1.1437476240731415
+    },
+    "tiny_aes-xtime-L294-cap255": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.16480101616500187,
+      "expected_C": 1.1433293531906707
+    },
+    "tiny_regex_c-matchdot-L317-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.10215302559566829,
+      "expected_C": 0.8331484642219733
+    },
+    "tiny_regex_c-matchdot-L317-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.08460635989503328,
+      "expected_C": 0.7790080005588147
+    },
+    "tiny_regex_c-ismetachar-L326-cap2": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.04354568735682589,
+      "expected_C": 0.6678380553949617
+    },
+    "tiny_regex_c-ismetachar-L326-cap1": {
+      "L_order": [
+        "symbolic_certificate",
+        "concrete_enumeration"
+      ],
+      "expected_F": 0.036276029535300534,
+      "expected_C": 0.6264282731075083
+    },
+    "tpl-tpl_size_for-L1281-cap9": {
+      "L_order": [
+        "concrete_enumeration",
+        "symbolic_certificate"
+      ],
+      "expected_F": 1.302275570491402,
+      "expected_C": 1.0685965627792837
+    },
+    "tpl-tpl_size_for-L1281-cap8": {
+      "L_order": [
+        "concrete_enumeration",
+        "symbolic_certificate"
+      ],
+      "expected_F": 1.2726293774582316,
+      "expected_C": 1.0506288424638073
+    }
+  },
+  "offline_references_read_before_collection": false
+}

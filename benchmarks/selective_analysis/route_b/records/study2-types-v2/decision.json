@@ -1,0 +1,39 @@
+{
+  "schema": "symbai.type_pilot_v2_decision.v1",
+  "N": 200,
+  "m": 10,
+  "per_seed": [
+    {
+      "seed": 17,
+      "A3_minus_A1_correct_top1": 39,
+      "A3_minus_A5_correct_top1": -33,
+      "A3_minus_A1_mean_nll": 0.8524275640977179,
+      "A3_has_lower_nll_than_A1": false,
+      "R1": false,
+      "R2": false
+    },
+    {
+      "seed": 29,
+      "A3_minus_A1_correct_top1": 6,
+      "A3_minus_A5_correct_top1": -62,
+      "A3_minus_A1_mean_nll": -0.3331727883100859,
+      "A3_has_lower_nll_than_A1": true,
+      "R1": false,
+      "R2": false
+    },
+    {
+      "seed": 43,
+      "A3_minus_A1_correct_top1": -7,
+      "A3_minus_A5_correct_top1": -38,
+      "A3_minus_A1_mean_nll": 0.9211428185444093,
+      "A3_has_lower_nll_than_A1": false,
+      "R1": false,
+      "R2": false
+    }
+  ],
+  "R1": false,
+  "R2": false,
+  "outcome": "No R1",
+  "next_step": "Stop representation iteration on this corpus. The next step is a separately pre-registered training-coverage expansion.",
+  "outcome_row": "No R1 | Stop representation iteration on this corpus. The next step is a separately pre-registered training-coverage expansion."
+}

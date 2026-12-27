@@ -155,7 +155,9 @@ python -m pip install -r benchmarks/selective_analysis/requirements.txt
 The repository contains source fixtures, pre-registrations, scripts and offline
 reference labels for the authored panels. Generated corpora, panels, freezes and
 run records stay under the parent directory's `.scratch/selective_analysis/`,
-and the Route B README names each one. Obtain the pinned TYGR checkpoint,
+and the Route B README names each one. The per-trial records of v4, v5 and the
+three studies after v5, and the result summaries of the first pilot, v2 and v3, are
+in [`route_b/records/`](benchmarks/selective_analysis/route_b/records/README.md). Obtain the pinned TYGR checkpoint,
 upstream sources and the Juliet archive separately. Historical raw receipts stay
 in local storage, with their identities recorded in the
 [evidence log](docs/pilot_evidence.md). The utf8.h and b64 evaluation projects

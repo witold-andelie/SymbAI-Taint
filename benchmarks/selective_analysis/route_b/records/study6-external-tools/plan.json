@@ -1,0 +1,12 @@
+{
+  "schema": "symbai.external_run_plan.v1",
+  "freeze": "external-freeze-20261227T202537Z",
+  "freeze_sha256": "1601f7ad334f14ba5c9101e243a534cba3ef498df27416baed5b03344ab8fb41",
+  "arms": [
+    "F",
+    "C",
+    "CBMC",
+    "BINSEC"
+  ],
+  "budget_seconds": 3.0
+}

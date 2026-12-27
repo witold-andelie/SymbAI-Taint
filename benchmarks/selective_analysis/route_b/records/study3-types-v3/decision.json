@@ -1,0 +1,40 @@
+{
+  "schema": "symbai.type_pilot_v3_decision.v1",
+  "N": 571,
+  "m": 29,
+  "per_seed": [
+    {
+      "seed": 17,
+      "DG_minus_DGo": 29,
+      "DG_minus_D5": -22,
+      "DS_minus_D5": -74,
+      "H1": true,
+      "H2": false,
+      "H3": false
+    },
+    {
+      "seed": 29,
+      "DG_minus_DGo": 40,
+      "DG_minus_D5": -18,
+      "DS_minus_D5": -26,
+      "H1": true,
+      "H2": false,
+      "H3": false
+    },
+    {
+      "seed": 43,
+      "DG_minus_DGo": 11,
+      "DG_minus_D5": -30,
+      "DS_minus_D5": -148,
+      "H1": false,
+      "H2": false,
+      "H3": false
+    }
+  ],
+  "H1": false,
+  "H2": false,
+  "H3": false,
+  "outcome": "Neither",
+  "next_step": "Report a negative result for neural type information at this scale and stop.",
+  "typed_arm_scores_for_scheduling": null
+}
