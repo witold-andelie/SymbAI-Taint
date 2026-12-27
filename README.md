@@ -38,6 +38,7 @@ symbolic-then-concrete cascade under the same budget?
 | 3. Try structural features in the scheduler | v4, and v5 question Q2 | No gain. In v5 the learned order was slower than the cascade. |
 | 4. Measure how much any order could gain | v5 question Q1 | The oracle verified no extra trials and saved 0.030 s per trial, 90% interval [0.000, 0.067]. Equivalence within the 0.05 s margin was **not** shown. |
 | 5. Compare the cascade with established tools | External baseline on the v5 queries, added after v5 | BINSEC was faster than the cascade and lost no verified trials. No clear order between the cascade and CBMC. |
+| 6. Vary the concrete checker and the optimization level | Early stop and optimization levels on the v5 queries, added after v5 | With early stop, the oracle saved 0.063 s per trial [0.014, 0.122] and verified no extra trials. At `-O0` it also verified 10 of 290 trials more. BINSEC stayed faster at `-O0`, `-O1` and `-O2`. |
 
 The cascade is therefore the best fixed order of *our own* two checkers. It is
 not a strong baseline in general.
@@ -61,7 +62,9 @@ taint-analysis results.
 1. **A measured limit on order selection.** v5 compares the fixed cascade with a
    per-query oracle over both backend orders, against margins set in advance. It
    shows where the remaining time is lost, and it does not depend on any
-   particular selector. The equivalence test itself was not passed.
+   particular selector. The equivalence test itself was not passed. Two later
+   studies repeat the measurement with a faster concrete checker and at three
+   optimization levels.
 2. **Pre-registered tests of learned information.** v2 and v3 set the condition
    under which neural types would enter a larger scheduling test. v4 and v5 test
    a learned structural order against fixed orders on project-disjoint panels,
@@ -93,6 +96,8 @@ Supporting infrastructure, which answers no research question by itself:
 | Is the cascade equivalent to the oracle, and is the learned order non-superior? (v5, pre-registered; no neural arm) | 169 sanitizer-screened queries in 41 binary groups, with no wrong decisions. **Q2 supported:** the learned order verified 326 of 338 trials in 113.7 s, against 332 in 97.0 s for the cascade, and was measurably slower. **Q1 not supported:** the oracle added no verified decisions. Its time headroom was 0.030 s per trial, with a 90% interval of [0.000, 0.067] s, so the upper bound exceeds the 0.05 s margin. All of it came from jsonsl and zopfli. | [Cascade headroom](benchmarks/selective_analysis/route_b/README.md#route-b-v5-cascade-headroom-results) |
 | How does the v5 comparison change with the budget? (report-only, not pre-registered) | Reconstructed offline from the recorded 3 s run for budgets of 0.25-3 s. The reconstruction reproduces the recorded 3 s summary exactly. The cascade matched the oracle on time and verified decisions up to 1.0 s. Among the nine budgets evaluated, the oracle verified more only at 1.25, 1.5 and 2.0 s, by at most 10 of 338 trials (328 against 318 at 1.5 s). Its time advantage grew from 1.5 s and was largest at 2.5-3 s. The learned order's point estimate was slower than the cascade at every budget. | [Budget sensitivity](benchmarks/selective_analysis/route_b/README.md#route-b-v5-budget-sensitivity-report-only) |
 | How does the cascade compare with established tools? (external baseline, not pre-registered as part of v5; protocol frozen before the run) | Same 169 queries and 3 s budget, all arms in one session, no wrong decisions. BINSEC verified 334 of 338 trials in 25.3 s, CBMC 330 in 60.8 s and the cascade 332 in 89.6 s. BINSEC saved 0.190 s per trial, 90% interval [0.085, 0.308]. For CBMC the interval [-0.050, 0.227] includes zero. CBMC reads the C source, and our checkers are Python on angr, so the times compare implementations as well as methods. | [External baseline](benchmarks/selective_analysis/route_b/README.md#external-baseline-on-the-v5-panel) |
+| Does the headroom change if the concrete checker stops at the first violation? (added after v5, not pre-registered as part of it; protocol frozen before the run) | Same 169 queries and 3 s budget, no wrong decisions. The cascade verified 332 of 338 trials in 92.0 s and the oracle 332 in 70.9 s. The time headroom doubled to 0.063 s per trial, 90% interval [0.014, 0.122], so neither equivalence nor a material headroom is shown. The refitted learned order verified 326 in 102.7 s and did not beat the cascade. Six table lookups carry 85% of the headroom. | [Early stop](benchmarks/selective_analysis/route_b/README.md#early-stop-of-the-concrete-checker-on-the-v5-panel) |
+| Do these results depend on the optimization level? (added after v5, not pre-registered as part of it; protocol frozen before the run) | The 160 project queries of v5, rebuilt at `-O0`, `-O1` and `-O2` (145, 160 and 146 could be used), no wrong decisions. The frozen rules give the same outcome at each level. The oracle saved 0.044, 0.063 and 0.066 s per trial. **At `-O0` it also verified 272 of 290 trials against 262**, all ten on five table lookups; at `-O1` and `-O2` it verified no more. BINSEC saved 0.386, 0.194 and 0.187 s per trial over the cascade. | [Optimization levels](benchmarks/selective_analysis/route_b/README.md#optimization-levels) |
 | Were earlier panels affected by undefined behavior? | The v5 sanitizer screen excluded 20 of 187 built kernels: 17 for undefined behavior and 3 because the native index disagreed between compilers. On the v4 panel it excluded only `sds-sdsAllocSize-L300`, the query behind every v4 wrong decision. Without that kernel, v4 has no wrong decisions and its decision is unchanged. | [Cascade headroom](benchmarks/selective_analysis/route_b/README.md#route-b-v5-cascade-headroom-results) |
 | Does the frozen checkpoint support native inputs? | Seven of twelve functions have verified genuine entry predictions. Five were refused before inference for unsupported relation IDs. utf8proc and LZ4 have identical full entry logits, and their encoded input graphs are identical up to a node renumbering that preserves features, relations and readout. | [Native information assessment](benchmarks/selective_analysis/route_b/README.md#local-information-assessment) |
 | Did a model-free deadline policy transfer to new projects? | On six newly selected source kernels from six disjoint projects, both methods verified 20/24 trials. The 100 ms policy added a paired median of 3.429 s per batch, so its coverage and cost transfer criteria failed. | [Disjoint-project test](benchmarks/selective_analysis/route_b/README.md#frozen-cutoff-test-on-six-new-projects) |
@@ -106,10 +111,11 @@ v5 pre-registered.
 | **RQ1.** Does neural type information improve the same scheduler under an equal budget? | No gain was shown. The only panel built for this comparison is the first pilot. The v2 and v3 conditions for a larger test were not met, so that test was not run. | That neural types are useless for scheduling. The pilot is small, and v2 and v3 measure type accuracy, not scheduling. |
 | **RQ2.** Do the candidate set and its scores add value beyond Top-1? | Not supported in the first pilot, and not pursued further. | A general result about candidate sets or calibrated scores. |
 | **RQ3.** Does a learned structural order beat the fixed cascade? | No. v4 did not support it. In v5 the learned order was non-superior within the margins, and slower. | A result for other features, model families or backends. |
-| **RQ4.** How much could any choice between the two orders gain over the cascade? | In v5, no extra verified trials and 10.2 s of the cascade's 97.0 s (0.030 s per trial). | That the cascade is equivalent to the oracle. The interval reaches 0.067 s, beyond the 0.05 s margin. |
+| **RQ4.** How much could any choice between the two orders gain over the cascade? | In v5, no extra verified trials and 10.2 s of the cascade's 97.0 s (0.030 s per trial). With early stop in the concrete checker, 21.1 s of 92.0 s (0.063 s per trial). Extra verified trials at 3 s appeared only at `-O0`. | That the cascade is equivalent to the oracle. Both intervals reach beyond the 0.05 s margin, to 0.067 s and 0.122 s. |
 
 RQ4 helps to read RQ3: at 3 s, even a perfect choice of order would have verified
-no additional trial on the v5 panel. Both answers hold for our own two checkers.
+no additional trial on the v5 panel. This does not hold for unoptimized code: at
+`-O0` it would have verified ten more. Both answers hold for our own two checkers.
 On the same queries, a perfect choice between the cascade and BINSEC would have
 saved only 0.002 s per trial over BINSEC alone.
 
@@ -144,6 +150,7 @@ python -m pip install -r benchmarks/selective_analysis/requirements.txt
 | Type corpora v1-v3 | Built by `scripts/prepare_type_corpus_v3.py` and its predecessors | Pinned open-source projects with project-level train and development splits for the type pilots. |
 | Route B v4 panel | Built by `scripts/build_route_b_v4_panel.py` | 62 held-out queries in 17 binary groups: Juliet CWE129 cases and kernels from the pinned corpora. |
 | Route B v5 panel | Built by `scripts/prepare_route_b_v5_sources.py` through `scripts/build_route_b_v5_panel.py` | 169 sanitizer-screened queries in 41 binary groups. They are kernels from 38 new open-source projects pinned at fetched commits, plus Juliet 1.3 CWE124 cases. |
+| Optimization-level panels | Built by `scripts/build_compile_level_panel.py` | The 160 project queries of the v5 panel, rebuilt at `-O0`, `-O1` and `-O2`. No new projects. |
 
 The repository contains source fixtures, pre-registrations, scripts and offline
 reference labels for the authored panels. Generated corpora, panels, freezes and
@@ -170,6 +177,8 @@ keeps generated files under the parent directory's `.scratch/selective_analysis/
 | Route B v5 test | Sixteen ordered steps, from `scripts/prepare_route_b_v5_sources.py` to `scripts/report_route_b_v5.py` | Windows MinGW and WSL `angr-env`; source fetching needs network access |
 | Route B v5 budget sensitivity (report-only) | `python -B scripts/analyze_route_b_v5_budget.py --run <v5 run directory> --output <new directory> --figure` | Python with NumPy and Matplotlib, no angr |
 | External baseline (CBMC 6.5.0, BINSEC 0.11.2) | `scripts/prepare_external_cbmc.py`, `scripts/prepare_external_binsec.py`, then `scripts/run_external_baseline.py` with `preflight`, `freeze` and `run`; see the [protocol](benchmarks/selective_analysis/route_b/external_baseline_protocol.md) | Windows MinGW for the inputs; WSL `angr-env` and both tools for the run |
+| Early stop of the concrete checker | `scripts/run_early_stop.py` with `label`, `freeze` and `run`; see the [protocol](benchmarks/selective_analysis/route_b/early_stop_protocol.md) | WSL `angr-env` |
+| Optimization levels | `scripts/build_compile_level_panel.py` and `scripts/prepare_external_binsec.py` for each level, then `scripts/run_compile_levels.py` with `freeze` and `run`; see the [protocol](benchmarks/selective_analysis/route_b/compile_level_protocol.md) | Windows MinGW for the builds; WSL `angr-env` and BINSEC for the run |
 | Offline v4/v5 tests | `python -B -m pytest -q tests/test_route_b_v5_*.py tests/test_route_b_v4_*.py tests/test_structural_features.py` | Python, no angr |
 
 The [reproducibility guide](docs/REPRODUCIBILITY.md#route-b-v4-and-v5-pipelines)
@@ -194,7 +203,8 @@ its offline evaluation command.
   behavior, or disagrees between compilers, are excluded before the freeze.
 - **Artifact checks.** The guarded model path preserves source and model hashes,
   location traces and logits. The local v23 synchronization passed 1,285 tests
-  and validated 22 OPM views. The offline v4 and v5 suites pass 184 tests. See
+  and validated 22 OPM views. The offline v4 and v5 suites pass 184 tests, and the
+  early-stop and optimization-level tests pass 13. See
   the [verification record](docs/VERIFICATION.md).
 
 ## Limitations
@@ -209,8 +219,9 @@ The findings hold at the tested scale:
   recorded 3 s run, as a report-only analysis.
 - Their kernels are single functions taken from open-source C projects and Juliet
   test cases. They were built as x86-64 freestanding fixtures with MinGW-w64
-  GCC 8.1 at `-O1` only. Other optimization levels, compilers, architectures and
-  whole-program binaries were not tested.
+  GCC 8.1, the project kernels at `-O1` and the Juliet cases at `-O0`. A later study
+  rebuilt the v5 project kernels at `-O0` and `-O2`. Other compilers, architectures,
+  functions with several inputs and whole-program binaries were not tested.
 - One selector model family was tested: structural logistic and ridge regression
   with an expected-time order rule. The v5 selector was fitted on the 141 v4
   queries and tested on projects disjoint from every earlier corpus.
@@ -224,7 +235,8 @@ The findings hold at the tested scale:
 v5 did not establish that the cascade is equivalent to the oracle within the
 time margin. The oracle bounds what a choice between the two tested orders could
 have gained on the recorded trials. It does not bound other policies, such as
-stopping the symbolic checker early. Such a rule is an untested hypothesis here,
+stopping the symbolic checker early. The early-stop study changed only the
+concrete checker. A stopping rule for the symbolic checker is untested here,
 and [earlier work](benchmarks/selective_analysis/route_b/related_work_type_pilots.md#learned-selection-and-scheduling)
 already predicts solving time to stop hard constraint solving.
 

@@ -3330,3 +3330,58 @@ wrap the address space, and one kernel (`berry-binary_search`) that reads past i
 inputs. The rule fails with and without the exclusions. A wider input range alone does not make these
 single functions hard. The probe reuses known kernels and is not a confirmatory result. Its record is
 `probe-hard-20261227`.
+
+### Early stop of the concrete checker on the v5 panel
+
+This study was added after the v5 decision and the external baseline. It is not pre-registered as part
+of v5 and changes no v5 decision. The v5 concrete checker runs all 256 inputs even after it has seen a
+violation. `src/selective_analysis/early_stop.py` adds a version that answers at the first violation;
+the frozen modules are unchanged. The [protocol](early_stop_protocol.md) and the code were frozen
+before the run (`early-stop-freeze-20261227T221439Z`, `early-stop-run-20261227T221442Z`). FE, CE, LE and
+OE are the v5 arms with the new checker. L was refitted on the same 141 development queries
+(`early-stop-selector-20261227T220426Z`). No answer differed from the v5 labelling run in the 419
+requests that both decided.
+
+| Order | v5 checker: verified (of 338) / s | Early stop: verified / s |
+| --- | --- | --- |
+| Symbolic first (F, FE) | 332 / 92.2 | 332 / 92.0 |
+| Concrete first (C, CE) | 300 / 533.9 | 316 / 354.5 |
+| Learned (LE) | not run in this session | 326 / 102.7 |
+| Hindsight (O, OE) | 332 / 82.0 | 332 / 70.9 |
+
+- **Rule H3 holds: neither equivalence nor material headroom is shown.** D_t(FE,OE) = 0.063 s per trial
+  [0.014, 0.122] and D_v(OE,FE) = 0.000. The time headroom is twice that of v5 and its interval excludes
+  zero.
+- **Rule L2 holds: the learned order is not better by more than the margins.** D_t(FE,LE) = -0.032 s
+  [-0.081, 0.010] and D_v(LE,FE) = -0.018 [-0.041, 0.000].
+- **The headroom has mostly the same source.** The five v5 table lookups carry 74% of it, a sixth table
+  lookup (`crypto_algorithms-SubWord`) 11%, and 31 other queries 15%.
+- There were no wrong decisions and no unconfirmed witnesses. F and C were within 5% of their v5 times.
+
+### Optimization levels
+
+This supplementary study recompiles the 160 project queries of the v5 panel with `-O0`, `-O1` and `-O2`
+and changes no other flag ([protocol](compile_level_protocol.md), freeze
+`compile-level-freeze-20261227T225626Z`, run `compile-level-run-20261227T225639Z`). The `-O1` rebuild
+reproduced all 160 binaries byte for byte. At `-O0`, 15 queries could not be linked. At `-O2`, the write
+of 14 queries was duplicated by the optimizer. They are left out at that level. No program group was
+added.
+
+| | `-O0`, 290 trials | `-O1`, 320 trials | `-O2`, 292 trials |
+| --- | --- | --- | --- |
+| FE verified / s | 262 / 135.2 | 314 / 86.3 | 290 / 65.8 |
+| CE verified / s | 218 / 544.0 | 299 / 325.3 | 283 / 253.6 |
+| OE verified / s | 272 / 122.5 | 314 / 66.1 | 290 / 46.6 |
+| BINSEC verified / s | 286 / 23.3 | 316 / 24.2 | 292 / 11.2 |
+| D_t(FE,OE) s [90%] | 0.044 [0.016, 0.079] | 0.063 [0.013, 0.124] | 0.066 [0.013, 0.132] |
+| D_v(OE,FE) [90%] | 0.034 [0.000, 0.076] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] |
+| D_t(FE,BINSEC) s [90%] | 0.386 [0.216, 0.560] | 0.194 [0.084, 0.318] | 0.187 [0.072, 0.318] |
+
+- **The outcome of the rules is the same at every level:** H3 for the headroom, and rule A, BINSEC is
+  faster than FE and loses no more verified trials than the margin. There were no wrong decisions.
+- **At `-O0` the best order in hindsight verifies ten more trials than FE.** The statement that no order
+  verifies more at 3 s therefore holds only at `-O1` and `-O2`. The ten trials are the safe queries of the
+  five table lookups. The symbolic checker gives up after 0.9-1.6 s, and the unoptimized code is then too
+  slow for the concrete checker in the time left. BINSEC decides each of them in under 0.04 s.
+- The functions are those of v5, so this shows sensitivity to one compiler setting and nothing about
+  larger programs, several inputs or other compilers.
