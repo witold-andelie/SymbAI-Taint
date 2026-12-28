@@ -1,6 +1,6 @@
 # Result records of the Route B studies
 
-These are byte copies of the files that the formal runs wrote. Studies 4 to 8 have the full record of
+These are byte copies of the files that the formal runs wrote. Studies 4 to 9 have the full record of
 every trial (`records.json`), the plan of the run and its summary. Studies 1 to 3 have only the summary
 of results and, where one was written, the decision. Test binaries, extracted third-party code, model
 weights and predictions are not included.
@@ -15,6 +15,7 @@ weights and predictions are not included.
 | `study6-external-tools` | External baseline | `external-run-20261227T202539Z` | [External baseline](../README.md#external-baseline-on-the-v5-panel) |
 | `study7-early-stop` | Early stop | `early-stop-run-20261227T221442Z` | [Early stop](../README.md#early-stop-of-the-concrete-checker-on-the-v5-panel) |
 | `study8-optimization-levels` | Optimization levels | `compile-level-run-20261227T225639Z` | [Optimization levels](../README.md#optimization-levels) |
+| `study9-table-reads` | Exact table reads | `table-read-run-20261228T001821Z` | [Exact table reads](../README.md#exact-table-reads-in-the-symbolic-checker) |
 
 In `records.json`, one entry is one request: `case` (query), `group` (program group), `arm` (method),
 `repetition`, `status` (`excluded_within_scope` means safe), `charged_seconds`, and `correct`, which was
@@ -44,4 +45,7 @@ b3555188fce31f76d923804ae3d9ec77f2066e0fee120fdec022abdfd462ca87  study7-early-s
 b6245fb07621aae58d9d130fab63a9a2db8e9f5e5c9bd8b054c29f1aed480228  study8-optimization-levels/plan.json
 201dae0e53568a4b95078327dd7ea66109f7d17143a13896cbe981c0e431e4cb  study8-optimization-levels/records.json
 ebed99b25a5856603bfb5b3964446107aa3ecb81247c6dee47584f48b388bac4  study8-optimization-levels/summary.json
+0daeecc9a84e48115916248ae4d261312c3fead6b5c43e950615383ddb7a3427  study9-table-reads/plan.json
+2760cdc5a56f3aecf07c0a7a0f4808b2bfd5923b1b76844e36edee2c6e5f673f  study9-table-reads/records.json
+9f1a85c369833ff63ab312d920b778235fae96d030d721ea74733e0f633f02b8  study9-table-reads/summary.json
 ```

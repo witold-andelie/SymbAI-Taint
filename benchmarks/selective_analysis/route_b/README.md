@@ -3385,3 +3385,43 @@ added.
   slow for the concrete checker in the time left. BINSEC decides each of them in under 0.04 s.
 - The functions are those of v5, so this shows sensitivity to one compiler setting and nothing about
   larger programs, several inputs or other compilers.
+
+### Exact table reads in the symbolic checker
+
+This supplementary study asks whether the headroom belongs to the choice of an order or to a weakness of
+the symbolic checker. `src/selective_analysis/table_reads.py` answers a read whose address depends only
+on the input with a case split that is exact on the 256 inputs. Everything else keeps the frozen
+behavior. The [protocol](table_read_protocol.md) and the code were frozen before the repaired checker was
+given any v5 query (`table-read-freeze-20261228T001807Z`, `table-read-run-20261228T001821Z`). The check on the
+141 development queries came first (`table-read-check-20261228T000202Z`): no disagreement in 833 comparisons
+with the earlier answers. FR, CR and OR are the orders with this checker and the early stop. FE is the
+early-stop cascade, run again in the same session.
+
+| | v5 queries, 338 trials | `-O0`, 290 trials | `-O2`, 292 trials |
+| --- | --- | --- | --- |
+| FE verified / s | 331 / 94.6 | 262 / 138.6 | 290 / 68.9 |
+| FR verified / s | 334 / 54.0 | 274 / 93.2 | 292 / 30.3 |
+| CR verified / s | 316 / 356.0 | 216 / 553.6 | 282 / 258.3 |
+| OR verified / s | 334 / 50.6 | 274 / 88.9 | 292 / 28.1 |
+| BINSEC verified / s | 334 / 25.9 | 286 / 24.2 | 292 / 12.1 |
+| D_t(FR,OR) s [90%] | 0.010 [0.007, 0.014] | 0.015 [0.009, 0.022] | 0.008 [0.005, 0.011] |
+| D_t(FE,FR) s [90%] | 0.120 [0.017, 0.241] | 0.157 [0.020, 0.313] | 0.132 [0.019, 0.262] |
+| D_t(FR,BINSEC) s [90%] | 0.083 [0.044, 0.144] | 0.238 [0.129, 0.368] | 0.062 [0.035, 0.097] |
+
+- **Rule H1 holds in all three sets: the repaired cascade is equivalent to the best order in hindsight
+  within the margins.** D_v(OR,FR) is 0.000 in each set. The statement needs the repair. For the frozen
+  checkers, equivalence was not shown.
+- **Rule R holds in all three sets: the repair makes the cascade faster and loses no more verified trials
+  than the margin.** On the v5 queries, the 28 trials with an exact table read take 40.7 s less than under
+  FE, and the other 310 trials take 0.1 s more.
+- **Rule A holds in all three sets: BINSEC is still faster than the repaired cascade.** At `-O0` it also
+  verifies 4.1 percentage points more [0.6, 8.4].
+- There were no wrong decisions, no unconfirmed witnesses and no replaced workers.
+- **Comparable subsets, report-only and added after the run** (`scripts/report_level_subsets.py`). The v5 set
+  holds 160 project queries at `-O1` and nine Juliet queries at `-O0`. On the project queries alone,
+  D_t(FR,OR) = 0.011 s [0.007, 0.015]. On the 133 queries usable at all three levels it is 0.010 s at
+  `-O0` [0.007, 0.014], 0.009 s at `-O1` [0.006, 0.013] and 0.008 s at `-O2` [0.005, 0.012]. D_v(OR,FR) is
+  0.000 in each case.
+- **Limits.** The repair was written with knowledge of the five v5 table functions, on queries whose
+  earlier results were known. It enumerates the input domain and applies only up to 1,024 inputs. The
+  headroom before the repair (0.063 s) comes from the early-stop session.
