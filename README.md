@@ -179,6 +179,7 @@ keeps generated files under the parent directory's `.scratch/selective_analysis/
 | Route B grouped information comparison | `python -B scripts/run_route_b_pilot.py` | WSL `angr-env` plus original CPU `tygr-orig` |
 | Original model-free pilot | `python -B scripts/run_selective_pilot.py --make-mechanisms --variants A B --budgets 1` | Python with angr |
 | OPM contracts and rendering | `python -B scripts/validate_architecture.py --render` | Python and Graphviz |
+| OPM views of the Route B studies and their OPL sentences | `python -B scripts/route_b_opm.py --write` | Python and Graphviz |
 | Route B v4 test | Six ordered steps, from `scripts/regress_route_b_v4_backends.py` to `scripts/run_route_b_v4_panel.py` | Windows MinGW and WSL `angr-env` |
 | Route B v5 test | Sixteen ordered steps, from `scripts/prepare_route_b_v5_sources.py` to `scripts/report_route_b_v5.py` | Windows MinGW and WSL `angr-env`; source fetching needs network access |
 | Route B v5 budget sensitivity (report-only) | `python -B scripts/analyze_route_b_v5_budget.py --run <v5 run directory> --output <new directory> --figure` | Python with NumPy and Matplotlib, no angr |
@@ -277,6 +278,25 @@ notice in their docstrings.
 
 Cite the [SymbAI-Taint repository](https://github.com/witold-andelie/SymbAI-Taint)
 and the specific commit or experiment protocol used.
+
+### Acknowledgements
+
+The type studies of Route B build on TYGR: C. Zhu et al., "TYGR: Type inference on stripped
+binaries using graph neural networks", USENIX Security 2024
+([repository](https://github.com/sefcom/TYGR), commit `2803201`).
+
+| Part | Origin | Used in |
+| --- | --- | --- |
+| Data-flow graph construction and the 75 type classes | TYGR | Studies 1 to 3 |
+| Published model `x64.O0.base.model` | TYGR, unchanged | Study 1 |
+| Field and time at which a register or memory read is recorded | our change to TYGR's read hooks | Studies 2 and 3 |
+| Adapter for DWARF location lists | ours | Studies 1 to 3 |
+| Relational networks (64 hidden units, 60 relations), trained from scratch | ours | Studies 2 and 3 |
+| Structural baseline, computed from the same graphs | ours | Studies 2 and 3 |
+| Schedulers and checkers | ours | all studies |
+
+The results of Studies 2 and 3 therefore describe our networks and not TYGR. The upstream
+repository has no license file, so its source code and weights are not distributed here.
 
 ## License
 

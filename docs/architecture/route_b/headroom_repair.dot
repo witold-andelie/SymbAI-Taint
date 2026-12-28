@@ -1,0 +1,41 @@
+digraph HeadroomRepair {
+  graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.55", fontname="Arial", fontsize=16, labelloc=t,
+         label="Route B | Headroom and repair: measure, locate, repair, measure again", protocol="symbai-route-b-v1", view="headroom_repair"];
+  node [kind="object", shape=box, style="filled", fillcolor="#EFF6FF", color="#315A85", fontname="Arial", fontsize=12, margin="0.16,0.10"];
+  edge [fontname="Arial", fontsize=9, color="#526477", arrowsize=0.75];
+
+  Query [label="Query\nwrite, capacity, inputs", environmental="true", style="filled,dashed"];
+  Checkers [label="Checkers\nas built | early stop | table reads | emulated", stateful="true", states="as built,early stop,table reads,emulated"];
+  AnswerAndTime [label="Answer and Time\nboth fixed orders", states="decided,unknown"];
+  CorrectAnswer [label="Correct Answer\nnative run", environmental="true", data_role="evaluation_only", style="filled,dashed"];
+  TrialResults [label="Trial Results\nverified, charged time"];
+  BestOrder [label="Best Order in Hindsight"];
+  Margins [label="Margins\nset before Study 5"];
+  Headroom [label="Headroom with Interval\nequivalent | undecided | relevant", states="equivalent,undecided,relevant"];
+  CarryingQueries [label="Queries that Carry the Headroom"];
+
+  AnsweringQuery [kind="process", shape=ellipse, label="Answering\na Query", role="answering", zone="runtime", fillcolor="#EAF5EE", color="#33704B"];
+  Scoring [kind="process", shape=ellipse, label="Scoring", role="scoring", zone="evaluation", fillcolor="#FFF1E5", color="#A65E1A"];
+  HindsightChoosing [kind="process", shape=ellipse, label="Choosing in\nHindsight", role="hindsight", zone="evaluation", fillcolor="#FFF1E5", color="#A65E1A"];
+  Estimating [kind="process", shape=ellipse, label="Estimating", role="estimating", zone="evaluation", fillcolor="#FFF1E5", color="#A65E1A"];
+  Locating [kind="process", shape=ellipse, label="Locating", role="locating", zone="evaluation", fillcolor="#FFF1E5", color="#A65E1A"];
+  Repairing [kind="process", shape=ellipse, label="Repairing", role="repairing", zone="development", fillcolor="#F3ECFA", color="#6B4A8E", guard="the carrying queries share a weakness of one checker"];
+
+  Query -> AnsweringQuery [relation="instrument", label="requires", arrowhead=odot];
+  Checkers -> AnsweringQuery [relation="instrument", label="requires", arrowhead=odot];
+  AnsweringQuery -> AnswerAndTime [relation="result", label="yields", arrowhead=normal];
+  AnswerAndTime -> Scoring [relation="instrument", label="requires", arrowhead=odot];
+  CorrectAnswer -> Scoring [relation="instrument", label="requires", arrowhead=odot];
+  Scoring -> TrialResults [relation="result", label="yields", arrowhead=normal];
+  TrialResults -> HindsightChoosing [relation="instrument", label="requires", arrowhead=odot];
+  HindsightChoosing -> BestOrder [relation="result", label="yields", arrowhead=normal];
+  TrialResults -> Estimating [relation="instrument", label="requires", arrowhead=odot];
+  BestOrder -> Estimating [relation="instrument", label="requires", arrowhead=odot];
+  Margins -> Estimating [relation="instrument", label="requires", arrowhead=odot];
+  Estimating -> Headroom [relation="result", label="yields", arrowhead=normal];
+  Headroom -> Locating [relation="instrument", label="requires", arrowhead=odot];
+  TrialResults -> Locating [relation="instrument", label="requires", arrowhead=odot];
+  Locating -> CarryingQueries [relation="result", label="yields", arrowhead=normal];
+  CarryingQueries -> Repairing [relation="instrument", label="requires", arrowhead=odot];
+  Checkers -> Repairing [relation="effect", label="affects", dir=both, arrowhead=normal, arrowtail=normal];
+}

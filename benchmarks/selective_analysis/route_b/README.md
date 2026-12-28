@@ -3109,7 +3109,7 @@ Secondary observations, which decide nothing:
 - More data reduced the GNN's development NLL (DGo 2.98-4.18; DG 2.33-2.60) and narrowed
   the seed spread, but it did not make the GNN exceed the structural baseline.
 
-These are results for one development set of three projects (dominated by md4c, 395 of 571
+These are results for one development set of three projects (dominated by md4c, 384 of 571
 variables). They are not a benchmark, and no scheduling comparison was run.
 
 ### Route B v4 structural selection results
@@ -3422,6 +3422,14 @@ early-stop cascade, run again in the same session.
   D_t(FR,OR) = 0.011 s [0.007, 0.015]. On the 133 queries usable at all three levels it is 0.010 s at
   `-O0` [0.007, 0.014], 0.009 s at `-O1` [0.006, 0.013] and 0.008 s at `-O2` [0.005, 0.012]. D_v(OR,FR) is
   0.000 in each case.
+- **Functions with one query, report-only and added on 29 December 2026** (`scripts/report_query_composition.py`).
+  Of the 97 project functions, 63 give both queries, 26 only the violation (largest index 65,536 or more) and
+  8 only the safe one (largest index 0). Without the last two kinds, 135 queries in 34 groups remain, and the
+  headroom is 0.038 s [0.000, 0.083] in the v5 run, 0.060 s [0.002, 0.132] with early stop, and 0.0018 s
+  [0.0005, 0.0035] with table reads. The rules give the same outcomes.
+- **Intervals of zero width.** D_v(OR,FR) = 0.000 means that no order verified a further trial in any of the
+  41 groups. The bootstrap cannot say more about groups that were not sampled. The one-sided 95% binomial
+  upper bound for the share of groups with a further trial is 7.0%.
 - **Limits.** The repair was written with knowledge of the five v5 table functions, on queries whose
   earlier results were known. It enumerates the input domain and applies only up to 1,024 inputs. The
   headroom before the repair (0.063 s) comes from the early-stop session.

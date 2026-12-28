@@ -36,6 +36,24 @@ semantics, with Graphviz arrowheads as graphical approximations. It does not imp
 full state, event, structural, executable OPL or tool interchange specifications of OPM.
 Background: [OPCAT 3.0 guide, sections 2 and 3.9](https://web.mit.edu/deweck/Public/opcat/OPCAT_Manual_3.0.pdf).
 
+## Views of the Route B studies
+
+The folder [`route_b/`](route_b/OPL.md) holds four views that were added on 29 December 2026, after
+Studies 1 to 9 had been run: the studies as a system (the source model of Fig. 1 of the paper), the
+answering of a query, the loop of headroom and repair, and the use of predicted types with its parts
+from TYGR. `scripts/route_b_opm.py` validates them and generates one OPL sentence per link. They use the
+notation above with one difference: consumption, result and effect links have the same closed arrowhead,
+as in ISO 19450. The 22 views below are unchanged.
+
+| Process | Question | Studies | Measure | Modules in `src/selective_analysis` |
+| --- | --- | --- | --- | --- |
+| Answering a Query | headroom, tools | 4 to 9 | verified trials, charged time | `v4_runner` |
+| Choosing | learned information | 1 to 5, 7 | correct types; verified trials, time | `scheduler`, `type_training_v2`, `type_training_v3`, `v4_selector` |
+| Symbolic Checking | headroom, tools | 4 to 9 | decision and its time | `finite_backends`, `path_certificate` |
+| Concrete Checking | headroom, tools | 4 to 9 | decision and its time | `finite_backends` |
+| Comparing | headroom, tools | 4 to 9 | headroom, tool gain | `external_tools`; `scripts/run_route_b_v5_panel.py` |
+| Repairing | cause of the headroom | 7, 9 | headroom before and after | `early_stop`, `table_reads` |
+
 ## Views and selected OPL statements
 
 - `system.dot`: Program Preparing yields Program Facts. Query Freezing requires Program

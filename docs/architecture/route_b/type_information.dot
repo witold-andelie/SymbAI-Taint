@@ -1,0 +1,57 @@
+digraph TypeInformation {
+  graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.55", fontname="Arial", fontsize=16, labelloc=t,
+         label="Route B | Predicted types (RQ1): what comes from TYGR and what is ours\ndashed: given from outside", protocol="symbai-route-b-v1", view="type_information"];
+  node [kind="object", shape=box, style="filled", fillcolor="#EFF6FF", color="#315A85", fontname="Arial", fontsize=12, margin="0.16,0.10"];
+  edge [fontname="Arial", fontsize=9, color="#526477", arrowsize=0.75];
+
+  PilotPrograms [label="Pilot Programs\nsix, authored"];
+  TygrGraphConstruction [label="TYGR Graph Construction\nand 75 Type Classes", environmental="true", style="filled,dashed"];
+  TygrModel [label="TYGR Published Model\nx86-64, -O0, 44 relation slots", environmental="true", style="filled,dashed"];
+  LocationAdapter [label="DWARF Location Adapter\nours"];
+  ReadHookChange [label="Changed Read Hooks\nours: field and time of a read event"];
+  TypeCorpus [label="Type Corpus\nopen-source functions with DWARF types", environmental="true", style="filled,dashed"];
+  EvaluationTypes [label="Types of the Evaluation Projects", environmental="true", data_role="evaluation_only", style="filled,dashed"];
+  PredictedTypes [label="Predicted Types\nof the pilot"];
+  PilotOrder [label="Order of Checks in the Pilot"];
+  PilotOutcome [label="Resolved Trials\nwith and without types"];
+  Graphs [label="Data-Flow Graphs\n60 relations"];
+  AccessFeatures [label="48 Access Features\nours"];
+  OurNetworks [label="Our Relational Networks\n64 hidden units, trained from scratch"];
+  StructuralBaseline [label="Structural Baseline\nlogistic regression, ours"];
+  AccuracyDifference [label="Difference in Correct Types"];
+
+  PilotPredicting [kind="process", shape=ellipse, label="Predicting Types\n(Study 1)", role="predicting", zone="runtime", fillcolor="#EAF5EE", color="#33704B"];
+  PilotScheduling [kind="process", shape=ellipse, label="Ordering Checks\n(Study 1)", role="choosing", zone="runtime", fillcolor="#EAF5EE", color="#33704B"];
+  PilotChecking [kind="process", shape=ellipse, label="Checking\n(Study 1)", role="checking", zone="runtime", fillcolor="#EAF5EE", color="#33704B"];
+  GraphBuilding [kind="process", shape=ellipse, label="Building Graphs\n(Studies 2, 3)", role="graph_building", zone="development", fillcolor="#F3ECFA", color="#6B4A8E"];
+  FeatureComputing [kind="process", shape=ellipse, label="Computing Features\n(Studies 2, 3)", role="feature_computing", zone="development", fillcolor="#F3ECFA", color="#6B4A8E"];
+  NetworkTraining [kind="process", shape=ellipse, label="Training Networks\n(Studies 2, 3)", role="training", zone="development", fillcolor="#F3ECFA", color="#6B4A8E"];
+  BaselineFitting [kind="process", shape=ellipse, label="Fitting the Baseline\n(Studies 2, 3)", role="training", zone="development", fillcolor="#F3ECFA", color="#6B4A8E"];
+  AccuracyComparing [kind="process", shape=ellipse, label="Comparing Accuracy\n(Studies 2, 3)", role="comparing", zone="evaluation", fillcolor="#FFF1E5", color="#A65E1A"];
+
+  PilotPrograms -> PilotPredicting [relation="instrument", label="requires", arrowhead=odot];
+  TygrGraphConstruction -> PilotPredicting [relation="instrument", label="requires", arrowhead=odot];
+  LocationAdapter -> PilotPredicting [relation="instrument", label="requires", arrowhead=odot];
+  TygrModel -> PilotPredicting [relation="instrument", label="requires", arrowhead=odot];
+  PilotPredicting -> PredictedTypes [relation="result", label="yields", arrowhead=normal];
+  PredictedTypes -> PilotScheduling [relation="instrument", label="requires", arrowhead=odot];
+  PilotScheduling -> PilotOrder [relation="result", label="yields", arrowhead=normal];
+  PilotOrder -> PilotChecking [relation="instrument", label="requires", arrowhead=odot];
+  PilotPrograms -> PilotChecking [relation="instrument", label="requires", arrowhead=odot];
+  PilotChecking -> PilotOutcome [relation="result", label="yields", arrowhead=normal];
+  TypeCorpus -> GraphBuilding [relation="instrument", label="requires", arrowhead=odot];
+  TygrGraphConstruction -> GraphBuilding [relation="instrument", label="requires", arrowhead=odot];
+  LocationAdapter -> GraphBuilding [relation="instrument", label="requires", arrowhead=odot];
+  ReadHookChange -> GraphBuilding [relation="instrument", label="requires", arrowhead=odot];
+  GraphBuilding -> Graphs [relation="result", label="yields", arrowhead=normal];
+  Graphs -> FeatureComputing [relation="instrument", label="requires", arrowhead=odot];
+  FeatureComputing -> AccessFeatures [relation="result", label="yields", arrowhead=normal];
+  Graphs -> NetworkTraining [relation="instrument", label="requires", arrowhead=odot];
+  NetworkTraining -> OurNetworks [relation="result", label="yields", arrowhead=normal];
+  AccessFeatures -> BaselineFitting [relation="instrument", label="requires", arrowhead=odot];
+  BaselineFitting -> StructuralBaseline [relation="result", label="yields", arrowhead=normal];
+  OurNetworks -> AccuracyComparing [relation="instrument", label="requires", arrowhead=odot];
+  StructuralBaseline -> AccuracyComparing [relation="instrument", label="requires", arrowhead=odot];
+  EvaluationTypes -> AccuracyComparing [relation="instrument", label="requires", arrowhead=odot];
+  AccuracyComparing -> AccuracyDifference [relation="result", label="yields", arrowhead=normal];
+}

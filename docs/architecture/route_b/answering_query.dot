@@ -1,0 +1,31 @@
+digraph AnsweringQuery {
+  graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.55", fontname="Arial", fontsize=16, labelloc=t,
+         label="Route B | Answering a Query in detail: one order, two checkers, one budget", protocol="symbai-route-b-v1", view="answering_query", refines="AnsweringQuery"];
+  node [kind="object", shape=box, style="filled", fillcolor="#EFF6FF", color="#315A85", fontname="Arial", fontsize=12, margin="0.16,0.10"];
+  edge [fontname="Arial", fontsize=9, color="#526477", arrowsize=0.75];
+
+  LearnedInformation [label="Learned Information\ntypes or structure", interface="input"];
+  Query [label="Query\nwrite, capacity, inputs", environmental="true", interface="input", style="filled,dashed"];
+  Checkers [label="Checkers\nas built | early stop | table reads | emulated", stateful="true", states="as built,early stop,table reads,emulated", interface="input"];
+  Order [label="Order\nsymbolic first | concrete first", states="symbolic first,concrete first"];
+  TimeBudget [label="Time Budget\nleft | spent", stateful="true", states="left,spent"];
+  AnswerAndTime [label="Answer and Time\ndecided | unknown", states="decided,unknown", interface="output"];
+
+  Choosing [kind="process", shape=ellipse, label="Choosing", role="choosing", zone="runtime", fillcolor="#EAF5EE", color="#33704B", guard="the order is not fixed"];
+  SymbolicChecking [kind="process", shape=ellipse, label="Symbolic\nChecking", role="checking", zone="runtime", fillcolor="#EAF5EE", color="#33704B", guard="first in Order, or Concrete Checking left the query unknown and Time Budget is left"];
+  ConcreteChecking [kind="process", shape=ellipse, label="Concrete\nChecking", role="checking", zone="runtime", fillcolor="#EAF5EE", color="#33704B", guard="first in Order, or Symbolic Checking left the query unknown and Time Budget is left"];
+
+  LearnedInformation -> Choosing [relation="instrument", label="requires", arrowhead=odot];
+  Query -> Choosing [relation="instrument", label="requires", arrowhead=odot];
+  Choosing -> Order [relation="result", label="yields", arrowhead=normal];
+  Order -> SymbolicChecking [relation="instrument", label="requires", arrowhead=odot];
+  Order -> ConcreteChecking [relation="instrument", label="requires", arrowhead=odot];
+  Query -> SymbolicChecking [relation="instrument", label="requires", arrowhead=odot];
+  Query -> ConcreteChecking [relation="instrument", label="requires", arrowhead=odot];
+  Checkers -> SymbolicChecking [relation="instrument", label="requires", arrowhead=odot];
+  Checkers -> ConcreteChecking [relation="instrument", label="requires", arrowhead=odot];
+  TimeBudget -> SymbolicChecking [relation="effect", label="affects", dir=both, arrowhead=normal, arrowtail=normal];
+  TimeBudget -> ConcreteChecking [relation="effect", label="affects", dir=both, arrowhead=normal, arrowtail=normal];
+  SymbolicChecking -> AnswerAndTime [relation="result", label="yields", arrowhead=normal];
+  ConcreteChecking -> AnswerAndTime [relation="result", label="yields", arrowhead=normal];
+}
