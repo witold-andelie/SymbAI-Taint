@@ -17,11 +17,15 @@ weights and predictions are not included.
 | `study8-optimization-levels` | Optimization levels | `compile-level-run-20261227T225639Z` | [Optimization levels](../README.md#optimization-levels) |
 | `study9-table-reads` | Exact table reads | `table-read-run-20261228T001821Z` | [Exact table reads](../README.md#exact-table-reads-in-the-symbolic-checker) |
 | `study10-emulation` | Emulated concrete checker | `emulation-run-20261228T234547Z` | [Emulated concrete checker](../README.md#emulated-concrete-checker) |
+| `study10-development` | Check on the 141 development queries before Study 10 | `emulation-check-20261228T230909Z` | [Emulated concrete checker](../README.md#emulated-concrete-checker) |
+| `study11-development` | Functions of Studies 4 and 5 at four input widths; development data for a planned study, no evidence | `width-development-20261229T164329Z`, `width-development-20261229T172521Z` | [Protocol draft](../width_protocol.md) |
 
 In `records.json`, one entry is one request: `case` (query), `group` (program group), `arm` (method),
 `repetition`, `status` (`excluded_within_scope` means safe), `charged_seconds`, and `correct`, which was
 added after all trials had been collected. `charged_for_m2` is the time used in the comparisons, where an
 undecided request costs the full budget. Some plans name paths of the machine on which the run was made.
+In `study10-development`, `runs.json` and `summary.json` are copies of the check, and `queries.json` lists the input
+range and the capacity of each development query; `scripts/report_development_headroom.py` reads all of them.
 
 ## SHA-256
 
@@ -52,4 +56,10 @@ ebed99b25a5856603bfb5b3964446107aa3ecb81247c6dee47584f48b388bac4  study8-optimiz
 d06dc9599549a823b4862646a1d4c273de747ee363d3c6da71eac1ab23b85014  study10-emulation/plan.json
 e0d01249c52ceab3eff7b742c941b73fbe37682a47b6b1a5a76271e9c6043cf6  study10-emulation/records.json
 ad2b26df9e4fa9715bd943354b4ece16ba30c8818161e9daedd6d1cf80268282  study10-emulation/summary.json
+fa79e438786bd8dcdc385250e9975508e13af1c71b61e4e7ae018ba27df50def  study10-development/queries.json
+1f7168dcab3aaa90999888da6b91b2dae6e1f48410fba59775dd1c9636b62737  study10-development/runs.json
+20659fa12e279884234b1424cbd701e2198ccde078133754e689215b4a3cf59e  study10-development/summary.json
+3ac39efda1015eda81e7943f2ed2154214b5fae90ed639067775c531db3ab376  study11-development/panels.json
+f61730767bce7b745b32dc51df287af9ce154daa3f6402c983fc661ea1ad93ce  study11-development/summary.json
+2b9ff3be5ff714953b4f48b69c17415fd08ca578120b4cabd4b5c7ec2946339c  study11-development/trials.csv
 ```

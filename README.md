@@ -261,7 +261,9 @@ stopping the symbolic checker early. The early-stop study changed only the
 concrete checker, the table-read study changed how the symbolic checker reads
 memory, and the emulation study changed the engine of the concrete checker. With
 only 256 inputs, enumeration is at an advantage, so the order found there need
-not hold for wider inputs. The table-read study needs one more caution. Its
+not hold for wider inputs. On the two development queries with more than 1,024
+inputs, concrete-first decided nothing within 3 s and symbolic-first decided both.
+The table-read study needs one more caution. Its
 repair was written with knowledge of the functions it had to handle, and it relies
 on the small input domain. A stopping rule for the symbolic checker is untested here,
 and [earlier work](benchmarks/selective_analysis/route_b/related_work_type_pilots.md#learned-selection-and-scheduling)

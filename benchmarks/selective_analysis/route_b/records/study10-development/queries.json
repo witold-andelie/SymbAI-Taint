@@ -1,0 +1,994 @@
+{
+ "schema": "symbai.development_queries.v1",
+ "source_sha256": "5f7b6ceb61f8caa90e8462e33d345db8e25cc7c6c0e2a32fecff15c1551195fc",
+ "note": "The 141 development queries without file paths and features.",
+ "queries": [
+  {
+   "id": "v4dev:route-b-bounded-external-20261118T205419917365Z:linux_int_pow",
+   "minimum": 0,
+   "maximum": 10,
+   "capacity": 4096,
+   "binary_sha256": "26dc05a985459321d51cd2a14ebb5e3791158ea7aed56472e5dc8be5dc8d760e"
+  },
+  {
+   "id": "v4dev:route-b-bounded-external-20261118T205419917365Z:linux_gcd",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 4096,
+   "binary_sha256": "20cc477c769dda32151b9e554bfa5e3b93c4536a9fbc5c9321e3b7a9c0815994"
+  },
+  {
+   "id": "v4dev:route-b-bounded-external-20261118T205419917365Z:linux_best_rational",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 4096,
+   "binary_sha256": "1b03b37cb7e2671a793b29f924e012ffe605c6216f1e7645b0a8d27f4a181a05"
+  },
+  {
+   "id": "v4dev:route-b-bounded-external-20261118T205419917365Z:gcc_udivmodsi4",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 4096,
+   "binary_sha256": "b91d8bdf8a429d44b4df82f195d8bbe58db8f498c1522fc9b7e35374def9517e"
+  },
+  {
+   "id": "v4dev:route-b-bounded-external-20261118T205419917365Z:zlib_multmodp",
+   "minimum": 1,
+   "maximum": 63,
+   "capacity": 4096,
+   "binary_sha256": "45c588a542b58394585de241dcce41c26adcbed1a14316bd21f4628cb0ec6c19"
+  },
+  {
+   "id": "v4dev:route-b-bounded-external-20261118T205419917365Z:zlib_x2nmodp",
+   "minimum": 0,
+   "maximum": 15,
+   "capacity": 4096,
+   "binary_sha256": "47239f22fb2b1f13ae0deae87ceabb97720f6d294bf78605cae76acbb7d58e34"
+  },
+  {
+   "id": "v4dev:route-b-bounded-external-20261118T205419917365Z:ffmpeg_gcd",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 4096,
+   "binary_sha256": "09484311922b12b8c6436b4e8b5967d50adb6cb90c0d2ce8672feaad8927fa2d"
+  },
+  {
+   "id": "v4dev:route-b-bounded-external-20261118T205419917365Z:ffmpeg_reduce",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 4096,
+   "binary_sha256": "7c68727ab6c613bcdda544f99bbbb1f27b3a037d65459dff1c5cb2ebb56af38e"
+  },
+  {
+   "id": "v4dev:route-b-bounded-external-20261118T205419917365Z:ffmpeg_rescale",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 4096,
+   "binary_sha256": "c5f8835793afb170814c511b054a4579805adf197998114a84e7397351d14ca9"
+  },
+  {
+   "id": "v4dev:route-b-cache-preserving-20261119T141200Z:xxhash_avalanche_n256",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "1a86908a075be9716c3de77203a8213fa13e30cdd2be2482411072be8e4c415a"
+  },
+  {
+   "id": "v4dev:route-b-cache-preserving-20261119T141200Z:stb_bit_reverse_n256",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "70a3b51e645c6e753b4dba867fa84b2a2da7e2ce7cf14a77bcc9b00e2104a652"
+  },
+  {
+   "id": "v4dev:route-b-cache-preserving-20261119T141200Z:stb_ilog_threshold_n256",
+   "minimum": 480,
+   "maximum": 735,
+   "capacity": 65536,
+   "binary_sha256": "d98efad62069bef0d2cc39ee03a7e770808a0a3f87e7ce093a3631a72580906f"
+  },
+  {
+   "id": "v4dev:route-b-cache-preserving-20261119T141200Z:miniz_two_byte_adler_n256",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "0ec96003d841ed8cb9336c45cde99480be1220bcd6d6031c1db238da8f5e147f"
+  },
+  {
+   "id": "v4dev:route-b-cache-preserving-20261119T141200Z:utf8proc_byte_class_n256",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "8bda592ef664238a05b9d75fe6b00cea9e503533cb25e20238993d8529b01aa8"
+  },
+  {
+   "id": "v4dev:route-b-cache-preserving-20261119T141200Z:libpng_be32_n256",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "d9030f5deadb254524d838766a16202fd39844c229d5d5e828e5559114518325"
+  },
+  {
+   "id": "v4dev:route-b-concrete-enumeration-20261118T231121220578Z:boost_euclid_gcd",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 65536,
+   "binary_sha256": "8166102d2044cdf375d6626e090ae18006ae7708ae2714eafbc1209eefccd019"
+  },
+  {
+   "id": "v4dev:route-b-concrete-enumeration-20261118T231121220578Z:gmp_single_limb_gcd",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 65536,
+   "binary_sha256": "fdb7c2c1075cbb078a9202a35905282b18ce0d5726f035f4c6a96e7e2dd04e2c"
+  },
+  {
+   "id": "v4dev:route-b-concrete-enumeration-20261118T231121220578Z:tommath_count_trailing_zeroes",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 65536,
+   "binary_sha256": "2997b6158892fdb479ee615b11012435476a9a85807bc99a0dac8759e3655bc7"
+  },
+  {
+   "id": "v4dev:route-b-domain-size-sweep-20261118T231807570490Z:fmt_n16",
+   "minimum": 0,
+   "maximum": 15,
+   "capacity": 65536,
+   "binary_sha256": "1e3120de72d4af9101ce147a2576cd90d7af2422ef0b7b2f51bf004c58799c95"
+  },
+  {
+   "id": "v4dev:route-b-domain-size-sweep-20261118T231807570490Z:fmt_n64",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 65536,
+   "binary_sha256": "1e3120de72d4af9101ce147a2576cd90d7af2422ef0b7b2f51bf004c58799c95"
+  },
+  {
+   "id": "v4dev:route-b-domain-size-sweep-20261118T231807570490Z:fmt_n512",
+   "minimum": 0,
+   "maximum": 511,
+   "capacity": 65536,
+   "binary_sha256": "1e3120de72d4af9101ce147a2576cd90d7af2422ef0b7b2f51bf004c58799c95"
+  },
+  {
+   "id": "v4dev:route-b-domain-size-sweep-20261118T231807570490Z:zlib_n16",
+   "minimum": 1,
+   "maximum": 16,
+   "capacity": 4096,
+   "binary_sha256": "45c588a542b58394585de241dcce41c26adcbed1a14316bd21f4628cb0ec6c19"
+  },
+  {
+   "id": "v4dev:route-b-domain-size-sweep-20261118T231807570490Z:zlib_n64",
+   "minimum": 1,
+   "maximum": 64,
+   "capacity": 4096,
+   "binary_sha256": "45c588a542b58394585de241dcce41c26adcbed1a14316bd21f4628cb0ec6c19"
+  },
+  {
+   "id": "v4dev:route-b-domain-size-sweep-20261118T231807570490Z:zlib_n512",
+   "minimum": 1,
+   "maximum": 512,
+   "capacity": 4096,
+   "binary_sha256": "45c588a542b58394585de241dcce41c26adcbed1a14316bd21f4628cb0ec6c19"
+  },
+  {
+   "id": "v4dev:route-b-external-kernels-20261118T170504629Z:linux",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 64,
+   "binary_sha256": "b9ff6a00efe281ff9e29e09a452878045831f4fa9571de26f83ca96b74c30668"
+  },
+  {
+   "id": "v4dev:route-b-external-kernels-20261118T170504629Z:llvm",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 64,
+   "binary_sha256": "e9c51153f50db91f1debb7cb082f284108191fdcd4d6f314d4a1547b7268f9d3"
+  },
+  {
+   "id": "v4dev:route-b-external-kernels-20261118T170504629Z:musl",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 64,
+   "binary_sha256": "67b1b1d43deca1d1e4d4e6e63754949e6fb93d47f865dd7c5811e29a23fc301b"
+  },
+  {
+   "id": "v4dev:route-b-external-kernels-20261118T170504629Z:gcc",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 64,
+   "binary_sha256": "519cdb99b2bb2422e5b1abaf696666716f3e3588ebe91fe5aef2910499a0b48f"
+  },
+  {
+   "id": "v4dev:route-b-frozen-certificate-panel-20261118T215333450381Z:freetype_div64by32",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 65536,
+   "binary_sha256": "3f04469ff3b5521a1db2b85525995da478de3d79d41d0241228cbdb8d8de45a6"
+  },
+  {
+   "id": "v4dev:route-b-frozen-certificate-panel-20261118T215333450381Z:freetype_sqrtfixed",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 65536,
+   "binary_sha256": "956eeb86d819761f6d7c59964ee56a335e2ac43853b8b3a0143462d5d0a73489"
+  },
+  {
+   "id": "v4dev:route-b-frozen-certificate-panel-20261118T215333450381Z:opus_isqrt32",
+   "minimum": 1,
+   "maximum": 64,
+   "capacity": 65536,
+   "binary_sha256": "cb20dd69febd57cdb2ba42cdaeb6dc23df4fa408ae72d34ea8208e8ebdffe79f"
+  },
+  {
+   "id": "v4dev:route-b-frozen-certificate-panel-20261118T215333450381Z:openjpeg_uint_floorlog2",
+   "minimum": 1,
+   "maximum": 64,
+   "capacity": 65536,
+   "binary_sha256": "ed3b09be58da5ae02560d48da3dfb97bf0cef6f6d2f808ada45af77d4a6c7a2c"
+  },
+  {
+   "id": "v4dev:route-b-frozen-certificate-panel-20261118T215333450381Z:compiler_rt_udiv",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 65536,
+   "binary_sha256": "76af10e4a8d4274e84c5521b5263e2748ad2f0e13db242be2fb44ae8f14f36c2"
+  },
+  {
+   "id": "v4dev:route-b-frozen-certificate-panel-20261118T215333450381Z:sdl_crc16_byte",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 65536,
+   "binary_sha256": "82963c1f3c84c174e18bbef99458333c4dd1100e14ecfcdefbf0e96dced7a05f"
+  },
+  {
+   "id": "v4dev:route-b-independent-bsr-panel-20261118T222118158809Z:fmt_decimal_digits",
+   "minimum": 9952,
+   "maximum": 10015,
+   "capacity": 65536,
+   "binary_sha256": "057eca5bd6743aba85d6d13e675afa0e7498691bd062d143248977f584f54c4d"
+  },
+  {
+   "id": "v4dev:route-b-independent-bsr-panel-20261118T222118158809Z:tommath_count_bits",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 65536,
+   "binary_sha256": "1f31c3b52b114a5891082d4b9c068cec99bd5e732dd16764e895df43bf1cc7b8"
+  },
+  {
+   "id": "v4dev:route-b-independent-domain-sweep-20261119T070742864Z:xxhash_avalanche_n128",
+   "minimum": 0,
+   "maximum": 127,
+   "capacity": 65536,
+   "binary_sha256": "1a86908a075be9716c3de77203a8213fa13e30cdd2be2482411072be8e4c415a"
+  },
+  {
+   "id": "v4dev:route-b-independent-domain-sweep-20261119T070742864Z:stb_bit_reverse_n128",
+   "minimum": 0,
+   "maximum": 127,
+   "capacity": 65536,
+   "binary_sha256": "70a3b51e645c6e753b4dba867fa84b2a2da7e2ce7cf14a77bcc9b00e2104a652"
+  },
+  {
+   "id": "v4dev:route-b-independent-domain-sweep-20261119T070742864Z:stb_ilog_threshold_n128",
+   "minimum": 480,
+   "maximum": 607,
+   "capacity": 65536,
+   "binary_sha256": "d98efad62069bef0d2cc39ee03a7e770808a0a3f87e7ce093a3631a72580906f"
+  },
+  {
+   "id": "v4dev:route-b-independent-domain-sweep-20261119T070742864Z:miniz_two_byte_adler_n128",
+   "minimum": 0,
+   "maximum": 127,
+   "capacity": 65536,
+   "binary_sha256": "0ec96003d841ed8cb9336c45cde99480be1220bcd6d6031c1db238da8f5e147f"
+  },
+  {
+   "id": "v4dev:route-b-independent-domain-sweep-20261119T070742864Z:utf8proc_byte_class_n128",
+   "minimum": 128,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "8bda592ef664238a05b9d75fe6b00cea9e503533cb25e20238993d8529b01aa8"
+  },
+  {
+   "id": "v4dev:route-b-independent-domain-sweep-20261119T070742864Z:libpng_be32_n128",
+   "minimum": 0,
+   "maximum": 127,
+   "capacity": 65536,
+   "binary_sha256": "d9030f5deadb254524d838766a16202fd39844c229d5d5e828e5559114518325"
+  },
+  {
+   "id": "v4dev:route-b-independent-gate-20261118T172437849Z:lfs_aligndown",
+   "minimum": 0,
+   "maximum": 1023,
+   "capacity": 4096,
+   "binary_sha256": "54dbdaff31151eaca0c6a55ae7dddcc16900ce31a338ff554353426b47d2a72b"
+  },
+  {
+   "id": "v4dev:route-b-independent-gate-20261118T172437849Z:lfs_npw2",
+   "minimum": 2,
+   "maximum": 1023,
+   "capacity": 4096,
+   "binary_sha256": "0020ba75bd174b2aa3471ab567dd997caa7b0b043015c1fb3bec05cfb0b5965a"
+  },
+  {
+   "id": "v4dev:route-b-independent-gate-20261118T172437849Z:lfs_popc",
+   "minimum": 0,
+   "maximum": 1023,
+   "capacity": 4096,
+   "binary_sha256": "748e978c09f39e719f8368d9bfd178fd0cb3b131fb1f585699552ab29fe53ae6"
+  },
+  {
+   "id": "v4dev:route-b-independent-gate-20261118T172437849Z:lfs_scmp",
+   "minimum": 0,
+   "maximum": 1023,
+   "capacity": 4096,
+   "binary_sha256": "d29b07fd2d7782597a8d8b3056b51b881b69d1781f4162832690cba2c07ea0bc"
+  },
+  {
+   "id": "v4dev:route-b-independent-gate-20261118T172437849Z:lua_int2fb",
+   "minimum": 0,
+   "maximum": 1023,
+   "capacity": 4096,
+   "binary_sha256": "f313c7ebf33c3b89ed997596d8d744484e84ab2c8ca1d8f71fab31d9554f8b9e"
+  },
+  {
+   "id": "v4dev:route-b-independent-gate-20261118T172437849Z:lua_fb2int",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 4096,
+   "binary_sha256": "7f5850290860a61d6bd7a5788b201d75266148e2d3a778cd598fa41a3c9ee95d"
+  },
+  {
+   "id": "v4dev:route-b-independent-gate-20261118T172437849Z:lua_ceillog2",
+   "minimum": 1,
+   "maximum": 1024,
+   "capacity": 4096,
+   "binary_sha256": "62ae0d11aff54b4a661b09dea6281a6074c9c3fe65e88103441db84a42beac7d"
+  },
+  {
+   "id": "v4dev:route-b-independent-gate-20261118T172437849Z:sqlite_logestadd",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 4096,
+   "binary_sha256": "94079076fb6b9cfcd4b257d81876efa0625819651230ac0c350ca1307ac45491"
+  },
+  {
+   "id": "v4dev:route-b-independent-gate-20261118T172437849Z:sqlite_logest",
+   "minimum": 1,
+   "maximum": 1024,
+   "capacity": 4096,
+   "binary_sha256": "3b4206cc2c2329b6f0324fb28098381d1479ca0a4a8889728b7b608f8bf087ae"
+  },
+  {
+   "id": "v4dev:route-b-independent-gate-20261118T172437849Z:sqlite_logesttoint",
+   "minimum": 0,
+   "maximum": 109,
+   "capacity": 4096,
+   "binary_sha256": "06890dfa9caea46a15c8ea6fa25d32bde9dde1babc64f93e8b30dca6f89f6d58"
+  },
+  {
+   "id": "v4dev:route-b-independent-gate-20261118T172437849Z:redis_digits10",
+   "minimum": 0,
+   "maximum": 100000,
+   "capacity": 4096,
+   "binary_sha256": "221497a84ae964a23f4a04dcbe1e282820f6556dc80c6b10d79b01047c664c5f"
+  },
+  {
+   "id": "v4dev:route-b-independent-gate-20261118T172437849Z:redis_intset_encoding",
+   "minimum": 0,
+   "maximum": 65535,
+   "capacity": 4096,
+   "binary_sha256": "be85be3d08944d625bbd568e8f79ce6d43d85c33c84a4a07080c8ac10c17be53"
+  },
+  {
+   "id": "v4dev:route-b-independent-gate-20261118T172437849Z:softfloat_shiftjam32",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 4096,
+   "binary_sha256": "72fad083fedf855861b42108be1c143d15c6c8bbe359037084fd446ea4cef375"
+  },
+  {
+   "id": "v4dev:route-b-live-phase-rule-20261119T150054Z:jansson_utf8_first",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "28f2c648903e8186792408dbb331db5c3be1c60ddeb78cd84a0e107e8f451c8a"
+  },
+  {
+   "id": "v4dev:route-b-live-phase-rule-20261119T150054Z:cjson_hex4",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "126a2931d4647ab15f98106fa0d01d0872fdf1c2741d3c7627aa47c58d15d451"
+  },
+  {
+   "id": "v4dev:route-b-live-phase-rule-20261119T150054Z:lz4_common_bytes",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "fe39cd6b8c342783df65970ce029f7f95f085328f70b25b99834f7af8138ea22"
+  },
+  {
+   "id": "v4dev:route-b-live-phase-rule-20261119T150054Z:bzip2_index",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "d147f36a3294476e9640d4b51cf983b812ea1a8e59a7731b1fbc9e3e526e3196"
+  },
+  {
+   "id": "v4dev:route-b-live-phase-rule-20261119T150054Z:xz_bsr32",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "8d9f59395ebc3acdea00abf15277738be1c41497942cfe6a1ce674ff1eb2a9b4"
+  },
+  {
+   "id": "v4dev:route-b-live-phase-rule-20261119T150054Z:brotli_reverse8",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "bc5c930a0cfcaac356f96ab304db65d5dfe5abe60983471c187b058a3e94e73f"
+  },
+  {
+   "id": "v4dev:route-b-native-backend-controls-20261119T173133799788Z:xxhash_avalanche_n256",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "902cc9a773adca8fba63f29fd8d65130f37e9c747f0c9b53c3562b2df662c019"
+  },
+  {
+   "id": "v4dev:route-b-native-backend-controls-20261119T173133799788Z:stb_bit_reverse_n256",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "5c16544acf127dea09595229b05b1cc555fdbc852922f877629e77e69a309ea6"
+  },
+  {
+   "id": "v4dev:route-b-native-backend-controls-20261119T173133799788Z:stb_ilog_threshold_n256",
+   "minimum": 480,
+   "maximum": 735,
+   "capacity": 65536,
+   "binary_sha256": "b16cee103200cbc6f898bce9a41c7e2af2cc34b765c12a691a8188baacca9645"
+  },
+  {
+   "id": "v4dev:route-b-native-backend-controls-20261119T173133799788Z:miniz_two_byte_adler_n256",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "7b8bb79f7e86ac49715c7cead1b9e58cc4f32cc3cfded5170e87fa50e16b8d3e"
+  },
+  {
+   "id": "v4dev:route-b-native-backend-controls-20261119T173133799788Z:utf8proc_byte_class_n256",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "3234603faef2c9dcb8c470bdf8d37f0c76e369256d9eaad0acf74c7c4b297218"
+  },
+  {
+   "id": "v4dev:route-b-native-backend-controls-20261119T173133799788Z:libpng_be32_n256",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "5c7894087634ab4a1fc52ad6e3f0b609310e6851562087df430586e9e5a1bcd0"
+  },
+  {
+   "id": "v4dev:route-b-native-backend-controls-20261119T173133799788Z:jansson_utf8_first",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "7ea6fbd1b844e6b649ed0c24c4fd17503594080b34a2d3658f5d866cae3e1d90"
+  },
+  {
+   "id": "v4dev:route-b-native-backend-controls-20261119T173133799788Z:cjson_hex4",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "f56d8ca242ddaad8c77bf592bee3c1eac650dd603922889c745d2cf2d99cab50"
+  },
+  {
+   "id": "v4dev:route-b-native-backend-controls-20261119T173133799788Z:lz4_common_bytes",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "876b95b4b7909efbbd5fbf0e3e98186d6d718dc769bcb79bfeeeb925eaa57b62"
+  },
+  {
+   "id": "v4dev:route-b-native-backend-controls-20261119T173133799788Z:bzip2_index",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "9322e224039073cbebdaedd61f7c4f2c83e858d662aa6087c0697788b36cc7cc"
+  },
+  {
+   "id": "v4dev:route-b-native-backend-controls-20261119T173133799788Z:xz_bsr32",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "c441d646fae00aa0b781a90438a0426906a48c77a14bde126328b309eb0e0992"
+  },
+  {
+   "id": "v4dev:route-b-native-backend-controls-20261119T173133799788Z:brotli_reverse8",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "5fcea5a4a4fad991bbba29c6c91c0d0f341d0b3cf5402de93680ac6aa28f2da6"
+  },
+  {
+   "id": "v4dev:route-b-prefix-independent-20261119T063805697Z:xxhash_avalanche",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 65536,
+   "binary_sha256": "1a86908a075be9716c3de77203a8213fa13e30cdd2be2482411072be8e4c415a"
+  },
+  {
+   "id": "v4dev:route-b-prefix-independent-20261119T063805697Z:stb_bit_reverse",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 65536,
+   "binary_sha256": "70a3b51e645c6e753b4dba867fa84b2a2da7e2ce7cf14a77bcc9b00e2104a652"
+  },
+  {
+   "id": "v4dev:route-b-prefix-independent-20261119T063805697Z:stb_ilog_threshold",
+   "minimum": 480,
+   "maximum": 543,
+   "capacity": 65536,
+   "binary_sha256": "d98efad62069bef0d2cc39ee03a7e770808a0a3f87e7ce093a3631a72580906f"
+  },
+  {
+   "id": "v4dev:route-b-prefix-independent-20261119T063805697Z:miniz_two_byte_adler",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 65536,
+   "binary_sha256": "0ec96003d841ed8cb9336c45cde99480be1220bcd6d6031c1db238da8f5e147f"
+  },
+  {
+   "id": "v4dev:route-b-prefix-independent-20261119T063805697Z:utf8proc_byte_class",
+   "minimum": 192,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "8bda592ef664238a05b9d75fe6b00cea9e503533cb25e20238993d8529b01aa8"
+  },
+  {
+   "id": "v4dev:route-b-prefix-independent-20261119T063805697Z:libpng_be32",
+   "minimum": 0,
+   "maximum": 63,
+   "capacity": 65536,
+   "binary_sha256": "d9030f5deadb254524d838766a16202fd39844c229d5d5e828e5559114518325"
+  },
+  {
+   "id": "v4panel:CWE121_Stack_Based_Buffer_Overflow__CWE129_fgets_01-bad",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "f528ae735b465f61e9b692b11c35290df6650948780322ac90c08b9b4e98f52f"
+  },
+  {
+   "id": "v4panel:CWE121_Stack_Based_Buffer_Overflow__CWE129_fgets_01-goodG2B",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "86864149ebd9b901156f4202cc4b721c9a26be3d84f72b9ebeaf9e602215994b"
+  },
+  {
+   "id": "v4panel:CWE121_Stack_Based_Buffer_Overflow__CWE129_fgets_01-goodB2G",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "131636982f9732c003fc0cb7590fdaed7e2f8d8dbb3fc4b75748f45d0591e1a3"
+  },
+  {
+   "id": "v4panel:CWE121_Stack_Based_Buffer_Overflow__CWE129_large_01-bad",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "881c30bb24da748f9de1f0ea3c2581b4dce5da1fa26aa058c83a9c1733b12523"
+  },
+  {
+   "id": "v4panel:CWE121_Stack_Based_Buffer_Overflow__CWE129_large_01-goodG2B",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "86864149ebd9b901156f4202cc4b721c9a26be3d84f72b9ebeaf9e602215994b"
+  },
+  {
+   "id": "v4panel:CWE121_Stack_Based_Buffer_Overflow__CWE129_large_01-goodB2G",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "472a182f16b1d902e57a5e50b8253f1f6a67219dde87847349ea2dbf748ea319"
+  },
+  {
+   "id": "v4panel:CWE121_Stack_Based_Buffer_Overflow__CWE129_rand_01-bad",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "f528ae735b465f61e9b692b11c35290df6650948780322ac90c08b9b4e98f52f"
+  },
+  {
+   "id": "v4panel:CWE121_Stack_Based_Buffer_Overflow__CWE129_rand_01-goodG2B",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "86864149ebd9b901156f4202cc4b721c9a26be3d84f72b9ebeaf9e602215994b"
+  },
+  {
+   "id": "v4panel:CWE121_Stack_Based_Buffer_Overflow__CWE129_rand_01-goodB2G",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "131636982f9732c003fc0cb7590fdaed7e2f8d8dbb3fc4b75748f45d0591e1a3"
+  },
+  {
+   "id": "v4panel:CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_01-bad",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "f528ae735b465f61e9b692b11c35290df6650948780322ac90c08b9b4e98f52f"
+  },
+  {
+   "id": "v4panel:CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_01-goodG2B",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "86864149ebd9b901156f4202cc4b721c9a26be3d84f72b9ebeaf9e602215994b"
+  },
+  {
+   "id": "v4panel:CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_01-goodB2G",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "131636982f9732c003fc0cb7590fdaed7e2f8d8dbb3fc4b75748f45d0591e1a3"
+  },
+  {
+   "id": "v4panel:CWE122_Heap_Based_Buffer_Overflow__c_CWE129_large_01-bad",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "881c30bb24da748f9de1f0ea3c2581b4dce5da1fa26aa058c83a9c1733b12523"
+  },
+  {
+   "id": "v4panel:CWE122_Heap_Based_Buffer_Overflow__c_CWE129_large_01-goodG2B",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "86864149ebd9b901156f4202cc4b721c9a26be3d84f72b9ebeaf9e602215994b"
+  },
+  {
+   "id": "v4panel:CWE122_Heap_Based_Buffer_Overflow__c_CWE129_large_01-goodB2G",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "472a182f16b1d902e57a5e50b8253f1f6a67219dde87847349ea2dbf748ea319"
+  },
+  {
+   "id": "v4panel:CWE122_Heap_Based_Buffer_Overflow__c_CWE129_rand_01-bad",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "f528ae735b465f61e9b692b11c35290df6650948780322ac90c08b9b4e98f52f"
+  },
+  {
+   "id": "v4panel:CWE122_Heap_Based_Buffer_Overflow__c_CWE129_rand_01-goodG2B",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "86864149ebd9b901156f4202cc4b721c9a26be3d84f72b9ebeaf9e602215994b"
+  },
+  {
+   "id": "v4panel:CWE122_Heap_Based_Buffer_Overflow__c_CWE129_rand_01-goodB2G",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 10,
+   "binary_sha256": "131636982f9732c003fc0cb7590fdaed7e2f8d8dbb3fc4b75748f45d0591e1a3"
+  },
+  {
+   "id": "v4panel:btree-btree_align_size-L33-cap257",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 257,
+   "binary_sha256": "f7e8d57985c922de2569d3d05df134269dbb6c4fd8e6c1fe001b49043348bfdc"
+  },
+  {
+   "id": "v4panel:btree-btree_align_size-L33-cap256",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 256,
+   "binary_sha256": "d4fa543a059e9b6a0dc01247378981d87239ae8e81d2630837da1c2ab289a928"
+  },
+  {
+   "id": "v4panel:hashmap-clip_hash-L93-cap256",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 256,
+   "binary_sha256": "f977cb139ad5bdb32807f5db339324c224fa5d9ef24b2f504360d59f9d93ff57"
+  },
+  {
+   "id": "v4panel:hashmap-clip_hash-L93-cap255",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 255,
+   "binary_sha256": "0b0b7e5c60d172c55f25ba5bd69819596629c6727e910efb6d003034710be8b4"
+  },
+  {
+   "id": "v4panel:linenoise-utf8ByteLen-L156-cap5",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 5,
+   "binary_sha256": "28dce5e33e057794d197307b3362001bf588a5c229b50f9d638a5f9b8ba1d851"
+  },
+  {
+   "id": "v4panel:linenoise-utf8ByteLen-L156-cap4",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 4,
+   "binary_sha256": "1e6f33bbe3d516c09e00e62b8158f385b413c4c40166b7c41afcdbc9c24f23cd"
+  },
+  {
+   "id": "v4panel:linenoise-isVariationSelector-L198-cap1",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 1,
+   "binary_sha256": "85d5bed28d35c74f84091f6afba438d81641743bc8dd484a41ba073d37c2a06a"
+  },
+  {
+   "id": "v4panel:linenoise-isSkinToneModifier-L203-cap1",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 1,
+   "binary_sha256": "e59b26be9d805c82701e8d66418bf8534c02bf508c34081ba1c03fb16bf35660"
+  },
+  {
+   "id": "v4panel:linenoise-isZWJ-L208-cap1",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 1,
+   "binary_sha256": "dae8a41b2b0348ee7221bf94abc2ccabab877863609c08bd6f07bb8046b217d8"
+  },
+  {
+   "id": "v4panel:linenoise-isRegionalIndicator-L213-cap1",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 1,
+   "binary_sha256": "b0d21a0ae98224973542ec1608fec0797422677a27dfebc5ee96e8bdd31174d4"
+  },
+  {
+   "id": "v4panel:linenoise-isCombiningMark-L218-cap1",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 1,
+   "binary_sha256": "40f642ba07d78aab2ca12c154c4e8e5a3d5a2918ac4da01d2cb3329fe0e1c65b"
+  },
+  {
+   "id": "v4panel:linenoise-isGraphemeExtend-L227-cap1",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 1,
+   "binary_sha256": "f308ebe9b8af2f0ae3e1b545e7dd1918ab3c222d4f7b15a8d08729a645d9b031"
+  },
+  {
+   "id": "v4panel:linenoise-utf8CharWidth-L368-cap2",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 2,
+   "binary_sha256": "68dad81d4a9ecf9d945d1bc4017125d6696b0d2e1ada2f7deacaa6d3aa3fd6a0"
+  },
+  {
+   "id": "v4panel:linenoise-utf8CharWidth-L368-cap1",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 1,
+   "binary_sha256": "5ebdd9be30f52f7852783ab2386ffebc53ac1e8f7606325c9bc6704b9eed0e28"
+  },
+  {
+   "id": "v4panel:md4c-md_is_unicode_whitespace__-L610-cap2",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 2,
+   "binary_sha256": "cfa0657f03eb446c5599f6613ebd26c3feeee45fff99b881d87e09ed763ebef5"
+  },
+  {
+   "id": "v4panel:md4c-md_is_unicode_whitespace__-L610-cap1",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 1,
+   "binary_sha256": "5759b5fe05fd4b1bde6a9e760f00f76dad54b4b6104ca20652f0e2b7d234381b"
+  },
+  {
+   "id": "v4panel:md4c-md_is_unicode_punct__-L631-cap2",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 2,
+   "binary_sha256": "82726aa0fb1172a22bce6c2e101b230eba54b443ed07de33e391058dd3adc228"
+  },
+  {
+   "id": "v4panel:md4c-md_is_unicode_punct__-L631-cap1",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 1,
+   "binary_sha256": "effcfed18f17dab93e7a19a8e4a65ca43a5e3497537091af5e7eed2738f021e8"
+  },
+  {
+   "id": "v4panel:parson-hex_char_to_int-L308-cap65536",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "d7243f1c59fb99f852165a8de85cd0f4ce2e54726b82efa4a15b65edf16c7465"
+  },
+  {
+   "id": "v4panel:parson-num_bytes_in_utf8_sequence-L335-cap5",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 5,
+   "binary_sha256": "4db03c4d11e348d73878f4bcceb0f1bd30fe19e28cf3acc7d83b07e21b661910"
+  },
+  {
+   "id": "v4panel:parson-num_bytes_in_utf8_sequence-L335-cap4",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 4,
+   "binary_sha256": "e2c9185a40cfd1dd368e70de5d7afd13f902ff67b53d2587f6d09e3108e627fa"
+  },
+  {
+   "id": "v4panel:rxi_map-map_hash-L21-cap65536",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 65536,
+   "binary_sha256": "ea07401fdf82b3864677ba900d158362cc6402451f493c0f72477b6baaa7f68d"
+  },
+  {
+   "id": "v4panel:sds-sdsHdrSize-L44-cap18",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 18,
+   "binary_sha256": "991abb3b07bff8c8a21b807e7c66ee9609da0849680e79eb279461c084e71d3b"
+  },
+  {
+   "id": "v4panel:sds-sdsHdrSize-L44-cap17",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 17,
+   "binary_sha256": "46fa2fb179457465ecebde6d43eefd60935c5757fd1d925287f2303c607608cb"
+  },
+  {
+   "id": "v4panel:sds-sdsReqType-L60-cap2",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 2,
+   "binary_sha256": "014af89e38bac5453418cca1defb879cb52015224a03658d8a7775cb6d6a05a5"
+  },
+  {
+   "id": "v4panel:sds-sdsReqType-L60-cap1",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 1,
+   "binary_sha256": "4ef26a21a36079d75d48544a3d4d80d99334d8a41dbdf446590226cba518908c"
+  },
+  {
+   "id": "v4panel:sds-sdsAllocSize-L300-cap3",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 3,
+   "binary_sha256": "ad8ab2f5ac2bb1c4fa4d0f03c1297494768d82a4b4827df1a99fe1527ac02f30"
+  },
+  {
+   "id": "v4panel:sds-sdsAllocSize-L300-cap2",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 2,
+   "binary_sha256": "e15cc97a6a95f9c158eb7db429ffbae92736bae51cb190e9063e881e038fe981"
+  },
+  {
+   "id": "v4panel:sds-is_hex_digit-L925-cap2",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 2,
+   "binary_sha256": "314887f36effa693770c02d624b259cc52763a65840f6fe82d54047f9ffea16f"
+  },
+  {
+   "id": "v4panel:sds-is_hex_digit-L925-cap1",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 1,
+   "binary_sha256": "410d5fad05649b54cbffc016c5d7499f609ba24f9cfb40f4aaaa4275b28fe728"
+  },
+  {
+   "id": "v4panel:sds-hex_digit_to_int-L932-cap16",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 16,
+   "binary_sha256": "17a73262cf50ab1e65ab6d8b87c63f09f56fcf7eedff941ca1f449c7319cc1dd"
+  },
+  {
+   "id": "v4panel:sds-hex_digit_to_int-L932-cap15",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 15,
+   "binary_sha256": "12d6c016095fa7425de65193ac2e48607e5105ee6660936b34a17e9428bc8350"
+  },
+  {
+   "id": "v4panel:slre-op_len-L81-cap3",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 3,
+   "binary_sha256": "a54e454fca8f8c0e9ec7483f41481f6bef473240453374558c1e2d7308c91c0e"
+  },
+  {
+   "id": "v4panel:slre-op_len-L81-cap2",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 2,
+   "binary_sha256": "85a092fb92185b3586a74d192bc36d8303e9e521eee12a4b16f54d2ae84dd623"
+  },
+  {
+   "id": "v4panel:slre-is_quantifier-L99-cap2",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 2,
+   "binary_sha256": "6977f0bff8d94dbb3000f28cdbb4eb666a9b9768397ae8a5861811e774784c3b"
+  },
+  {
+   "id": "v4panel:slre-is_quantifier-L99-cap1",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 1,
+   "binary_sha256": "d1c700fd9fc739287c866028113e9d9910fc991eb59ab8694b6e4423439eb58f"
+  },
+  {
+   "id": "v4panel:tiny_aes-xtime-L294-cap256",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 256,
+   "binary_sha256": "c8434a7be5de08e1a7135a2b381c087426ea54df2d5981e7fb2bc3b1453adc9d"
+  },
+  {
+   "id": "v4panel:tiny_aes-xtime-L294-cap255",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 255,
+   "binary_sha256": "bcf39c37cf11e4a583e4689745ba42e476f70a02511e6f44c8aec7ddc21d72cf"
+  },
+  {
+   "id": "v4panel:tiny_regex_c-matchdot-L317-cap2",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 2,
+   "binary_sha256": "707961f4b56985f0ee6efffcf257bf959be677419f587be6c6472120ef282fde"
+  },
+  {
+   "id": "v4panel:tiny_regex_c-matchdot-L317-cap1",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 1,
+   "binary_sha256": "38c490eaca5fb31c10a75215b687ce95068603644fc39a82a3f5a303b5f588dc"
+  },
+  {
+   "id": "v4panel:tiny_regex_c-ismetachar-L326-cap2",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 2,
+   "binary_sha256": "bd20dc3d6183fd9c25c7c29e33c2091341849d5f69016b79b9730633cd5d6c4a"
+  },
+  {
+   "id": "v4panel:tiny_regex_c-ismetachar-L326-cap1",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 1,
+   "binary_sha256": "046334401bf632de64aab5505ff7d0c81018339d399bb02562a471cc0a1ae9a6"
+  },
+  {
+   "id": "v4panel:tpl-tpl_size_for-L1281-cap9",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 9,
+   "binary_sha256": "179fd75f5cfeaacbb30aa8bf03b95109dc6c3a239bb5af0c66bc7d1b745794a5"
+  },
+  {
+   "id": "v4panel:tpl-tpl_size_for-L1281-cap8",
+   "minimum": 0,
+   "maximum": 255,
+   "capacity": 8,
+   "binary_sha256": "ed60bb61c2f6029432c3e4f77981c282cad787d5fd959b64ade676e55e373431"
+  }
+ ]
+}

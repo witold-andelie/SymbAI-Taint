@@ -1,0 +1,26 @@
+{
+  "schema": "symbai.emulation_check.v1",
+  "development_queries": 141,
+  "runs": 846,
+  "compared": 3938,
+  "disagreements": [],
+  "totals": {
+    "concrete": {
+      "decided": 250,
+      "charged_seconds": 105.63913017400012
+    },
+    "FU": {
+      "decided": 251,
+      "charged_seconds": 172.77668162200013
+    },
+    "CU": {
+      "decided": 266,
+      "charged_seconds": 62.22684013700001
+    }
+  },
+  "reference_order": "CU",
+  "decided_by_the_angr_version_only": [],
+  "module_sha256": "c1a424cec0cd0eeb4876f2ae6bde462d925e03211e609c5221922ea0a57705a3",
+  "emulator": "2.1.4",
+  "held_out_read": false
+}

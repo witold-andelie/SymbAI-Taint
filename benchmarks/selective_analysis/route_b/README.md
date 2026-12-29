@@ -3220,6 +3220,11 @@ byte-identical to the v4 freeze, and the re-run v4 regression gate passed
 F leaves 6 S2 trials unverified (three queries: two `kissfft` capacities and one `lzfse`); no arm
 verifies them.
 
+A later run of the symbolic checker without a tight budget showed why these queries stay open. On the safe
+queries of the five headroom kernels (4 instructions) and on the `lzfse` query (39) it stops on a single
+path, because angr has to resolve an address that depends on the input. On `kissfft` it exceeds the limit of
+64 states after about 10 s.
+
 Report-only blocks (`route-b-v5-report-20261122T211650Z`):
 - v4 and v5 pooled: D_t(F,O) = 0.014 s [-0.013, 0.045] and D_t(F,L) = -0.092 s [-0.175, -0.027].
 - v4 re-scored without the screen-excluded kernel: F 118, C 100, L 108 verified of 120, with no
@@ -3446,6 +3451,8 @@ was committed and pushed on its own (commit `7918741`) before the freeze
 (`emulation-freeze-20261228T234530Z`) and the run (`emulation-run-20261228T234547Z`). It states the
 expectation that concrete-first becomes the better order. In the check on the 141 development queries
 (`emulation-check-20261228T230909Z`) there was no disagreement in 3,938 comparisons with earlier answers.
+The "outside reviewer" in the protocol is Claude Opus 5.6, which raised the question in a review of a draft; a human
+reader raised it as well. See the [note on the source](emulation_protocol_note.md).
 
 FR is the cascade with exact table reads from the study above, run again in the same session. FU is the same
 order with the emulated checker as the second one, CU starts with the emulated checker, and OU is the better
@@ -3481,6 +3488,12 @@ of FU and CU in hindsight. CU is the reference order; it was chosen on the devel
 - **256 inputs favor enumeration.** The emulated checker alone decides 324 of the 338 v5 trials, each in at most
   0.07 s. In the median it needs 1/43 of the time of the angr version, across two sessions. On so few inputs,
   trying all of them is a strong baseline. The study says nothing about wider inputs and does not rank methods.
+- **The development queries point the other way on wide inputs** (`scripts/report_development_headroom.py`, records in
+  [study10-development](records/study10-development)). On all 141 of them CU decides 266 of 282 trials in 62.2 s and FU
+  251 in 172.8 s, and the best order in hindsight decides 270 and saves 0.038 s per trial over CU. Two queries on Redis
+  functions with 65,536 and 100,001 inputs carry 95% of this: CU decides neither within 3 s, FU both in 0.2 and 1.0 s.
+  Without them the saving is 0.0019 s. 92 of the 141 queries have 256 inputs and 47 have between 11 and 1,024. These
+  queries fixed the reference order before the run, so they are no evidence for it.
 - **Subsets, report-only** (`scripts/report_level_subsets.py`, `scripts/report_query_composition.py`). On the
   project queries alone and on the 133 queries usable at all three levels, D_t(CU,OU) is 0. Without the
   functions that give only one query it is 0.0006 s [0.0001, 0.0013].
