@@ -1,0 +1,1012 @@
+{
+ "8": {
+  "build": "s11-dev-build-w8-20261229",
+  "functions": 88,
+  "functions_by_queries": {
+   "both": 55,
+   "safe only": 13,
+   "violation only": 20
+  },
+  "groups": 37,
+  "kept": [
+   "argon2-b64_byte_to_char-L83",
+   "argon2-b64_char_to_byte-L94",
+   "argon2-b64len-L440",
+   "argon2-numlen-L455",
+   "berry-be_nextsize-L151",
+   "berry-nextpow-L141",
+   "bstrlib-snapUpSize-L79",
+   "btree-btree_align_size-L33",
+   "cifra-gf_poly_mul2-L220",
+   "cifra-inv_mix_column-L342",
+   "cifra-shuffle_in-L71",
+   "cifra-shuffle_out-L60",
+   "clox-isFalsey-L365",
+   "cmp-be16-L134",
+   "cmp-be64-L158",
+   "cmp-sbe32-L154",
+   "cmp-sbe64-L166",
+   "collections_c-round_pow_two-L445",
+   "collections_c-upper_pow_two-L977",
+   "croaring-array_container_serialized_size_in_bytes-L173",
+   "crypto_algorithms-SubWord-L541",
+   "curve25519_donna-div_by_2_25-L264",
+   "curve25519_donna-div_by_2_26-L248",
+   "fastlz-flz_hash-L142",
+   "hashmap-clip_hash-L93",
+   "hdrhistogram_c-hdr_base64_decoded_len-L216",
+   "hoedown-_isspace-L327",
+   "jsonsl-get_escape_equiv-L1627",
+   "jsonsl-is_allowed_escape-L1639",
+   "jsonsl-is_special_end-L1633",
+   "kissfft-kiss_fft_next_fast_size-L412",
+   "libfixmath-fract32_invert-L27",
+   "libfixmath-int64_hi-L18",
+   "libfixmath-rbit_32-L89",
+   "libfixmath-uint32_log2-L5",
+   "libsais-libsais64_unbwt_chain_marks-L10743",
+   "libsais-libsais_per_thread_cache_size-L321",
+   "libsais-libsais_unbwt_chain_marks-L10699",
+   "libsais-libsais_unbwt_chunk_size-L10689",
+   "linenoise-isCombiningMark-L218",
+   "linenoise-isGraphemeExtend-L227",
+   "linenoise-isRegionalIndicator-L213",
+   "linenoise-isSkinToneModifier-L203",
+   "linenoise-isVariationSelector-L198",
+   "linenoise-isZWJ-L208",
+   "linenoise-utf8CharWidth-L368",
+   "lzfse-d_base_from_value-L188",
+   "lzfse-hash3i-L195",
+   "lzfse-offset_from_s32-L189",
+   "lzfse-trailing_zero_bytes-L203",
+   "md4c-md_is_unicode_punct__-L631",
+   "md4c-md_is_unicode_whitespace__-L610",
+   "mpack-mpack_builder_align_build-L1463",
+   "pdfgen-bswap32-L156",
+   "picohttpparser-decode_hex-L540",
+   "protobuf_c-get_tag_size-L240",
+   "protobuf_c-uint32_size-L265",
+   "protobuf_c-unzigzag32-L2424",
+   "protobuf_c-unzigzag64-L2466",
+   "ryu-div10-L169",
+   "ryu-div1e8-L177",
+   "ryu-div5-L165",
+   "ryu-pow10BitsForIndex-L322",
+   "sc-sc_buf_64_len-L396",
+   "sc-sc_map_hash_32-L344",
+   "sc-sc_map_hash_64-L349",
+   "sds-sdsReqType-L60",
+   "secp256k1-secp256k1_pippenger_bucket_window-L588",
+   "secp256k1-secp256k1_pippenger_bucket_window_inv-L617",
+   "secp256k1-secp256k1_strauss_scratch_size-L368",
+   "snappy_c-log2_floor-L119",
+   "snappy_c-snappy_max_compressed_length-L533",
+   "streamvbyte-svb_unpadded_simd_count-L131",
+   "streamvbyte-svb_zigzag_decode_32-L23",
+   "streamvbyte-svb_zigzag_encode_32-L4",
+   "sxml-NameChar-L97",
+   "sxml-NameStartChar-L82",
+   "sxml-WhiteSpace-L68",
+   "tinycrypt-rotword-L62",
+   "wren-hashBits-L373",
+   "wren-wrenPowerOf2Ceil-L185",
+   "wren-wrenUtf8EncodeNumBytes-L67",
+   "zopfli-ZopfliGetDistExtraBitsValue-L61",
+   "zopfli-ZopfliGetDistSymbol-L88",
+   "zstd-HUF_compressBound-L823",
+   "zstd-HUF_getIndex-L532",
+   "zstd-ZSTD_isUpdateAuthorized-L679",
+   "zstd-ZSTD_rollingHash_primePower-L1036"
+  ],
+  "left_out": [
+   {
+    "case_id": "bstrlib-base64DecodeSymbol-L381",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "clox-isAlpha-L23",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "clox-isDigit-L30",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "coremark-ee_isdigit-L198",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "coremark-parseval-L71",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "ed25519_orlp-negative-L343",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "hashmap_dl-hashmap_hash_string-L698",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "hdrhistogram_c-width_max-L102",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "jsonsl-jsonsl__digit2int-L1280",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "libyuarel-is_relative-L62",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "mpack-mpack_load_u16-L851",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "mpack-mpack_load_u8-L847",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "pbc-_ctype-L883",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "pbc-_ctype_size-L911",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "sc-sc_buf_8_len-L393",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "shoco-decode_header-L39",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "tinycrypt-_double_byte-L59",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "wren-wrenUtf8DecodeNumBytes-L170",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "linenoise-utf8ByteLen-L156",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "parson-hex_char_to_int-L308",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "parson-num_bytes_in_utf8_sequence-L335",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "rxi_map-map_hash-L21",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "sds-hex_digit_to_int-L932",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "sds-is_hex_digit-L925",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "sds-sdsAllocSize-L300",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "sds-sdsHdrSize-L44",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "slre-is_quantifier-L99",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "slre-op_len-L81",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "tiny_aes-xtime-L294",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "tiny_regex_c-ismetachar-L326",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "tiny_regex_c-matchdot-L317",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "tpl-tpl_size_for-L1281",
+    "reason": "parameter_below_16_bits"
+   }
+  ],
+  "not_built": [],
+  "not_passed": [],
+  "outcomes": {
+   "safe": 68,
+   "violation": 75
+  },
+  "queries": 143,
+  "schema": "symbai.width_panel.v1",
+  "screen": "screen.json",
+  "width": 8
+ },
+ "12": {
+  "build": "s11-dev-build-w12-20261229",
+  "functions": 88,
+  "functions_by_queries": {
+   "both": 56,
+   "safe only": 9,
+   "violation only": 23
+  },
+  "groups": 37,
+  "kept": [
+   "argon2-b64_byte_to_char-L83",
+   "argon2-b64_char_to_byte-L94",
+   "argon2-b64len-L440",
+   "argon2-numlen-L455",
+   "berry-be_nextsize-L151",
+   "berry-nextpow-L141",
+   "bstrlib-snapUpSize-L79",
+   "btree-btree_align_size-L33",
+   "cifra-gf_poly_mul2-L220",
+   "cifra-inv_mix_column-L342",
+   "cifra-shuffle_in-L71",
+   "cifra-shuffle_out-L60",
+   "clox-isFalsey-L365",
+   "cmp-be16-L134",
+   "cmp-be64-L158",
+   "cmp-sbe32-L154",
+   "cmp-sbe64-L166",
+   "collections_c-round_pow_two-L445",
+   "collections_c-upper_pow_two-L977",
+   "croaring-array_container_serialized_size_in_bytes-L173",
+   "crypto_algorithms-SubWord-L541",
+   "curve25519_donna-div_by_2_25-L264",
+   "curve25519_donna-div_by_2_26-L248",
+   "fastlz-flz_hash-L142",
+   "hashmap-clip_hash-L93",
+   "hdrhistogram_c-hdr_base64_decoded_len-L216",
+   "hoedown-_isspace-L327",
+   "jsonsl-get_escape_equiv-L1627",
+   "jsonsl-is_allowed_escape-L1639",
+   "jsonsl-is_special_end-L1633",
+   "kissfft-kiss_fft_next_fast_size-L412",
+   "libfixmath-fract32_invert-L27",
+   "libfixmath-int64_hi-L18",
+   "libfixmath-rbit_32-L89",
+   "libfixmath-uint32_log2-L5",
+   "libsais-libsais64_unbwt_chain_marks-L10743",
+   "libsais-libsais_per_thread_cache_size-L321",
+   "libsais-libsais_unbwt_chain_marks-L10699",
+   "libsais-libsais_unbwt_chunk_size-L10689",
+   "linenoise-isCombiningMark-L218",
+   "linenoise-isGraphemeExtend-L227",
+   "linenoise-isRegionalIndicator-L213",
+   "linenoise-isSkinToneModifier-L203",
+   "linenoise-isVariationSelector-L198",
+   "linenoise-isZWJ-L208",
+   "linenoise-utf8CharWidth-L368",
+   "lzfse-d_base_from_value-L188",
+   "lzfse-hash3i-L195",
+   "lzfse-offset_from_s32-L189",
+   "lzfse-trailing_zero_bytes-L203",
+   "md4c-md_is_unicode_punct__-L631",
+   "md4c-md_is_unicode_whitespace__-L610",
+   "mpack-mpack_builder_align_build-L1463",
+   "pdfgen-bswap32-L156",
+   "picohttpparser-decode_hex-L540",
+   "protobuf_c-get_tag_size-L240",
+   "protobuf_c-uint32_size-L265",
+   "protobuf_c-unzigzag32-L2424",
+   "protobuf_c-unzigzag64-L2466",
+   "ryu-div10-L169",
+   "ryu-div1e8-L177",
+   "ryu-div5-L165",
+   "ryu-pow10BitsForIndex-L322",
+   "sc-sc_buf_64_len-L396",
+   "sc-sc_map_hash_32-L344",
+   "sc-sc_map_hash_64-L349",
+   "sds-sdsReqType-L60",
+   "secp256k1-secp256k1_pippenger_bucket_window-L588",
+   "secp256k1-secp256k1_pippenger_bucket_window_inv-L617",
+   "secp256k1-secp256k1_strauss_scratch_size-L368",
+   "snappy_c-log2_floor-L119",
+   "snappy_c-snappy_max_compressed_length-L533",
+   "streamvbyte-svb_unpadded_simd_count-L131",
+   "streamvbyte-svb_zigzag_decode_32-L23",
+   "streamvbyte-svb_zigzag_encode_32-L4",
+   "sxml-NameChar-L97",
+   "sxml-NameStartChar-L82",
+   "sxml-WhiteSpace-L68",
+   "tinycrypt-rotword-L62",
+   "wren-hashBits-L373",
+   "wren-wrenPowerOf2Ceil-L185",
+   "wren-wrenUtf8EncodeNumBytes-L67",
+   "zopfli-ZopfliGetDistExtraBitsValue-L61",
+   "zopfli-ZopfliGetDistSymbol-L88",
+   "zstd-HUF_compressBound-L823",
+   "zstd-HUF_getIndex-L532",
+   "zstd-ZSTD_isUpdateAuthorized-L679",
+   "zstd-ZSTD_rollingHash_primePower-L1036"
+  ],
+  "left_out": [
+   {
+    "case_id": "bstrlib-base64DecodeSymbol-L381",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "clox-isAlpha-L23",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "clox-isDigit-L30",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "coremark-ee_isdigit-L198",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "coremark-parseval-L71",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "ed25519_orlp-negative-L343",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "hashmap_dl-hashmap_hash_string-L698",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "hdrhistogram_c-width_max-L102",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "jsonsl-jsonsl__digit2int-L1280",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "libyuarel-is_relative-L62",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "mpack-mpack_load_u16-L851",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "mpack-mpack_load_u8-L847",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "pbc-_ctype-L883",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "pbc-_ctype_size-L911",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "sc-sc_buf_8_len-L393",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "shoco-decode_header-L39",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "tinycrypt-_double_byte-L59",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "wren-wrenUtf8DecodeNumBytes-L170",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "linenoise-utf8ByteLen-L156",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "parson-hex_char_to_int-L308",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "parson-num_bytes_in_utf8_sequence-L335",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "rxi_map-map_hash-L21",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "sds-hex_digit_to_int-L932",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "sds-is_hex_digit-L925",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "sds-sdsAllocSize-L300",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "sds-sdsHdrSize-L44",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "slre-is_quantifier-L99",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "slre-op_len-L81",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "tiny_aes-xtime-L294",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "tiny_regex_c-ismetachar-L326",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "tiny_regex_c-matchdot-L317",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "tpl-tpl_size_for-L1281",
+    "reason": "parameter_below_16_bits"
+   }
+  ],
+  "not_built": [],
+  "not_passed": [
+   {
+    "class": "global-buffer-overflow",
+    "kernel_id": "berry-binary_search-L118",
+    "reason": "native_undefined_behavior"
+   },
+   {
+    "class": "ubsan:index 259 out of bounds for type 'int [259]'",
+    "kernel_id": "zopfli-ZopfliGetLengthExtraBits-L138",
+    "reason": "native_undefined_behavior"
+   },
+   {
+    "class": "ubsan:index 259 out of bounds for type 'int [259]'",
+    "kernel_id": "zopfli-ZopfliGetLengthSymbol-L183",
+    "reason": "native_undefined_behavior"
+   }
+  ],
+  "outcomes": {
+   "safe": 65,
+   "violation": 79
+  },
+  "queries": 144,
+  "schema": "symbai.width_panel.v1",
+  "screen": "screen.json",
+  "width": 12
+ },
+ "14": {
+  "build": "s11-dev-build-w14-20261229",
+  "functions": 88,
+  "functions_by_queries": {
+   "both": 57,
+   "safe only": 8,
+   "violation only": 23
+  },
+  "groups": 37,
+  "kept": [
+   "argon2-b64_byte_to_char-L83",
+   "argon2-b64_char_to_byte-L94",
+   "argon2-b64len-L440",
+   "argon2-numlen-L455",
+   "berry-be_nextsize-L151",
+   "berry-nextpow-L141",
+   "bstrlib-snapUpSize-L79",
+   "btree-btree_align_size-L33",
+   "cifra-gf_poly_mul2-L220",
+   "cifra-inv_mix_column-L342",
+   "cifra-shuffle_in-L71",
+   "cifra-shuffle_out-L60",
+   "clox-isFalsey-L365",
+   "cmp-be16-L134",
+   "cmp-be64-L158",
+   "cmp-sbe32-L154",
+   "cmp-sbe64-L166",
+   "collections_c-round_pow_two-L445",
+   "collections_c-upper_pow_two-L977",
+   "croaring-array_container_serialized_size_in_bytes-L173",
+   "crypto_algorithms-SubWord-L541",
+   "curve25519_donna-div_by_2_25-L264",
+   "curve25519_donna-div_by_2_26-L248",
+   "fastlz-flz_hash-L142",
+   "hashmap-clip_hash-L93",
+   "hdrhistogram_c-hdr_base64_decoded_len-L216",
+   "hoedown-_isspace-L327",
+   "jsonsl-get_escape_equiv-L1627",
+   "jsonsl-is_allowed_escape-L1639",
+   "jsonsl-is_special_end-L1633",
+   "kissfft-kiss_fft_next_fast_size-L412",
+   "libfixmath-fract32_invert-L27",
+   "libfixmath-int64_hi-L18",
+   "libfixmath-rbit_32-L89",
+   "libfixmath-uint32_log2-L5",
+   "libsais-libsais64_unbwt_chain_marks-L10743",
+   "libsais-libsais_per_thread_cache_size-L321",
+   "libsais-libsais_unbwt_chain_marks-L10699",
+   "libsais-libsais_unbwt_chunk_size-L10689",
+   "linenoise-isCombiningMark-L218",
+   "linenoise-isGraphemeExtend-L227",
+   "linenoise-isRegionalIndicator-L213",
+   "linenoise-isSkinToneModifier-L203",
+   "linenoise-isVariationSelector-L198",
+   "linenoise-isZWJ-L208",
+   "linenoise-utf8CharWidth-L368",
+   "lzfse-d_base_from_value-L188",
+   "lzfse-hash3i-L195",
+   "lzfse-offset_from_s32-L189",
+   "lzfse-trailing_zero_bytes-L203",
+   "md4c-md_is_unicode_punct__-L631",
+   "md4c-md_is_unicode_whitespace__-L610",
+   "mpack-mpack_builder_align_build-L1463",
+   "pdfgen-bswap32-L156",
+   "picohttpparser-decode_hex-L540",
+   "protobuf_c-get_tag_size-L240",
+   "protobuf_c-uint32_size-L265",
+   "protobuf_c-unzigzag32-L2424",
+   "protobuf_c-unzigzag64-L2466",
+   "ryu-div10-L169",
+   "ryu-div1e8-L177",
+   "ryu-div5-L165",
+   "ryu-pow10BitsForIndex-L322",
+   "sc-sc_buf_64_len-L396",
+   "sc-sc_map_hash_32-L344",
+   "sc-sc_map_hash_64-L349",
+   "sds-sdsReqType-L60",
+   "secp256k1-secp256k1_pippenger_bucket_window-L588",
+   "secp256k1-secp256k1_pippenger_bucket_window_inv-L617",
+   "secp256k1-secp256k1_strauss_scratch_size-L368",
+   "snappy_c-log2_floor-L119",
+   "snappy_c-snappy_max_compressed_length-L533",
+   "streamvbyte-svb_unpadded_simd_count-L131",
+   "streamvbyte-svb_zigzag_decode_32-L23",
+   "streamvbyte-svb_zigzag_encode_32-L4",
+   "sxml-NameChar-L97",
+   "sxml-NameStartChar-L82",
+   "sxml-WhiteSpace-L68",
+   "tinycrypt-rotword-L62",
+   "wren-hashBits-L373",
+   "wren-wrenPowerOf2Ceil-L185",
+   "wren-wrenUtf8EncodeNumBytes-L67",
+   "zopfli-ZopfliGetDistExtraBitsValue-L61",
+   "zopfli-ZopfliGetDistSymbol-L88",
+   "zstd-HUF_compressBound-L823",
+   "zstd-HUF_getIndex-L532",
+   "zstd-ZSTD_isUpdateAuthorized-L679",
+   "zstd-ZSTD_rollingHash_primePower-L1036"
+  ],
+  "left_out": [
+   {
+    "case_id": "bstrlib-base64DecodeSymbol-L381",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "clox-isAlpha-L23",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "clox-isDigit-L30",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "coremark-ee_isdigit-L198",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "coremark-parseval-L71",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "ed25519_orlp-negative-L343",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "hashmap_dl-hashmap_hash_string-L698",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "hdrhistogram_c-width_max-L102",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "jsonsl-jsonsl__digit2int-L1280",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "libyuarel-is_relative-L62",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "mpack-mpack_load_u16-L851",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "mpack-mpack_load_u8-L847",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "pbc-_ctype-L883",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "pbc-_ctype_size-L911",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "sc-sc_buf_8_len-L393",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "shoco-decode_header-L39",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "tinycrypt-_double_byte-L59",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "wren-wrenUtf8DecodeNumBytes-L170",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "linenoise-utf8ByteLen-L156",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "parson-hex_char_to_int-L308",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "parson-num_bytes_in_utf8_sequence-L335",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "rxi_map-map_hash-L21",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "sds-hex_digit_to_int-L932",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "sds-is_hex_digit-L925",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "sds-sdsAllocSize-L300",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "sds-sdsHdrSize-L44",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "slre-is_quantifier-L99",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "slre-op_len-L81",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "tiny_aes-xtime-L294",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "tiny_regex_c-ismetachar-L326",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "tiny_regex_c-matchdot-L317",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "tpl-tpl_size_for-L1281",
+    "reason": "parameter_below_16_bits"
+   }
+  ],
+  "not_built": [
+   {
+    "case_id": "zopfli-ZopfliGetLengthExtraBits-L138",
+    "detail": "native_reference: zopfli-ZopfliGetLengthExtraBits-L138-native.exe exited 3221225477: ",
+    "reason": "native_reference_failed"
+   },
+   {
+    "case_id": "zopfli-ZopfliGetLengthSymbol-L183",
+    "detail": "native_reference: zopfli-ZopfliGetLengthSymbol-L183-native.exe exited 3221225477: ",
+    "reason": "native_reference_failed"
+   }
+  ],
+  "not_passed": [
+   {
+    "class": "global-buffer-overflow",
+    "kernel_id": "berry-binary_search-L118",
+    "reason": "native_undefined_behavior"
+   }
+  ],
+  "outcomes": {
+   "safe": 65,
+   "violation": 80
+  },
+  "queries": 145,
+  "schema": "symbai.width_panel.v1",
+  "screen": "screen.json",
+  "width": 14
+ },
+ "16": {
+  "build": "s11-dev-build-w16-20261229",
+  "functions": 88,
+  "functions_by_queries": {
+   "both": 44,
+   "safe only": 7,
+   "violation only": 37
+  },
+  "groups": 37,
+  "kept": [
+   "argon2-b64_byte_to_char-L83",
+   "argon2-b64_char_to_byte-L94",
+   "argon2-b64len-L440",
+   "argon2-numlen-L455",
+   "berry-be_nextsize-L151",
+   "berry-nextpow-L141",
+   "bstrlib-snapUpSize-L79",
+   "btree-btree_align_size-L33",
+   "cifra-gf_poly_mul2-L220",
+   "cifra-inv_mix_column-L342",
+   "cifra-shuffle_in-L71",
+   "cifra-shuffle_out-L60",
+   "clox-isFalsey-L365",
+   "cmp-be16-L134",
+   "cmp-be64-L158",
+   "cmp-sbe32-L154",
+   "cmp-sbe64-L166",
+   "collections_c-round_pow_two-L445",
+   "collections_c-upper_pow_two-L977",
+   "croaring-array_container_serialized_size_in_bytes-L173",
+   "crypto_algorithms-SubWord-L541",
+   "curve25519_donna-div_by_2_25-L264",
+   "curve25519_donna-div_by_2_26-L248",
+   "fastlz-flz_hash-L142",
+   "hashmap-clip_hash-L93",
+   "hdrhistogram_c-hdr_base64_decoded_len-L216",
+   "hoedown-_isspace-L327",
+   "jsonsl-get_escape_equiv-L1627",
+   "jsonsl-is_allowed_escape-L1639",
+   "jsonsl-is_special_end-L1633",
+   "kissfft-kiss_fft_next_fast_size-L412",
+   "libfixmath-fract32_invert-L27",
+   "libfixmath-int64_hi-L18",
+   "libfixmath-rbit_32-L89",
+   "libfixmath-uint32_log2-L5",
+   "libsais-libsais64_unbwt_chain_marks-L10743",
+   "libsais-libsais_per_thread_cache_size-L321",
+   "libsais-libsais_unbwt_chain_marks-L10699",
+   "libsais-libsais_unbwt_chunk_size-L10689",
+   "linenoise-isCombiningMark-L218",
+   "linenoise-isGraphemeExtend-L227",
+   "linenoise-isRegionalIndicator-L213",
+   "linenoise-isSkinToneModifier-L203",
+   "linenoise-isVariationSelector-L198",
+   "linenoise-isZWJ-L208",
+   "linenoise-utf8CharWidth-L368",
+   "lzfse-d_base_from_value-L188",
+   "lzfse-hash3i-L195",
+   "lzfse-offset_from_s32-L189",
+   "lzfse-trailing_zero_bytes-L203",
+   "md4c-md_is_unicode_punct__-L631",
+   "md4c-md_is_unicode_whitespace__-L610",
+   "mpack-mpack_builder_align_build-L1463",
+   "pdfgen-bswap32-L156",
+   "picohttpparser-decode_hex-L540",
+   "protobuf_c-get_tag_size-L240",
+   "protobuf_c-uint32_size-L265",
+   "protobuf_c-unzigzag32-L2424",
+   "protobuf_c-unzigzag64-L2466",
+   "ryu-div10-L169",
+   "ryu-div1e8-L177",
+   "ryu-div5-L165",
+   "ryu-pow10BitsForIndex-L322",
+   "sc-sc_buf_64_len-L396",
+   "sc-sc_map_hash_32-L344",
+   "sc-sc_map_hash_64-L349",
+   "sds-sdsReqType-L60",
+   "secp256k1-secp256k1_pippenger_bucket_window-L588",
+   "secp256k1-secp256k1_pippenger_bucket_window_inv-L617",
+   "secp256k1-secp256k1_strauss_scratch_size-L368",
+   "snappy_c-log2_floor-L119",
+   "snappy_c-snappy_max_compressed_length-L533",
+   "streamvbyte-svb_unpadded_simd_count-L131",
+   "streamvbyte-svb_zigzag_decode_32-L23",
+   "streamvbyte-svb_zigzag_encode_32-L4",
+   "sxml-NameChar-L97",
+   "sxml-NameStartChar-L82",
+   "sxml-WhiteSpace-L68",
+   "tinycrypt-rotword-L62",
+   "wren-hashBits-L373",
+   "wren-wrenPowerOf2Ceil-L185",
+   "wren-wrenUtf8EncodeNumBytes-L67",
+   "zopfli-ZopfliGetDistExtraBitsValue-L61",
+   "zopfli-ZopfliGetDistSymbol-L88",
+   "zstd-HUF_compressBound-L823",
+   "zstd-HUF_getIndex-L532",
+   "zstd-ZSTD_isUpdateAuthorized-L679",
+   "zstd-ZSTD_rollingHash_primePower-L1036"
+  ],
+  "left_out": [
+   {
+    "case_id": "bstrlib-base64DecodeSymbol-L381",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "clox-isAlpha-L23",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "clox-isDigit-L30",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "coremark-ee_isdigit-L198",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "coremark-parseval-L71",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "ed25519_orlp-negative-L343",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "hashmap_dl-hashmap_hash_string-L698",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "hdrhistogram_c-width_max-L102",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "jsonsl-jsonsl__digit2int-L1280",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "libyuarel-is_relative-L62",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "mpack-mpack_load_u16-L851",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "mpack-mpack_load_u8-L847",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "pbc-_ctype-L883",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "pbc-_ctype_size-L911",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "sc-sc_buf_8_len-L393",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "shoco-decode_header-L39",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "tinycrypt-_double_byte-L59",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "wren-wrenUtf8DecodeNumBytes-L170",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "linenoise-utf8ByteLen-L156",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "parson-hex_char_to_int-L308",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "parson-num_bytes_in_utf8_sequence-L335",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "rxi_map-map_hash-L21",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "sds-hex_digit_to_int-L932",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "sds-is_hex_digit-L925",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "sds-sdsAllocSize-L300",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "sds-sdsHdrSize-L44",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "slre-is_quantifier-L99",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "slre-op_len-L81",
+    "reason": "string_parameter"
+   },
+   {
+    "case_id": "tiny_aes-xtime-L294",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "tiny_regex_c-ismetachar-L326",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "tiny_regex_c-matchdot-L317",
+    "reason": "parameter_below_16_bits"
+   },
+   {
+    "case_id": "tpl-tpl_size_for-L1281",
+    "reason": "parameter_below_16_bits"
+   }
+  ],
+  "not_built": [
+   {
+    "case_id": "zopfli-ZopfliGetLengthExtraBits-L138",
+    "detail": "native_reference: zopfli-ZopfliGetLengthExtraBits-L138-native.exe exited 3221225477: ",
+    "reason": "native_reference_failed"
+   },
+   {
+    "case_id": "zopfli-ZopfliGetLengthSymbol-L183",
+    "detail": "native_reference: zopfli-ZopfliGetLengthSymbol-L183-native.exe exited 3221225477: ",
+    "reason": "native_reference_failed"
+   }
+  ],
+  "not_passed": [
+   {
+    "class": "global-buffer-overflow",
+    "kernel_id": "berry-binary_search-L118",
+    "reason": "native_undefined_behavior"
+   }
+  ],
+  "outcomes": {
+   "safe": 51,
+   "violation": 81
+  },
+  "queries": 132,
+  "schema": "symbai.width_panel.v1",
+  "screen": "screen.json",
+  "width": 16
+ }
+}
