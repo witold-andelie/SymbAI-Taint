@@ -27,6 +27,8 @@ wrong: selection against an oracle and the downstream value of types have both b
 | RQ3. Does a learned structural order beat the cascade? | v4 and v5 Q2, on projects not used before. | v4: 110 of 124 trials in 60.9 s, against 120 in 35.1 s. v5: 326 of 338 in 113.7 s, against 332 in 97.0 s. | No gain in either test. In v5 the 90% interval of the time difference excludes zero. | No, for this selector family. |
 | RQ4. How much could any order gain? | v5 Q1: an oracle over both orders, with margins set in advance. | No extra verified trial. 0.030 s per trial, 90% interval [0.000, 0.067]. | There was no verified headroom at 3 s. The time headroom comes from five kernels in two projects. | Measured. Equivalence within 0.05 s **not** shown. |
 | Added after v5: is the cascade competitive with established tools? | External baseline: CBMC and BINSEC on the v5 queries, protocol frozen before the run. | BINSEC 334 of 338 trials in 25.3 s, CBMC 330 in 60.8 s, cascade 332 in 89.6 s. | BINSEC saved 0.190 s per trial [0.085, 0.308]. No clear order with CBMC. | The cascade is not a strong baseline in general. |
+| Added after v5: does the headroom belong to the choice or to a weakness of a checker? | Exact table reads in the symbolic checker, same queries, protocol frozen before the run. | Headroom 0.010 s per trial [0.007, 0.014] after the repair. The repair saved 0.120 s per trial [0.017, 0.241]. | Most of the headroom was the effect of one weakness. | Equivalence within the margins shown after the repair. |
+| Added after v5: is symbolic-first better only because the concrete checker is slow? | Concrete checker in a CPU emulator, same queries, protocol pushed before the run. | Concrete-first 334 of 338 trials in 19.7 s, repaired cascade 334 in 50.7 s, BINSEC 334 in 25.0 s. Headroom over concrete-first 0.0005 s [0.0001, 0.0010]. At `-O0` BINSEC is faster and verifies 12 trials more. | The better order depended on the implementation. On 256 inputs, fast enumeration is a strong baseline. | Yes. The choice is still worth almost nothing over the better order. |
 
 RQ4 supports the reading of RQ3: at 3 s, a perfect choice of order would have verified nothing more
 on this panel. RQ1 stands apart from RQ3 and RQ4, because v4 and v5 have no neural arm.
@@ -49,6 +51,8 @@ result and stop. v4 asked a new question and has its own pre-registration.
   decision.
 
 - On the v5 queries, BINSEC was faster than the cascade and lost no verified trials.
+- With the emulated concrete checker, concrete-first was faster than the repaired cascade in all three
+  sets, and faster than BINSEC on the v5 queries and at `-O2`, not counting the start of our process.
 - With inputs widened to 2^32 values, the best choice per query among four methods was better than
   BINSEC alone on two queries in two projects (exploratory, known kernels).
 
@@ -68,6 +72,8 @@ result and stop. v4 asked a new question and has its own pre-registration.
 | --- | --- | --- |
 | "The cascade is near-optimal", "close to the oracle", "the headroom is small" | v5 Q1 failed its equivalence test. | Give the estimate, the interval and the margin, and say that equivalence was not shown. |
 | "Strong cascade", "strong baseline" | BINSEC was faster on the same queries. | "The best fixed order of our two checkers". |
+| "Symbolic-first is the better order", without the version of the checkers | The emulated concrete checker reversed the order. | Name the version, or say "the better fixed order". |
+| "Our checkers are faster than BINSEC" | It holds for 256 inputs, optimized code and a running process. With the start of our process, BINSEC is faster. | Name all three conditions. |
 | "BINSEC's method is better" | The tools also differ in implementation language and solver bindings. | "BINSEC decided these queries faster", with the versions and settings. |
 | "Neural types add no information" | v2 and v3 measure Top-1 accuracy. The v3 stacked model was poorly conditioned. | "The neural scores did not exceed the structural baseline." |
 | "Neural types do not improve on the cascade" | They were never compared with the cascade in v4 or v5. | "The condition for that test was not met." |

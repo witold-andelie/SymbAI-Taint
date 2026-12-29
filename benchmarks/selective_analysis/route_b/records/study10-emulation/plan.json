@@ -1,0 +1,18 @@
+{
+  "schema": "symbai.emulation_plan.v1",
+  "freeze": "emulation-freeze-20261228T234530Z",
+  "freeze_sha256": "31bc1f548311bc61c3889f3824ed4270d0abf5ca1f91bc3554fd5cd71b3fdd7b",
+  "reference_order": "CU",
+  "sets": {
+    "main": "route-b-v5-panel-20261122T221742Z",
+    "O0": "compile-level-O0-20261227T224244Z",
+    "O2": "compile-level-O2-20261227T224244Z"
+  },
+  "arms": [
+    "FR",
+    "FU",
+    "CU",
+    "BINSEC"
+  ],
+  "budget_seconds": 3.0
+}

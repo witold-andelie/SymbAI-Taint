@@ -59,6 +59,8 @@ def main():
     studies = (
         ("study8-optimization-levels", "level", ("O0", "O1", "O2"), "FE", "CE"),
         ("study9-table-reads", "set", ("O0", "main", "O2"), "FR", "CR"),
+        ("study10-emulation", "set", ("O0", "main", "O2"), "CU", "FU"),  # concrete-first is the reference here
+        ("study10-emulation", "set", ("O0", "main", "O2"), "FU", "CU"),
     )
     for study, key, levels, first, second in studies:
         rows = load(study)

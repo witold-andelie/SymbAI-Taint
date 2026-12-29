@@ -3414,7 +3414,8 @@ early-stop cascade, run again in the same session.
 - **Rule R holds in all three sets: the repair makes the cascade faster and loses no more verified trials
   than the margin.** On the v5 queries, the 28 trials with an exact table read take 40.7 s less than under
   FE, and the other 310 trials take 0.1 s more.
-- **Rule A holds in all three sets: BINSEC is still faster than the repaired cascade.** At `-O0` it also
+- **Rule A holds in all three sets: BINSEC is still faster than the repaired cascade.** This changes on optimized
+  code with the [emulated concrete checker](#emulated-concrete-checker). At `-O0` BINSEC also
   verifies 4.1 percentage points more [0.6, 8.4].
 - There were no wrong decisions, no unconfirmed witnesses and no replaced workers.
 - **Comparable subsets, report-only and added after the run** (`scripts/report_level_subsets.py`). The v5 set
@@ -3433,3 +3434,55 @@ early-stop cascade, run again in the same session.
 - **Limits.** The repair was written with knowledge of the five v5 table functions, on queries whose
   earlier results were known. It enumerates the input domain and applies only up to 1,024 inputs. The
   headroom before the repair (0.063 s) comes from the early-stop session.
+
+### Emulated concrete checker
+
+This supplementary study asks whether symbolic-first was the better fixed order only because the concrete
+checker was slow. `src/selective_analysis/emulated_enumeration.py` runs the function in the CPU emulator
+Unicorn 2.1.4 instead of angr. The input order, the early stop and the limit of 128 instructions per input
+are unchanged. Every input is run with three contents of all registers, flags and bytes that nobody has
+written, and it counts only if the path and the write address agree. The [protocol](emulation_protocol.md)
+was committed and pushed on its own (commit `7918741`) before the freeze
+(`emulation-freeze-20261228T234530Z`) and the run (`emulation-run-20261228T234547Z`). It states the
+expectation that concrete-first becomes the better order. In the check on the 141 development queries
+(`emulation-check-20261228T230909Z`) there was no disagreement in 3,938 comparisons with earlier answers.
+
+FR is the cascade with exact table reads from the study above, run again in the same session. FU is the same
+order with the emulated checker as the second one, CU starts with the emulated checker, and OU is the better
+of FU and CU in hindsight. CU is the reference order; it was chosen on the development queries.
+
+| | v5 queries, 338 trials | `-O0`, 290 trials | `-O2`, 292 trials |
+| --- | --- | --- | --- |
+| FR verified / s | 334 / 50.7 | 274 / 89.8 | 292 / 27.7 |
+| FU verified / s | 334 / 50.7 | 274 / 89.6 | 292 / 27.6 |
+| CU verified / s | 334 / 19.7 | 274 / 55.0 | 292 / 5.7 |
+| OU verified / s | 334 / 19.5 | 274 / 55.0 | 292 / 5.7 |
+| BINSEC verified / s | 334 / 25.0 | 286 / 23.4 | 292 / 11.4 |
+| D_t(FR,CU) s [90%] | 0.092 [0.056, 0.147] | 0.120 [0.097, 0.145] | 0.075 [0.051, 0.108] |
+| D_t(CU,OU) s [90%] | 0.0005 [0.0001, 0.0010] | 0 (0 of 36 groups) | 0 (0 of 35 groups) |
+| D_t(FU,OU) s [90%] | 0.092 [0.056, 0.147] | 0.119 [0.097, 0.144] | 0.075 [0.051, 0.107] |
+| D_t(CU,BINSEC) s [90%] | -0.016 [-0.021, -0.011] | 0.109 [0.005, 0.235] | -0.019 [-0.024, -0.016] |
+
+- **Rule S holds in all three sets: the new engine makes the best order faster, and that order is now
+  concrete-first.** The statement that symbolic-first is the better order is withdrawn. It held only for the
+  angr version of the concrete checker. The engine alone gains nothing, because FU never needs its second checker.
+- **Rule H1 holds in all three sets: concrete-first is equivalent to the best order in hindsight within the
+  margins.** No order verifies a further trial in any program group. What is left on the v5 queries is 0.8% of
+  the time of CU and lies on five Juliet queries, which the concrete checker gives up and the symbolic one decides.
+- **The reference matters.** Measured against FU, the headroom would be material (rule H2) in all three sets.
+  Nearly all of it is gained by reversing the order once for all queries.
+- **Rule B holds on the v5 queries and at `-O2`: CU is faster than BINSEC there, with the same verified trials.
+  Rule A holds at `-O0`: BINSEC is faster and verifies 4.1 percentage points more [0.6, 8.4].** These are twelve
+  trials on six queries, and on each of them some input exceeds the limit of 128 instructions.
+- There were no wrong decisions, no unconfirmed witnesses and no replaced workers.
+- **The start of the process favors our checkers.** Starting a worker took 1.0 s and is not charged, whereas
+  BINSEC starts anew for every query. With one start per group and repetition, CU would need 102.2 s on the v5
+  queries, against 25.0 s for BINSEC. Rule B is a statement about a checker that is already running.
+- **256 inputs favor enumeration.** The emulated checker alone decides 324 of the 338 v5 trials, each in at most
+  0.07 s. In the median it needs 1/43 of the time of the angr version, across two sessions. On so few inputs,
+  trying all of them is a strong baseline. The study says nothing about wider inputs and does not rank methods.
+- **Subsets, report-only** (`scripts/report_level_subsets.py`, `scripts/report_query_composition.py`). On the
+  project queries alone and on the 133 queries usable at all three levels, D_t(CU,OU) is 0. Without the
+  functions that give only one query it is 0.0006 s [0.0001, 0.0013].
+- **Limits.** The three contents are a test and not a proof that no unset value matters. The queries and their
+  earlier results were known, and no program group was added.

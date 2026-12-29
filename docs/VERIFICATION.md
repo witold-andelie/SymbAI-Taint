@@ -38,6 +38,16 @@ one `WinError 206` directory-length failure while constructing an archived test 
 Repeating the unchanged suite under a short D: parent produced the successful public
 result above. The [reproducibility guide](REPRODUCIBILITY.md) records that Windows limit.
 
+## Emulated concrete checker, 29 December 2026
+
+| Check | Observed result |
+|---|---|
+| Unit tests of the checker and its run program (`tests/test_emulated_enumeration.py`, angr and Unicorn 2.1.4 in WSL) | 33 passed. |
+| Comparison with recorded answers on the 141 development queries | 3,938 comparisons, no disagreement. |
+| Formal run | 3,680 records, no wrong decision, no unconfirmed witness, no replaced worker. |
+| File hashes in the plan of the run against the pushed commit `7918741` | 17 of 17 equal. |
+| Totals, contrasts and intervals recomputed with separate code | Equal to the summary of the run. |
+
 ## What was checked for publication
 
 The staged tree includes the previously local selective-analysis implementation,

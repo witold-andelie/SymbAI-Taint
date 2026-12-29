@@ -1,6 +1,6 @@
 # Result records of the Route B studies
 
-These are byte copies of the files that the formal runs wrote. Studies 4 to 9 have the full record of
+These are byte copies of the files that the formal runs wrote. Studies 4 to 10 have the full record of
 every trial (`records.json`), the plan of the run and its summary. Studies 1 to 3 have only the summary
 of results and, where one was written, the decision. Test binaries, extracted third-party code, model
 weights and predictions are not included.
@@ -16,6 +16,7 @@ weights and predictions are not included.
 | `study7-early-stop` | Early stop | `early-stop-run-20261227T221442Z` | [Early stop](../README.md#early-stop-of-the-concrete-checker-on-the-v5-panel) |
 | `study8-optimization-levels` | Optimization levels | `compile-level-run-20261227T225639Z` | [Optimization levels](../README.md#optimization-levels) |
 | `study9-table-reads` | Exact table reads | `table-read-run-20261228T001821Z` | [Exact table reads](../README.md#exact-table-reads-in-the-symbolic-checker) |
+| `study10-emulation` | Emulated concrete checker | `emulation-run-20261228T234547Z` | [Emulated concrete checker](../README.md#emulated-concrete-checker) |
 
 In `records.json`, one entry is one request: `case` (query), `group` (program group), `arm` (method),
 `repetition`, `status` (`excluded_within_scope` means safe), `charged_seconds`, and `correct`, which was
@@ -48,4 +49,7 @@ ebed99b25a5856603bfb5b3964446107aa3ecb81247c6dee47584f48b388bac4  study8-optimiz
 0daeecc9a84e48115916248ae4d261312c3fead6b5c43e950615383ddb7a3427  study9-table-reads/plan.json
 2760cdc5a56f3aecf07c0a7a0f4808b2bfd5923b1b76844e36edee2c6e5f673f  study9-table-reads/records.json
 9f1a85c369833ff63ab312d920b778235fae96d030d721ea74733e0f633f02b8  study9-table-reads/summary.json
+d06dc9599549a823b4862646a1d4c273de747ee363d3c6da71eac1ab23b85014  study10-emulation/plan.json
+e0d01249c52ceab3eff7b742c941b73fbe37682a47b6b1a5a76271e9c6043cf6  study10-emulation/records.json
+ad2b26df9e4fa9715bd943354b4ece16ba30c8818161e9daedd6d1cf80268282  study10-emulation/summary.json
 ```

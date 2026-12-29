@@ -32,9 +32,10 @@ metrics must not be confused with development revisions of the frozen pilot.
 | Early stop (added after v5) | Not pre-registered as part of v5; [protocol](../benchmarks/selective_analysis/route_b/early_stop_protocol.md) frozen before the run. | None. | [Results](../benchmarks/selective_analysis/route_b/README.md#early-stop-of-the-concrete-checker-on-the-v5-panel) |
 | Optimization levels (added after v5) | Not pre-registered as part of v5; [protocol](../benchmarks/selective_analysis/route_b/compile_level_protocol.md) frozen before the run. | None. | [Results](../benchmarks/selective_analysis/route_b/README.md#optimization-levels) |
 | Exact table reads (added after v5) | Not pre-registered as part of v5; [protocol](../benchmarks/selective_analysis/route_b/table_read_protocol.md) frozen before the run. | None. | [Results](../benchmarks/selective_analysis/route_b/README.md#exact-table-reads-in-the-symbolic-checker) |
+| Emulated concrete checker (added after v5) | Not pre-registered as part of v5; [protocol](../benchmarks/selective_analysis/route_b/emulation_protocol.md) pushed before the run. | None. | [Results](../benchmarks/selective_analysis/route_b/README.md#emulated-concrete-checker) |
 
 The [result records](../benchmarks/selective_analysis/route_b/records/README.md) hold the per-trial data of v4, v5
-and the four studies after v5, and the summaries of the earlier ones.
+and the five studies after v5, and the summaries of the earlier ones.
 
 ## Frozen specifications and evidence
 

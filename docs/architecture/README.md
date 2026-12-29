@@ -52,7 +52,7 @@ as in ISO 19450. The 22 views below are unchanged.
 | Symbolic Checking | headroom, tools | 4 to 9 | decision and its time | `finite_backends`, `path_certificate` |
 | Concrete Checking | headroom, tools | 4 to 9 | decision and its time | `finite_backends` |
 | Comparing | headroom, tools | 4 to 9 | headroom, tool gain | `external_tools`; `scripts/run_route_b_v5_panel.py` |
-| Repairing | cause of the headroom | 7, 9 | headroom before and after | `early_stop`, `table_reads` |
+| Repairing | cause of the headroom | 7, 9, 10 | headroom before and after | `early_stop`, `table_reads`, `emulated_enumeration` |
 
 ## Views and selected OPL statements
 

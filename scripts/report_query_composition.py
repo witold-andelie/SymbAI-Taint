@@ -1,9 +1,9 @@
 """Report-only: which functions give only one query, and the headroom without them.
 
-Added on 29 December 2026, after Studies 5 to 9. It reads the published records only. A project function gives
+Added on 29 December 2026, after Studies 5 to 9, and extended by Study 10 on the same day. It reads the published records only. A project function gives
 two queries, one safe and one violating; it gives only the safe one if its largest index is 0 (capacity 1), and
 only the violating one if its largest index is 65,536 or more (capacity 65,536). For each study the program prints
-the saving of the better order in hindsight over the symbolic-first order on all queries and on the subsets, and
+the saving of the better order in hindsight over the reference order (symbolic-first; in Study 10 also concrete-first) on all queries and on the subsets, and
 in how many program groups an order verifies more trials. Bootstrap as in ``report_level_subsets.py``.
 """
 from collections import defaultdict
@@ -14,7 +14,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from report_level_subsets import hindsight, interval, load, table
 
-SETS = (  # name, records, column and value of the set, symbolic-first and concrete-first order
+SETS = (  # name, records, column and value of the set, reference order and other order
     ("Study 5", "study5-v5", None, None, "F", "C"),
     ("Study 7", "study7-early-stop", None, None, "FE", "CE"),
     ("Study 8 O0", "study8-optimization-levels", "level", "O0", "FE", "CE"),
@@ -23,6 +23,10 @@ SETS = (  # name, records, column and value of the set, symbolic-first and concr
     ("Study 9 O0", "study9-table-reads", "set", "O0", "FR", "CR"),
     ("Study 9 main", "study9-table-reads", "set", "main", "FR", "CR"),
     ("Study 9 O2", "study9-table-reads", "set", "O2", "FR", "CR"),
+    ("Study 10 O0", "study10-emulation", "set", "O0", "CU", "FU"),
+    ("Study 10 main", "study10-emulation", "set", "main", "CU", "FU"),
+    ("Study 10 O2", "study10-emulation", "set", "O2", "CU", "FU"),
+    ("Study 10 main, against symbolic-first", "study10-emulation", "set", "main", "FU", "CU"),
 )
 
 

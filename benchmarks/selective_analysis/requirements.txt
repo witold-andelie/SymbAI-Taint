@@ -1,3 +1,5 @@
 # Minimal local pilot, tested on Python 3.13.10. TYGR needs its own upstream environment.
 angr==9.2.217
 pytest==9.0.3
+# The emulated concrete checker (scripts/run_emulation.py) also needs unicorn==2.1.4 in a separate folder,
+# named by SYMBAI_UNICORN_PATH. Do not install it here: angr brings its own version.
