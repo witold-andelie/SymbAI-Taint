@@ -266,10 +266,12 @@ def function_text(row, builder):
 def earlier_functions(builder, plans):
     keys = {}
     for path in plans:
-        for row in json.loads(path.read_bytes())["candidates"]:
+        plan = json.loads(path.read_bytes())
+        mark = "study11:" if plan.get("purpose") == "width_study" else ""
+        for row in plan["candidates"]:
             if row["stratum"] == "S2":
                 try:
-                    keys[body_key(function_text(row, builder))] = row["case_id"]
+                    keys[body_key(function_text(row, builder))] = mark + row["case_id"]
                 except (OSError, ValueError):
                     raise ValueError("Cannot read an earlier function: " + row["case_id"])
     return keys

@@ -30,6 +30,12 @@ SETS = (  # name, records, column and value of the set, reference order and othe
 )
 
 
+# Functions of Study 5 whose parameter is a string (``parameter_kind`` in the plan of the build). The adapter passes
+# the string of the one character x. The design of the study names integer parameters only.
+STRING_FUNCTIONS = ("coremark-parseval-L71", "hashmap_dl-hashmap_hash_string-L698", "libyuarel-is_relative-L62",
+                    "mpack-mpack_load_u16-L851", "mpack-mpack_load_u8-L847", "pbc-_ctype-L883", "pbc-_ctype_size-L911")
+
+
 def composition(rows):
     """Queries of the project functions of Study 5 by kind of function, with the program groups of each kind."""
     functions, groups = defaultdict(set), {}
@@ -70,8 +76,19 @@ def subsets():
     return kinds, out
 
 
+def without_strings():
+    """The headroom without the functions that take a string, added on 29 December 2026."""
+    out = {}
+    for name, study, key, value, first, second in SETS:
+        trials = table([x for x in load(study) if key is None or x[key] == value], (first, second))
+        out[name, "without string parameters"] = headroom({k: v for k, v in trials.items()
+                                                           if k[0].rsplit("-cap", 1)[0] not in STRING_FUNCTIONS}, first, second)
+    return out
+
+
 def main():
     kinds, sets = subsets()
+    sets.update(without_strings())
     for kind, v in kinds.items():
         print("project functions, %s: %d functions in %d groups, %d queries" % (kind, v["functions"], v["groups"], len(v["queries"])))
     for (name, label), h in sets.items():

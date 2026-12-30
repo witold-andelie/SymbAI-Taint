@@ -109,13 +109,13 @@ def finalize(build, screen_path, output, only=None):
     kinds = {}
     for r in records:
         kinds.setdefault(kernel_of(r["case_id"], rows), []).append(references[r["case_id"]]["outcome"])
-    report = {"schema": "symbai.width_panel.v1", "width": plan["width"], "build": build.name, "screen": screen_path.name,
+    report = {"schema": "symbai.width_panel.v1", "width": plan.get("width", 8), "build": build.name, "screen": screen_path.name,
               "functions": len(kept), "queries": len(records), "groups": len({r["binary_group"] for r in records}),
               "outcomes": dict(Counter(references[r["case_id"]]["outcome"] for r in records)),
               "functions_by_queries": dict(Counter("both" if len(k) == 2 else k[0] + " only" for k in kinds.values())),
               "not_built": [{k: r.get(k) for k in ("case_id", "reason", "detail")} for r in plan["rejections"]],
               "not_passed": [{k: r[k] for k in ("kernel_id", "reason", "class")} for r in screen["kernels"] if r["status"] != "pass"],
-              "left_out": plan["left_out"], "kept": sorted(kept)}
+              "left_out": plan.get("left_out", []), "kept": sorted(kept)}
     fixture.write_json(output / "selection.json", report)
     return report
 
